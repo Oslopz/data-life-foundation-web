@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fundación Data Life</title>
+  <title>Data Life Foundation | Fundación Data Life</title>
   <style>
     :root {
       --primary: #0f766e;
@@ -41,7 +41,6 @@
       padding: 0 20px;
     }
 
-    /* Encabezado */
     header {
       background-color: var(--surface);
       border-bottom: 1px solid var(--border);
@@ -70,7 +69,7 @@
 
     nav {
       display: flex;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
       align-items: center;
     }
@@ -111,7 +110,6 @@
       max-width: 74ch;
     }
 
-    /* Hero */
     .hero {
       padding-top: 40px;
     }
@@ -175,7 +173,12 @@
       color: var(--primary-dark);
     }
 
-    /* Home: Quiénes somos / Cómo funcionamos / Por qué confiar */
+    .lang-btn {
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
     .pillars-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -205,7 +208,6 @@
       color: var(--muted);
     }
 
-    /* Ciclo de trabajo con visuales */
     .steps-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -258,7 +260,6 @@
       color: var(--muted);
     }
 
-    /* Centro de Inteligencia Animal */
     .cia-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -341,7 +342,6 @@
       max-width: 64ch;
     }
 
-    /* Transparencia y Dashboard Público */
     .dashboard-kpis {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
@@ -442,7 +442,6 @@
       margin: 0 auto;
     }
 
-    /* Controles de Proyectos */
     .catalog-controls {
       display: flex;
       flex-direction: column;
@@ -478,7 +477,6 @@
       font-size: 0.92rem;
     }
 
-    /* Tarjetas de Proyecto */
     .projects-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
@@ -538,7 +536,6 @@
       background: var(--surface-alt);
     }
 
-    /* Vista Individual de Proyecto */
     .detail-panel {
       margin-top: 28px;
       border: 2px solid var(--primary);
@@ -574,7 +571,6 @@
       margin-bottom: 22px;
     }
 
-    /* Separación reforzada: Galería/Evidencias, Documentos/Soportes e Indicadores asociados */
     .evidence-split-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -688,7 +684,6 @@
       color: var(--muted);
     }
 
-    /* Contacto y transparencia */
     .legal-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -738,7 +733,8 @@
       header,
       .catalog-controls,
       .project-footer,
-      #cerrar-detalle {
+      #cerrar-detalle,
+      #lang-toggle {
         display: none;
       }
 
@@ -762,125 +758,128 @@
 <body>
   <header>
     <div class="container nav-wrap">
-      <a class="brand" href="#inicio">FUNDACIÓN DATA LIFE</a>
+      <a class="brand" href="#inicio" data-i18n="brand">DATA LIFE FOUNDATION</a>
       <nav>
-        <a href="#quienes-somos">Inicio</a>
-        <a href="#como-funcionamos">Cómo funcionamos</a>
-        <a href="#inteligencia-animal">Inteligencia Animal</a>
-        <a href="#transparencia">Transparencia y Dashboard</a>
-        <a href="#proyectos">Proyectos</a>
-        <a href="#muestrario-demos">Demos</a>
-        <a href="#contacto">Contacto</a>
+        <a href="#quienes-somos" data-i18n="nav_home">Home</a>
+        <a href="#como-funcionamos" data-i18n="nav_how">How We Work</a>
+        <a href="#inteligencia-animal" data-i18n="nav_cia">Animal Intelligence</a>
+        <a href="#transparencia" data-i18n="nav_transp">Transparency &amp; Dashboard</a>
+        <a href="#proyectos" data-i18n="nav_projects">Projects</a>
+        <a href="#muestrario-demos" data-i18n="nav_demos">Demos</a>
+        <a href="#contacto" data-i18n="nav_contact">Contact</a>
+        <button type="button" id="lang-toggle" class="btn btn-secondary lang-btn" aria-label="Switch language">
+          🌐 EN | ES
+        </button>
       </nav>
     </div>
   </header>
 
   <main id="inicio">
-    <!-- INICIO (Generar confianza) -->
+    <!-- HERO / ABOUT -->
     <section class="hero" id="quienes-somos">
       <div class="container">
         <div class="card-panel">
-          <h1>La transparencia no debería ser una promesa. Debería poder verificarse.</h1>
-          <p>
-            <strong>¿Quiénes somos?</strong> Fundación Data Life es una iniciativa dedicada a
-            transformar datos, evidencia y participación ciudadana en impacto verificable para el
-            bienestar animal, las comunidades vulnerables y el medio ambiente.
+          <h1 data-i18n="hero_title">Transparency shouldn't be a promise. It should be verifiable.</h1>
+          <p data-i18n="hero_desc">
+            Data Life Foundation is an initiative dedicated to turning data, evidence, and civic
+            participation into verifiable impact for animal welfare, vulnerable communities, and the
+            environment.
           </p>
 
           <div class="pillars-grid" id="por-que-confiar">
             <article class="pillar-card">
               <div>
-                <h3>¿Quiénes somos?</h3>
-                <p>
-                  Organización enfocada en medir y documentar acciones sociales, ambientales y de
-                  bienestar animal con rigor metodológico.
+                <h3 data-i18n="pillar1_title">Who are we?</h3>
+                <p data-i18n="pillar1_desc">
+                  An organization focused on measuring and documenting social, environmental, and
+                  animal welfare actions with methodological rigor.
                 </p>
               </div>
             </article>
             <article class="pillar-card">
               <div>
-                <h3>¿Cómo funcionamos?</h3>
-                <p>
-                  Articulamos diagnóstico territorial, ejecución planificada, recolección de
-                  evidencias y publicación abierta de resultados.
+                <h3 data-i18n="pillar2_title">How do we operate?</h3>
+                <p data-i18n="pillar2_desc">
+                  We connect territorial diagnosis, planned execution, evidence collection, and open
+                  publication of results.
                 </p>
               </div>
             </article>
             <article class="pillar-card">
               <div>
-                <h3>¿Por qué confiar?</h3>
-                <p>
-                  Cada indicador busca respaldarse con soportes verificables y trazabilidad documental,
-                  sin cifras infladas ni promesas sin respaldo.
+                <h3 data-i18n="pillar3_title">Why trust us?</h3>
+                <p data-i18n="pillar3_desc">
+                  Every indicator is designed to be backed by verifiable records and document
+                  traceability—without inflated numbers or unsubstantiated promises.
                 </p>
               </div>
             </article>
           </div>
 
           <div class="actions-row">
-            <a class="btn btn-primary" href="#proyectos">Ver Proyectos</a>
-            <a class="btn btn-secondary" href="#transparencia">Ver Transparencia</a>
-            <a class="btn btn-secondary" href="#inteligencia-animal">Centro de Inteligencia Animal</a>
+            <a class="btn btn-primary" href="#proyectos" data-i18n="btn_projects">View Projects</a>
+            <a class="btn btn-secondary" href="#transparencia" data-i18n="btn_transp">View Transparency</a>
+            <a class="btn btn-secondary" href="#inteligencia-animal" data-i18n="btn_cia">Animal Intelligence Center</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- CICLO DE TRABAJO CON IMÁGENES DE REFERENCIA -->
+    <!-- WORK CYCLE -->
     <section id="como-funcionamos">
       <div class="container">
         <div class="card-panel">
-          <h2 class="section-title">¿Cómo funcionamos?</h2>
-          <p class="section-subtitle">
-            Nuestro ciclo conecta el trabajo en territorio con evidencias y consulta pública.
+          <h2 class="section-title" data-i18n="how_title">How do we operate?</h2>
+          <p class="section-subtitle" data-i18n="how_subtitle">
+            Our cycle connects field work with verifiable evidence and public access.
           </p>
           <div class="steps-grid">
             <article class="step-card">
               <img
                 class="step-thumb"
                 src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=700&q=80"
-                alt="Identificamos necesidades en comunidades y entorno exterior"
+                alt="Identifying community and environmental needs"
               />
               <div class="step-body">
                 <div class="step-num">1</div>
-                <h3>Identificamos necesidades</h3>
-                <p>Detectamos brechas en bienestar animal, comunidades y entorno.</p>
+                <h3 data-i18n="step1_title">We identify needs</h3>
+                <p data-i18n="step1_desc">We spot gaps in animal welfare, communities, and the local environment.</p>
               </div>
             </article>
             <article class="step-card">
               <img
                 class="step-thumb"
                 src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=700&q=80"
-                alt="Ejecutamos proyectos en territorio"
+                alt="Executing projects in the field"
               />
               <div class="step-body">
                 <div class="step-num">2</div>
-                <h3>Ejecutamos proyectos</h3>
-                <p>Intervenimos en territorio con acciones planificadas y medibles.</p>
+                <h3 data-i18n="step2_title">We execute projects</h3>
+                <p data-i18n="step2_desc">We carry out planned, measurable interventions on the ground.</p>
               </div>
             </article>
             <article class="step-card">
               <img
                 class="step-thumb"
                 src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=700&q=80"
-                alt="Recolectamos evidencias y registros"
+                alt="Collecting evidence and records"
               />
               <div class="step-body">
                 <div class="step-num">3</div>
-                <h3>Recolectamos evidencias</h3>
-                <p>Registramos soportes, actas, fotos y datos verificables en campo.</p>
+                <h3 data-i18n="step3_title">We collect evidence</h3>
+                <p data-i18n="step3_desc">We log supporting documents, records, photos, and verifiable field data.</p>
               </div>
             </article>
             <article class="step-card">
               <img
                 class="step-thumb"
                 src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=700&q=80"
-                alt="Analizamos impacto y publicamos resultados"
+                alt="Analyzing impact and publishing results"
               />
               <div class="step-body">
                 <div class="step-num">4</div>
-                <h3>Analizamos impacto y publicamos</h3>
-                <p>Evaluamos métricas y abrimos los hallazgos a consulta pública.</p>
+                <h3 data-i18n="step4_title">We analyze &amp; publish</h3>
+                <p data-i18n="step4_desc">We evaluate metrics and open findings for public review.</p>
               </div>
             </article>
           </div>
@@ -888,169 +887,157 @@
       </div>
     </section>
 
-    <!-- CENTRO DE INTELIGENCIA ANIMAL -->
+    <!-- ANIMAL INTELLIGENCE CENTER -->
     <section id="inteligencia-animal">
       <div class="container">
         <div class="card-panel">
-          <h2 class="section-title">Centro de Inteligencia Animal</h2>
-          <p class="section-subtitle">
-            Sistema de monitoreo, participación comunitaria y análisis de datos sobre bienestar
-            animal en territorio, estructurado para registrar hallazgos con evidencia verificable.
+          <h2 class="section-title" data-i18n="cia_title">Animal Intelligence Center</h2>
+          <p class="section-subtitle" data-i18n="cia_subtitle">
+            Monitoring, community participation, and data analysis system for animal welfare in the
+            field, structured to record findings with verifiable evidence.
           </p>
 
           <div class="cia-grid">
             <article class="cia-card alert-accent">
               <div>
-                <span class="cia-badge">Módulo 1 · Alertas</span>
+                <span class="cia-badge" data-i18n="cia_m1_badge">Module 1 · Alerts</span>
                 <div class="cia-val">0</div>
-                <h3>Alertas</h3>
+                <h3 data-i18n="cia_m1_title">Alerts</h3>
               </div>
-              <p>
-                Avisos tempranos sobre casos prioritarios de abandono, vulnerabilidad o riesgo en
-                vía pública.
+              <p data-i18n="cia_m1_desc">
+                Early warnings on priority cases of abandonment, vulnerability, or street hazards.
               </p>
             </article>
 
             <article class="cia-card">
               <div>
-                <span class="cia-badge">Módulo 2 · Tendencias</span>
+                <span class="cia-badge" data-i18n="cia_m2_badge">Module 2 · Trends</span>
                 <div class="cia-val">0</div>
-                <h3>Tendencias</h3>
+                <h3 data-i18n="cia_m2_title">Trends</h3>
               </div>
-              <p>
-                Comportamientos recurrentes, zonas de mayor incidencia y evolución temporal de
-                reportes.
+              <p data-i18n="cia_m2_desc">
+                Recurring patterns, higher-incidence zones, and report evolution over time.
               </p>
             </article>
 
             <article class="cia-card crisis-accent">
               <div>
-                <span class="cia-badge">Módulo 3 · Crisis</span>
+                <span class="cia-badge" data-i18n="cia_m3_badge">Module 3 · Crisis</span>
                 <div class="cia-val">0</div>
-                <h3>Crisis</h3>
+                <h3 data-i18n="cia_m3_title">Crisis</h3>
               </div>
-              <p>
-                Situaciones críticas o de emergencia colectiva que demandan articulación y
-                seguimiento urgente.
+              <p data-i18n="cia_m3_desc">
+                Critical situations or collective emergencies requiring urgent coordination and tracking.
               </p>
             </article>
 
             <article class="cia-card citizen-accent">
               <div>
-                <span class="cia-badge">Módulo 4 · Observatorio</span>
+                <span class="cia-badge" data-i18n="cia_m4_badge">Module 4 · Observatory</span>
                 <div class="cia-val">0</div>
-                <h3>Reportes Ciudadanos</h3>
+                <h3 data-i18n="cia_m4_title">Citizen Reports</h3>
               </div>
-              <p>
-                Registros enviados por la comunidad con ubicación, fecha y respaldo visual para
-                validación.
+              <p data-i18n="cia_m4_desc">
+                Community-submitted records with location, date, and visual proof for validation.
               </p>
             </article>
 
             <article class="cia-card">
               <div>
-                <span class="cia-badge">Módulo 5 · Analítica</span>
+                <span class="cia-badge" data-i18n="cia_m5_badge">Module 5 · Analytics</span>
                 <div class="cia-val">0</div>
-                <h3>Analítica</h3>
+                <h3 data-i18n="cia_m5_title">Analytics</h3>
               </div>
-              <p>
-                Indicadores consolidados, cruces territoriales y tableros abiertos para la toma de
-                decisiones.
+              <p data-i18n="cia_m5_desc">
+                Consolidated indicators, location breakdowns, and open dashboards for decision-making.
               </p>
             </article>
           </div>
 
           <div class="cia-observatory-bar">
             <div>
-              <h3>Observatorio Ciudadano de Bienestar Animal</h3>
-              <p>
-                Canal abierto para recibir reportes comunitarios verificables y alimentar la base
-                analítica de Fundación Data Life.
+              <h3 data-i18n="cia_obs_title">Citizen Animal Welfare Observatory</h3>
+              <p data-i18n="cia_obs_desc">
+                Open channel to receive verifiable community reports and feed Data Life Foundation's
+                analytical dataset.
               </p>
             </div>
-            <a class="btn btn-primary" href="#contacto">Enviar reporte ciudadano</a>
+            <a class="btn btn-primary" href="#contacto" data-i18n="cia_obs_btn">Submit citizen report</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- TRANSPARENCIA Y DASHBOARD PÚBLICO -->
+    <!-- TRANSPARENCY & PUBLIC DASHBOARD -->
     <section id="transparencia">
       <div class="container">
         <div class="card-panel">
-          <h2 class="section-title">Transparencia y Dashboard Público</h2>
-          <p class="section-subtitle">
-            Visualización abierta de indicadores consolidados, metodología de seguimiento, reportes
-            y soportes verificables de Fundación Data Life.
+          <h2 class="section-title" data-i18n="transp_title">Transparency &amp; Public Dashboard</h2>
+          <p class="section-subtitle" data-i18n="transp_subtitle">
+            Open visualization of consolidated indicators, tracking methodology, reports, and
+            verifiable records from Data Life Foundation.
           </p>
 
-          <!-- Indicadores globales en 0 -->
           <div class="dashboard-kpis">
             <div class="dash-kpi-card">
               <div class="dash-kpi-val">0</div>
-              <div class="dash-kpi-label">Proyectos activos</div>
-              <div class="dash-kpi-sub">En ejecución verificada</div>
+              <div class="dash-kpi-label" data-i18n="kpi1_label">Active projects</div>
+              <div class="dash-kpi-sub" data-i18n="kpi1_sub">Under verified execution</div>
             </div>
             <div class="dash-kpi-card">
               <div class="dash-kpi-val">0</div>
-              <div class="dash-kpi-label">Beneficiarios</div>
-              <div class="dash-kpi-sub">Personas y animales atendidos</div>
+              <div class="dash-kpi-label" data-i18n="kpi2_label">Beneficiaries</div>
+              <div class="dash-kpi-sub" data-i18n="kpi2_sub">People and animals reached</div>
             </div>
             <div class="dash-kpi-card">
               <div class="dash-kpi-val">0</div>
-              <div class="dash-kpi-label">Evidencias</div>
-              <div class="dash-kpi-sub">Registros y soportes publicados</div>
+              <div class="dash-kpi-label" data-i18n="kpi3_label">Evidence items</div>
+              <div class="dash-kpi-sub" data-i18n="kpi3_sub">Published records and proofs</div>
             </div>
             <div class="dash-kpi-card">
               <div class="dash-kpi-val">0</div>
-              <div class="dash-kpi-label">Iniciativas</div>
-              <div class="dash-kpi-sub">Programas formulados y estacionales</div>
+              <div class="dash-kpi-label" data-i18n="kpi4_label">Initiatives</div>
+              <div class="dash-kpi-sub" data-i18n="kpi4_sub">Planned and seasonal programs</div>
             </div>
             <div class="dash-kpi-card">
               <div class="dash-kpi-val">0</div>
-              <div class="dash-kpi-label">Impacto ambiental</div>
-              <div class="dash-kpi-sub">Acciones de conservación y entorno</div>
+              <div class="dash-kpi-label" data-i18n="kpi5_label">Environmental impact</div>
+              <div class="dash-kpi-sub" data-i18n="kpi5_sub">Conservation &amp; habitat actions</div>
             </div>
             <div class="dash-kpi-card">
               <div class="dash-kpi-val">0</div>
-              <div class="dash-kpi-label">Impacto social</div>
-              <div class="dash-kpi-sub">Intervenciones comunitarias</div>
+              <div class="dash-kpi-label" data-i18n="kpi6_label">Social impact</div>
+              <div class="dash-kpi-sub" data-i18n="kpi6_sub">Community interventions</div>
             </div>
           </div>
 
-          <!-- Pilares de Transparencia -->
           <div class="transparency-pillars">
             <article class="transp-item">
-              <h3>Indicadores</h3>
-              <p>
-                Métricas estandarizadas por proyecto y línea de acción, actualizadas conforme se
-                validan los registros en campo.
+              <h3 data-i18n="tp1_title">Indicators</h3>
+              <p data-i18n="tp1_desc">
+                Standardized metrics by project and track, updated as field records are validated.
               </p>
             </article>
             <article class="transp-item">
-              <h3>Reportes</h3>
-              <p>
-                Informes periódicos de avance, ejecución y cierre disponibles para consulta abierta
-                de aliados y ciudadanía.
+              <h3 data-i18n="tp2_title">Reports</h3>
+              <p data-i18n="tp2_desc">
+                Periodic progress, execution, and closure reports open to partners and the public.
               </p>
             </article>
             <article class="transp-item">
-              <h3>Evidencias</h3>
-              <p>
-                Soportes documentales, actas y registros fotográficos vinculados directamente a cada
-                resultado reportado.
+              <h3 data-i18n="tp3_title">Evidence</h3>
+              <p data-i18n="tp3_desc">
+                Supporting documents, records, and photographic logs linked directly to each reported outcome.
               </p>
             </article>
             <article class="transp-item">
-              <h3>Metodología</h3>
-              <p>
-                Trazabilidad de extremo a extremo desde el diagnóstico inicial hasta la validación
-                final de impacto, protegiendo datos personales.
+              <h3 data-i18n="tp4_title">Methodology</h3>
+              <p data-i18n="tp4_desc">
+                End-to-end traceability from initial diagnosis to final impact validation, while protecting personal data.
               </p>
             </article>
           </div>
 
-          <!-- Contenedor del Dashboard Público -->
           <div class="public-dashboard-box">
             <div class="bars-preview" aria-hidden="true">
               <span></span>
@@ -1059,75 +1046,75 @@
               <span></span>
               <span></span>
             </div>
-            <h3>Dashboard público de seguimiento</h3>
-            <p>
-              Panel consolidado para explorar series de tiempo, distribución por categoría y estado
-              de ejecución una vez se publiquen los primeros registros operativos.
+            <h3 data-i18n="dash_box_title">Public tracking dashboard</h3>
+            <p data-i18n="dash_box_desc">
+              Consolidated view to explore time series, breakdown by category, and execution status
+              once initial operational records are published.
             </p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- CATÁLOGO Y DETALLE DE PROYECTO -->
+    <!-- PROJECTS CATALOG & DETAIL -->
     <section id="proyectos">
       <div class="container">
         <div class="card-panel">
-          <h2 class="section-title">Proyectos — ¿Qué están haciendo exactamente?</h2>
-          <p class="section-subtitle">
-            Explora las iniciativas sociales y ambientales impulsadas por Fundación Data Life. Cada
-            proyecto incluye objetivos, evidencias, indicadores y seguimiento público.
+          <h2 class="section-title" data-i18n="proj_title">Projects — What are we actually doing?</h2>
+          <p class="section-subtitle" data-i18n="proj_subtitle">
+            Explore social and environmental initiatives driven by Data Life Foundation. Each project
+            includes goals, evidence, indicators, and public tracking.
           </p>
 
           <div class="catalog-controls">
-            <div class="actions-row" role="group" aria-label="Estado rápido">
-              <button type="button" class="btn btn-secondary" data-quick-status="Activo">Activos</button>
-              <button type="button" class="btn btn-secondary" data-quick-status="Finalizado">Finalizados</button>
-              <button type="button" class="btn btn-secondary active" data-quick-status="Todos">Todos</button>
+            <div class="actions-row" role="group" aria-label="Quick status filter">
+              <button type="button" class="btn btn-secondary" data-quick-status="Activo" data-i18n="q_active">Active</button>
+              <button type="button" class="btn btn-secondary" data-quick-status="Finalizado" data-i18n="q_finished">Completed</button>
+              <button type="button" class="btn btn-secondary active" data-quick-status="Todos" data-i18n="q_all">All</button>
             </div>
 
             <div class="filters-grid">
               <div class="filter-group">
-                <label for="filtro-categoria">Categoría</label>
+                <label for="filtro-categoria" data-i18n="f_cat_label">Category</label>
                 <select id="filtro-categoria">
-                  <option value="Todas">Todas</option>
-                  <option value="Bienestar Animal">Bienestar Animal</option>
-                  <option value="Conservación">Conservación</option>
-                  <option value="Educación">Educación</option>
-                  <option value="Comunidad">Comunidad</option>
-                  <option value="Investigación">Investigación</option>
-                  <option value="Comunidades vulnerables">Comunidades vulnerables</option>
-                  <option value="Músculo financiero autosostenible">Músculo financiero autosostenible</option>
-                  <option value="Navidad Feliz">Navidad Feliz (Estacional)</option>
+                  <option value="Todas" data-i18n="opt_all">All</option>
+                  <option value="Bienestar Animal" data-i18n="opt_cat_animal">Animal Welfare</option>
+                  <option value="Conservación" data-i18n="opt_cat_conservation">Conservation</option>
+                  <option value="Educación" data-i18n="opt_cat_education">Education</option>
+                  <option value="Comunidad" data-i18n="opt_cat_community">Community</option>
+                  <option value="Investigación" data-i18n="opt_cat_research">Research</option>
+                  <option value="Comunidades vulnerables" data-i18n="opt_cat_vulnerable">Vulnerable Communities</option>
+                  <option value="Músculo financiero autosostenible" data-i18n="opt_cat_self_sustaining">Self-Sustaining Financial Engine</option>
+                  <option value="Navidad Feliz" data-i18n="opt_cat_christmas">Happy Holiday (Seasonal)</option>
                 </select>
               </div>
 
               <div class="filter-group">
-                <label for="filtro-estado">Estado</label>
+                <label for="filtro-estado" data-i18n="f_status_label">Status</label>
                 <select id="filtro-estado">
-                  <option value="Todos">Todos</option>
-                  <option value="Activo">🟢 Activo</option>
-                  <option value="En preparación">🟡 En preparación</option>
-                  <option value="Finalizado">⚪ Finalizado</option>
+                  <option value="Todos" data-i18n="opt_all">All</option>
+                  <option value="Activo" data-i18n="opt_st_active">🟢 Active</option>
+                  <option value="En preparación" data-i18n="opt_st_prep">🟡 In preparation</option>
+                  <option value="Finalizado" data-i18n="opt_st_done">⚪ Completed</option>
                 </select>
               </div>
 
               <div class="filter-group">
-                <label for="filtro-ubicacion">Ubicación</label>
+                <label for="filtro-ubicacion" data-i18n="f_loc_label">Location</label>
                 <select id="filtro-ubicacion">
-                  <option value="Todas">Todas</option>
+                  <option value="Todas" data-i18n="opt_all">All</option>
                   <option value="Barranquilla, Atlántico">Barranquilla, Atlántico</option>
-                  <option value="Por definir">Por definir</option>
+                  <option value="Por definir" data-i18n="opt_tbd">To be defined</option>
                 </select>
               </div>
 
               <div class="filter-group">
-                <label for="filtro-anio">Año</label>
+                <label for="filtro-anio" data-i18n="f_year_label">Year</label>
                 <select id="filtro-anio">
-                  <option value="Todos">Todos</option>
+                  <option value="Todos" data-i18n="opt_all">All</option>
                   <option value="2027">2027</option>
                   <option value="2026">2026</option>
-                  <option value="Por definir">Por definir</option>
+                  <option value="Por definir" data-i18n="opt_tbd">To be defined</option>
                 </select>
               </div>
             </div>
@@ -1135,7 +1122,7 @@
 
           <div id="lista-proyectos" class="projects-grid"></div>
 
-          <!-- VISTA INDIVIDUAL DE PROYECTO -->
+          <!-- PROJECT DETAIL PANEL -->
           <div id="detalle-proyecto" class="detail-panel" hidden>
             <div class="detail-header">
               <div>
@@ -1147,152 +1134,151 @@
                   <span id="det-categoria"></span>
                 </div>
               </div>
-              <button type="button" class="btn btn-secondary" id="cerrar-detalle">Cerrar detalle</button>
+              <button type="button" class="btn btn-secondary" id="cerrar-detalle" data-i18n="det_close">Close details</button>
             </div>
 
             <div class="detail-grid-2">
               <div class="sub-box">
-                <h4>Problema detectado</h4>
+                <h4 data-i18n="det_problem_h">Detected problem</h4>
                 <p id="det-problema"></p>
               </div>
               <div class="sub-box">
-                <h4>Objetivo</h4>
+                <h4 data-i18n="det_goal_h">Objective</h4>
                 <p id="det-objetivo"></p>
               </div>
               <div class="sub-box">
-                <h4>Alcance</h4>
+                <h4 data-i18n="det_scope_h">Scope</h4>
                 <p id="det-alcance"></p>
               </div>
               <div class="sub-box">
-                <h4>Resultados esperados</h4>
+                <h4 data-i18n="det_expected_h">Expected outcomes</h4>
                 <p id="det-resultados-esperados"></p>
               </div>
             </div>
 
-            <h4 style="margin-bottom: 10px;">Progreso y Línea de tiempo</h4>
+            <h4 style="margin-bottom: 10px;" data-i18n="det_timeline_h">Progress &amp; Timeline</h4>
             <div class="timeline-flow">
-              <span class="timeline-step">Diagnóstico</span>
+              <span class="timeline-step" data-i18n="tl_1">Diagnosis</span>
               <span class="timeline-arrow">↓</span>
-              <span class="timeline-step">Preparación y validación</span>
+              <span class="timeline-step" data-i18n="tl_2">Preparation &amp; validation</span>
               <span class="timeline-arrow">↓</span>
-              <span class="timeline-step">Ejecución</span>
+              <span class="timeline-step" data-i18n="tl_3">Execution</span>
               <span class="timeline-arrow">↓</span>
-              <span class="timeline-step">Seguimiento y ciclo</span>
+              <span class="timeline-step" data-i18n="tl_4">Monitoring &amp; cycle</span>
               <span class="timeline-arrow">↓</span>
-              <span class="timeline-step">Cierre y evaluación</span>
+              <span class="timeline-step" data-i18n="tl_5">Closure &amp; evaluation</span>
             </div>
 
-            <!-- BLOQUES SEPARADOS VISUALMENTE: Galería/Evidencias | Documentos/Soportes | Indicadores asociados -->
             <div class="evidence-split-grid">
               <div class="sub-box accent-teal">
-                <h4>1. Galería y Evidencias</h4>
+                <h4 data-i18n="det_ev_h">1. Gallery &amp; Evidence</h4>
                 <p id="det-evidencias-desc"></p>
                 <div class="evidence-tags">
-                  <span class="tag">Fotos de campo</span>
-                  <span class="tag">Videos</span>
-                  <span class="tag">Registros visuales</span>
+                  <span class="tag" data-i18n="tag_photos">Field photos</span>
+                  <span class="tag" data-i18n="tag_videos">Videos</span>
+                  <span class="tag" data-i18n="tag_visuals">Visual logs</span>
                 </div>
               </div>
 
               <div class="sub-box accent-blue">
-                <h4>2. Documentos y Soportes</h4>
+                <h4 data-i18n="det_docs_h">2. Documents &amp; Records</h4>
                 <p id="det-trazabilidad-desc"></p>
                 <ul class="doc-list">
-                  <li>Actas de entrega y seguimiento</li>
-                  <li>Informes técnicos y reportes</li>
-                  <li>Soportes documentales verificables</li>
+                  <li data-i18n="doc_1">Delivery &amp; follow-up records</li>
+                  <li data-i18n="doc_2">Technical &amp; progress reports</li>
+                  <li data-i18n="doc_3">Verifiable supporting documents</li>
                 </ul>
                 <div class="actions-row" style="margin-top: 12px;">
-                  <a class="btn btn-primary" id="det-btn-soportes" href="#contacto">Ver soportes</a>
+                  <a class="btn btn-primary" id="det-btn-soportes" href="#contacto" data-i18n="det_btn_docs">View records</a>
                 </div>
               </div>
 
               <div class="sub-box accent-slate">
-                <h4>3. Indicadores Asociados</h4>
+                <h4 data-i18n="det_ind_h">3. Associated Indicators</h4>
                 <p id="det-metricas-desc"></p>
                 <div class="kpi-row" style="margin-top: 12px; margin-bottom: 0;">
                   <div class="kpi-box">
                     <div class="kpi-num" id="det-beneficiarios">0</div>
-                    <div class="kpi-txt">Beneficiarios</div>
+                    <div class="kpi-txt" data-i18n="m_ben">Beneficiaries</div>
                   </div>
                   <div class="kpi-box">
                     <div class="kpi-num" id="det-evidencias">0</div>
-                    <div class="kpi-txt">Evidencias</div>
+                    <div class="kpi-txt" data-i18n="m_ev">Evidence</div>
                   </div>
                   <div class="kpi-box">
                     <div class="kpi-num" id="det-actividades">0</div>
-                    <div class="kpi-txt">Actividades</div>
+                    <div class="kpi-txt" data-i18n="m_act">Activities</div>
                   </div>
                   <div class="kpi-box">
                     <div class="kpi-num" id="det-aliados">0</div>
-                    <div class="kpi-txt">Aliados</div>
+                    <div class="kpi-txt" data-i18n="m_all">Partners</div>
                   </div>
                 </div>
               </div>
             </div>
 
             <div class="sub-box">
-              <h4>Impacto y Aprendizajes</h4>
+              <h4 data-i18n="det_imp_h">Impact &amp; Learnings</h4>
               <p id="det-impacto-msg"></p>
-              <p id="det-cambio-wrap"><strong>¿Qué cambió?</strong> <span id="det-cambio"></span></p>
-              <p id="det-generado-wrap"><strong>¿Qué resultados generó?</strong> <span id="det-generado"></span></p>
-              <p id="det-aprendido-wrap"><strong>¿Qué aprendimos?</strong> <span id="det-aprendido"></span></p>
+              <p id="det-cambio-wrap"><strong data-i18n="lbl_change">What changed?</strong> <span id="det-cambio"></span></p>
+              <p id="det-generado-wrap"><strong data-i18n="lbl_generated">What results were generated?</strong> <span id="det-generado"></span></p>
+              <p id="det-aprendido-wrap"><strong data-i18n="lbl_learned">What did we learn?</strong> <span id="det-aprendido"></span></p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- EXPLORADOR DE PROTOTIPOS -->
+    <!-- PROTOTYPE SHOWCASE -->
     <section id="muestrario-demos">
       <div class="container">
         <div class="card-panel">
-          <h2 class="section-title">Prototipos de la Fundación</h2>
-          <p class="section-subtitle">
-            Prototipos funcionales enfocados directamente en el apoyo comunitario, las ESAL aliadas y el bienestar animal.
+          <h2 class="section-title" data-i18n="demos_title">Foundation Prototypes</h2>
+          <p class="section-subtitle" data-i18n="demos_subtitle">
+            Functional prototypes focused directly on community support, partner non-profits (ESAL), and animal welfare.
           </p>
           <div class="pillars-grid" style="margin-bottom: 0;">
             <article class="pillar-card">
               <div>
-                <h3>Veterinaria</h3>
-                <p>Atención clínica, servicios y contacto directo.</p>
+                <h3 data-i18n="demo1_title">Veterinary</h3>
+                <p data-i18n="demo1_desc">Clinical care, services, and direct contact.</p>
               </div>
-              <a class="btn btn-secondary" href="demos/veterinaria/index.html">Abrir demo</a>
+              <a class="btn btn-secondary" href="demos/veterinaria/index.html" data-i18n="demo_btn">Open demo</a>
             </article>
             <article class="pillar-card">
               <div>
-                <h3>Bienes Digitales</h3>
-                <p>Recursos descargables con enfoque comunitario y ESAL aliadas.</p>
+                <h3 data-i18n="demo2_title">Digital Goods</h3>
+                <p data-i18n="demo2_desc">Downloadable resources with a community and partner non-profit focus.</p>
               </div>
-              <a class="btn btn-secondary" href="demos/digitales/index.html">Abrir demo</a>
+              <a class="btn btn-secondary" href="demos/digitales/index.html" data-i18n="demo_btn">Open demo</a>
             </article>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- CONTACTO Y TRANSPARENCIA LEGAL -->
+    <!-- CONTACT & INSTITUTIONAL BACKING -->
     <section id="contacto">
       <div class="container">
         <div class="card-panel">
-          <h2 class="section-title">Contacto y respaldo institucional</h2>
-          <p class="section-subtitle">
-            Identificación formal de Fundación Data Life y canales de veeduría y consulta.
+          <h2 class="section-title" data-i18n="contact_title">Contact &amp; institutional backing</h2>
+          <p class="section-subtitle" data-i18n="contact_subtitle">
+            Formal identification of Data Life Foundation and channels for oversight and inquiries.
           </p>
           <div class="legal-grid">
             <div class="legal-box">
-              <h3>Identificación y contacto</h3>
+              <h3 data-i18n="legal1_title">Identification &amp; contact</h3>
               <p>
                 <strong>Fundación Data Life</strong><br />
                 NIT: 902127537-1<br />
-                Contacto: <a href="mailto:datafaunalife@gmail.com">datafaunalife@gmail.com</a>
+                <span data-i18n="legal1_email_lbl">Contact:</span> <a href="mailto:datafaunalife@gmail.com">datafaunalife@gmail.com</a>
               </p>
             </div>
             <div class="legal-box">
-              <h3>Protección de datos y trazabilidad</h3>
-              <p>
-                Los indicadores y soportes publicados priorizan la trazabilidad y el anonimato de
-                datos personales conforme a la normativa aplicable de protección de datos.
+              <h3 data-i18n="legal2_title">Data protection &amp; traceability</h3>
+              <p data-i18n="legal2_desc">
+                Published indicators and supporting records prioritize traceability and personal data
+                anonymization in accordance with applicable data protection laws.
               </p>
             </div>
           </div>
@@ -1309,116 +1295,483 @@
   </footer>
 
   <script>
+    const I18N = {
+      en: {
+        brand: "DATA LIFE FOUNDATION",
+        nav_home: "Home",
+        nav_how: "How We Work",
+        nav_cia: "Animal Intelligence",
+        nav_transp: "Transparency & Dashboard",
+        nav_projects: "Projects",
+        nav_demos: "Demos",
+        nav_contact: "Contact",
+        hero_title: "Transparency shouldn't be a promise. It should be verifiable.",
+        hero_desc: "Data Life Foundation is an initiative dedicated to turning data, evidence, and civic participation into verifiable impact for animal welfare, vulnerable communities, and the environment.",
+        pillar1_title: "Who are we?",
+        pillar1_desc: "An organization focused on measuring and documenting social, environmental, and animal welfare actions with methodological rigor.",
+        pillar2_title: "How do we operate?",
+        pillar2_desc: "We connect territorial diagnosis, planned execution, evidence collection, and open publication of results.",
+        pillar3_title: "Why trust us?",
+        pillar3_desc: "Every indicator is designed to be backed by verifiable records and document traceability—without inflated numbers or unsubstantiated promises.",
+        btn_projects: "View Projects",
+        btn_transp: "View Transparency",
+        btn_cia: "Animal Intelligence Center",
+        how_title: "How do we operate?",
+        how_subtitle: "Our cycle connects field work with verifiable evidence and public access.",
+        step1_title: "We identify needs",
+        step1_desc: "We spot gaps in animal welfare, communities, and the local environment.",
+        step2_title: "We execute projects",
+        step2_desc: "We carry out planned, measurable interventions on the ground.",
+        step3_title: "We collect evidence",
+        step3_desc: "We log supporting documents, records, photos, and verifiable field data.",
+        step4_title: "We analyze & publish",
+        step4_desc: "We evaluate metrics and open findings for public review.",
+        cia_title: "Animal Intelligence Center",
+        cia_subtitle: "Monitoring, community participation, and data analysis system for animal welfare in the field, structured to record findings with verifiable evidence.",
+        cia_m1_badge: "Module 1 · Alerts",
+        cia_m1_title: "Alerts",
+        cia_m1_desc: "Early warnings on priority cases of abandonment, vulnerability, or street hazards.",
+        cia_m2_badge: "Module 2 · Trends",
+        cia_m2_title: "Trends",
+        cia_m2_desc: "Recurring patterns, higher-incidence zones, and report evolution over time.",
+        cia_m3_badge: "Module 3 · Crisis",
+        cia_m3_title: "Crisis",
+        cia_m3_desc: "Critical situations or collective emergencies requiring urgent coordination and tracking.",
+        cia_m4_badge: "Module 4 · Observatory",
+        cia_m4_title: "Citizen Reports",
+        cia_m4_desc: "Community-submitted records with location, date, and visual proof for validation.",
+        cia_m5_badge: "Module 5 · Analytics",
+        cia_m5_title: "Analytics",
+        cia_m5_desc: "Consolidated indicators, location breakdowns, and open dashboards for decision-making.",
+        cia_obs_title: "Citizen Animal Welfare Observatory",
+        cia_obs_desc: "Open channel to receive verifiable community reports and feed Data Life Foundation's analytical dataset.",
+        cia_obs_btn: "Submit citizen report",
+        transp_title: "Transparency & Public Dashboard",
+        transp_subtitle: "Open visualization of consolidated indicators, tracking methodology, reports, and verifiable records from Data Life Foundation.",
+        kpi1_label: "Active projects",
+        kpi1_sub: "Under verified execution",
+        kpi2_label: "Beneficiaries",
+        kpi2_sub: "People and animals reached",
+        kpi3_label: "Evidence items",
+        kpi3_sub: "Published records and proofs",
+        kpi4_label: "Initiatives",
+        kpi4_sub: "Planned and seasonal programs",
+        kpi5_label: "Environmental impact",
+        kpi5_sub: "Conservation & habitat actions",
+        kpi6_label: "Social impact",
+        kpi6_sub: "Community interventions",
+        tp1_title: "Indicators",
+        tp1_desc: "Standardized metrics by project and track, updated as field records are validated.",
+        tp2_title: "Reports",
+        tp2_desc: "Periodic progress, execution, and closure reports open to partners and the public.",
+        tp3_title: "Evidence",
+        tp3_desc: "Supporting documents, records, and photographic logs linked directly to each reported outcome.",
+        tp4_title: "Methodology",
+        tp4_desc: "End-to-end traceability from initial diagnosis to final impact validation, while protecting personal data.",
+        dash_box_title: "Public tracking dashboard",
+        dash_box_desc: "Consolidated view to explore time series, breakdown by category, and execution status once initial operational records are published.",
+        proj_title: "Projects — What are we actually doing?",
+        proj_subtitle: "Explore social and environmental initiatives driven by Data Life Foundation. Each project includes goals, evidence, indicators, and public tracking.",
+        q_active: "Active",
+        q_finished: "Completed",
+        q_all: "All",
+        f_cat_label: "Category",
+        f_status_label: "Status",
+        f_loc_label: "Location",
+        f_year_label: "Year",
+        opt_all: "All",
+        opt_tbd: "To be defined",
+        opt_cat_animal: "Animal Welfare",
+        opt_cat_conservation: "Conservation",
+        opt_cat_education: "Education",
+        opt_cat_community: "Community",
+        opt_cat_research: "Research",
+        opt_cat_vulnerable: "Vulnerable Communities",
+        opt_cat_self_sustaining: "Self-Sustaining Financial Engine",
+        opt_cat_christmas: "Happy Holiday (Seasonal)",
+        opt_st_active: "🟢 Active",
+        opt_st_prep: "🟡 In preparation",
+        opt_st_done: "⚪ Completed",
+        card_status: "Status:",
+        card_category: "Category:",
+        card_beneficiaries: "Beneficiaries:",
+        card_evidence: "Evidence:",
+        card_date: "Date:",
+        card_btn: "View details",
+        empty_projects: "No projects match the selected filters.",
+        det_close: "Close details",
+        det_problem_h: "Detected problem",
+        det_goal_h: "Objective",
+        det_scope_h: "Scope",
+        det_expected_h: "Expected outcomes",
+        det_timeline_h: "Progress & Timeline",
+        tl_1: "Diagnosis",
+        tl_2: "Preparation & validation",
+        tl_3: "Execution",
+        tl_4: "Monitoring & cycle",
+        tl_5: "Closure & evaluation",
+        det_ev_h: "1. Gallery & Evidence",
+        tag_photos: "Field photos",
+        tag_videos: "Videos",
+        tag_visuals: "Visual logs",
+        det_docs_h: "2. Documents & Records",
+        doc_1: "Delivery & follow-up records",
+        doc_2: "Technical & progress reports",
+        doc_3: "Verifiable supporting documents",
+        det_btn_docs: "View records",
+        det_ind_h: "3. Associated Indicators",
+        m_ben: "Beneficiaries",
+        m_ev: "Evidence",
+        m_act: "Activities",
+        m_all: "Partners",
+        det_imp_h: "Impact & Learnings",
+        det_imp_pending: "Impact results and learnings will be published as project phases advance.",
+        lbl_change: "What changed?",
+        lbl_generated: "What results were generated?",
+        lbl_learned: "What did we learn?",
+        demos_title: "Foundation Prototypes",
+        demos_subtitle: "Functional prototypes focused directly on community support, partner non-profits (ESAL), and animal welfare.",
+        demo1_title: "Veterinary",
+        demo1_desc: "Clinical care, services, and direct contact.",
+        demo2_title: "Digital Goods",
+        demo2_desc: "Downloadable resources with a community and partner non-profit focus.",
+        demo_btn: "Open demo",
+        contact_title: "Contact & institutional backing",
+        contact_subtitle: "Formal identification of Data Life Foundation and channels for oversight and inquiries.",
+        legal1_title: "Identification & contact",
+        legal1_email_lbl: "Contact:",
+        legal2_title: "Data protection & traceability",
+        legal2_desc: "Published indicators and supporting records prioritize traceability and personal data anonymization in accordance with applicable data protection laws."
+      },
+      es: {
+        brand: "FUNDACIÓN DATA LIFE",
+        nav_home: "Inicio",
+        nav_how: "Cómo funcionamos",
+        nav_cia: "Inteligencia Animal",
+        nav_transp: "Transparencia y Dashboard",
+        nav_projects: "Proyectos",
+        nav_demos: "Demos",
+        nav_contact: "Contacto",
+        hero_title: "La transparencia no debería ser una promesa. Debería poder verificarse.",
+        hero_desc: "Fundación Data Life es una iniciativa dedicada a transformar datos, evidencia y participación ciudadana en impacto verificable para el bienestar animal, las comunidades vulnerables y el medio ambiente.",
+        pillar1_title: "¿Quiénes somos?",
+        pillar1_desc: "Organización enfocada en medir y documentar acciones sociales, ambientales y de bienestar animal con rigor metodológico.",
+        pillar2_title: "¿Cómo funcionamos?",
+        pillar2_desc: "Articulamos diagnóstico territorial, ejecución planificada, recolección de evidencias y publicación abierta de resultados.",
+        pillar3_title: "¿Por qué confiar?",
+        pillar3_desc: "Cada indicador busca respaldarse con soportes verificables y trazabilidad documental, sin cifras infladas ni promesas sin respaldo.",
+        btn_projects: "Ver Proyectos",
+        btn_transp: "Ver Transparencia",
+        btn_cia: "Centro de Inteligencia Animal",
+        how_title: "¿Cómo funcionamos?",
+        how_subtitle: "Nuestro ciclo conecta el trabajo en territorio con evidencias y consulta pública.",
+        step1_title: "Identificamos necesidades",
+        step1_desc: "Detectamos brechas en bienestar animal, comunidades y entorno.",
+        step2_title: "Ejecutamos proyectos",
+        step2_desc: "Intervenimos en territorio con acciones planificadas y medibles.",
+        step3_title: "Recolectamos evidencias",
+        step3_desc: "Registramos soportes, actas, fotos y datos verificables en campo.",
+        step4_title: "Analizamos impacto y publicamos",
+        step4_desc: "Evaluamos métricas y abrimos los hallazgos a consulta pública.",
+        cia_title: "Centro de Inteligencia Animal",
+        cia_subtitle: "Sistema de monitoreo, participación comunitaria y análisis de datos sobre bienestar animal en territorio, estructurado para registrar hallazgos con evidencia verificable.",
+        cia_m1_badge: "Módulo 1 · Alertas",
+        cia_m1_title: "Alertas",
+        cia_m1_desc: "Avisos tempranos sobre casos prioritarios de abandono, vulnerabilidad o riesgo en vía pública.",
+        cia_m2_badge: "Módulo 2 · Tendencias",
+        cia_m2_title: "Tendencias",
+        cia_m2_desc: "Comportamientos recurrentes, zonas de mayor incidencia y evolución temporal de reportes.",
+        cia_m3_badge: "Módulo 3 · Crisis",
+        cia_m3_title: "Crisis",
+        cia_m3_desc: "Situaciones críticas o de emergencia colectiva que demandan articulación y seguimiento urgente.",
+        cia_m4_badge: "Módulo 4 · Observatorio",
+        cia_m4_title: "Reportes Ciudadanos",
+        cia_m4_desc: "Registros enviados por la comunidad con ubicación, fecha y respaldo visual para validación.",
+        cia_m5_badge: "Módulo 5 · Analítica",
+        cia_m5_title: "Analítica",
+        cia_m5_desc: "Indicadores consolidados, cruces territoriales y tableros abiertos para la toma de decisiones.",
+        cia_obs_title: "Observatorio Ciudadano de Bienestar Animal",
+        cia_obs_desc: "Canal abierto para recibir reportes comunitarios verificables y alimentar la base analítica de Fundación Data Life.",
+        cia_obs_btn: "Enviar reporte ciudadano",
+        transp_title: "Transparencia y Dashboard Público",
+        transp_subtitle: "Visualización abierta de indicadores consolidados, metodología de seguimiento, reportes y soportes verificables de Fundación Data Life.",
+        kpi1_label: "Proyectos activos",
+        kpi1_sub: "En ejecución verificada",
+        kpi2_label: "Beneficiarios",
+        kpi2_sub: "Personas y animales atendidos",
+        kpi3_label: "Evidencias",
+        kpi3_sub: "Registros y soportes publicados",
+        kpi4_label: "Iniciativas",
+        kpi4_sub: "Programas formulados y estacionales",
+        kpi5_label: "Impacto ambiental",
+        kpi5_sub: "Acciones de conservación y entorno",
+        kpi6_label: "Impacto social",
+        kpi6_sub: "Intervenciones comunitarias",
+        tp1_title: "Indicadores",
+        tp1_desc: "Métricas estandarizadas por proyecto y línea de acción, actualizadas conforme se validan los registros en campo.",
+        tp2_title: "Reportes",
+        tp2_desc: "Informes periódicos de avance, ejecución y cierre disponibles para consulta abierta de aliados y ciudadanía.",
+        tp3_title: "Evidencias",
+        tp3_desc: "Soportes documentales, actas y registros fotográficos vinculados directamente a cada resultado reportado.",
+        tp4_title: "Metodología",
+        tp4_desc: "Trazabilidad de extremo a extremo desde el diagnóstico inicial hasta la validación final de impacto, protegiendo datos personales.",
+        dash_box_title: "Dashboard público de seguimiento",
+        dash_box_desc: "Panel consolidado para explorar series de tiempo, distribución por categoría y estado de ejecución una vez se publiquen los primeros registros operativos.",
+        proj_title: "Proyectos — ¿Qué están haciendo exactamente?",
+        proj_subtitle: "Explora las iniciativas sociales y ambientales impulsadas por Fundación Data Life. Cada proyecto incluye objetivos, evidencias, indicadores y seguimiento público.",
+        q_active: "Activos",
+        q_finished: "Finalizados",
+        q_all: "Todos",
+        f_cat_label: "Categoría",
+        f_status_label: "Estado",
+        f_loc_label: "Ubicación",
+        f_year_label: "Año",
+        opt_all: "Todas",
+        opt_tbd: "Por definir",
+        opt_cat_animal: "Bienestar Animal",
+        opt_cat_conservation: "Conservación",
+        opt_cat_education: "Educación",
+        opt_cat_community: "Comunidad",
+        opt_cat_research: "Investigación",
+        opt_cat_vulnerable: "Comunidades vulnerables",
+        opt_cat_self_sustaining: "Músculo financiero autosostenible",
+        opt_cat_christmas: "Navidad Feliz (Estacional)",
+        opt_st_active: "🟢 Activo",
+        opt_st_prep: "🟡 En preparación",
+        opt_st_done: "⚪ Finalizado",
+        card_status: "Estado:",
+        card_category: "Categoría:",
+        card_beneficiaries: "Beneficiarios:",
+        card_evidence: "Evidencias:",
+        card_date: "Fecha:",
+        card_btn: "Ver detalles",
+        empty_projects: "No hay proyectos que coincidan con los filtros seleccionados.",
+        det_close: "Cerrar detalle",
+        det_problem_h: "Problema detectado",
+        det_goal_h: "Objetivo",
+        det_scope_h: "Alcance",
+        det_expected_h: "Resultados esperados",
+        det_timeline_h: "Progreso y Línea de tiempo",
+        tl_1: "Diagnóstico",
+        tl_2: "Preparación y validación",
+        tl_3: "Ejecución",
+        tl_4: "Seguimiento y ciclo",
+        tl_5: "Cierre y evaluación",
+        det_ev_h: "1. Galería y Evidencias",
+        tag_photos: "Fotos de campo",
+        tag_videos: "Videos",
+        tag_visuals: "Registros visuales",
+        det_docs_h: "2. Documentos y Soportes",
+        doc_1: "Actas de entrega y seguimiento",
+        doc_2: "Informes técnicos y reportes",
+        doc_3: "Soportes documentales verificables",
+        det_btn_docs: "Ver soportes",
+        det_ind_h: "3. Indicadores Asociados",
+        m_ben: "Beneficiarios",
+        m_ev: "Evidencias",
+        m_act: "Actividades",
+        m_all: "Aliados",
+        det_imp_h: "Impacto y Aprendizajes",
+        det_imp_pending: "Los resultados de impacto y aprendizajes se publicarán a medida que avancen las fases del proyecto.",
+        lbl_change: "¿Qué cambió?",
+        lbl_generated: "¿Qué resultados generó?",
+        lbl_learned: "¿Qué aprendimos?",
+        demos_title: "Prototipos de la Fundación",
+        demos_subtitle: "Prototipos funcionales enfocados directamente en el apoyo comunitario, las ESAL aliadas y el bienestar animal.",
+        demo1_title: "Veterinaria",
+        demo1_desc: "Atención clínica, servicios y contacto directo.",
+        demo2_title: "Bienes Digitales",
+        demo2_desc: "Recursos descargables con enfoque comunitario y ESAL aliadas.",
+        demo_btn: "Abrir demo",
+        contact_title: "Contacto y respaldo institucional",
+        contact_subtitle: "Identificación formal de Fundación Data Life y canales de veeduría y consulta.",
+        legal1_title: "Identificación y contacto",
+        legal1_email_lbl: "Contacto:",
+        legal2_title: "Protección de datos y trazabilidad",
+        legal2_desc: "Los indicadores y soportes publicados priorizan la trazabilidad y el anonimato de datos personales conforme a la normativa aplicable de protección de datos."
+      }
+    };
+
     const PROYECTOS_DATA = [
       {
         id: 1,
-        nombre: "🏅 Proyecto Insignia · 🚨🐾 Centro de Urgencias Veterinarias para Todos",
+        nombre_en: "🏅 Flagship Project · 🚨🐾 Veterinary Emergency Center for All",
+        nombre_es: "🏅 Proyecto Insignia · 🚨🐾 Centro de Urgencias Veterinarias para Todos",
         foto: "https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=900&q=80",
         estado: "Activo",
-        estadoBadge: "🟢 Activo",
+        estadoBadge_en: "🟢 Active",
+        estadoBadge_es: "🟢 Activo",
         categoria: "Bienestar Animal",
+        categoria_en: "Animal Welfare",
+        categoria_es: "Bienestar Animal",
         ubicacion: "Barranquilla, Atlántico",
+        ubicacion_en: "Barranquilla, Atlántico",
+        ubicacion_es: "Barranquilla, Atlántico",
         anio: "2027",
-        fecha: "27 de enero de 2027 – 27 de abril de 2027 (Plazo: 3 meses · Inversión inicial: $400.000.000 COP)",
-        responsable: "Fundación Data Life · Dirección de Bienestar Animal",
-        problema: "En la ciudad existe una profunda brecha en el acceso a atención veterinaria de urgencia: los centros públicos son escasos, están retirados y no operan como urgencias abiertas al público general, mientras las clínicas privadas exigen liquidez inmediata que deja sin salida a miles de familias trabajadoras —incluso quienes ganan más de un salario mínimo— cuando su perro o gato sufre una emergencia inesperada.",
-        objetivo: "Estructurar, equipar y poner en marcha en un plazo de 3 meses (iniciando el 27 de enero de 2027) un sistema de urgencias y atención veterinaria accesible y gratuito/subsidiado con una inversión inicial de $400.000.000 COP mediante carnetización solidaria tipo Sisbén, evitando que ningún animal sufra o pierda la vida por falta de liquidez inmediata de su familia.",
-        alcance: "Ejecución inicial de 3 meses a partir del 27 de enero de 2027 con una inversión inicial de $400.000.000 COP y cobertura distrital en Barranquilla mediante carnetización socioeconómica escalonada (gratuidad total para hogares vulnerables y animales en condición de calle, y copagos solidarios o fondo rotatorio para familias trabajadoras), articulado con clínicas veterinarias aliadas y monitoreo abierto.",
-        resultadosEsperados: "Puesta en operación en 3 meses (27 de enero al 27 de abril de 2027) de la red de triaje, estabilización y urgencias veterinarias con los $400.000.000 COP de inversión inicial, logrando trazabilidad financiera del 100% peso a peso en los tableros públicos de Fundación Data Life y reducción directa de la mortalidad animal por emergencias no atendidas.",
+        fecha_en: "January 27, 2027 – April 27, 2027 (Term: 3 months · Initial investment: $400,000,000 COP)",
+        fecha_es: "27 de enero de 2027 – 27 de abril de 2027 (Plazo: 3 meses · Inversión inicial: $400.000.000 COP)",
+        responsable_en: "Data Life Foundation · Animal Welfare Directorate",
+        responsable_es: "Fundación Data Life · Dirección de Bienestar Animal",
+        problema_en: "There is a wide gap in access to urgent veterinary care: public centers are scarce, distant, and do not operate as open emergency clinics for the general public, while private clinics require immediate liquidity that leaves thousands of working families—even those earning above minimum wage—without options when a dog or cat faces a sudden emergency.",
+        problema_es: "En la ciudad existe una profunda brecha en el acceso a atención veterinaria de urgencia: los centros públicos son escasos, están retirados y no operan como urgencias abiertas al público general, mientras las clínicas privadas exigen liquidez inmediata que deja sin salida a miles de familias trabajadoras —incluso quienes ganan más de un salario mínimo— cuando su perro o gato sufre una emergencia inesperada.",
+        objetivo_en: "Structure, equip, and launch within 3 months (starting January 27, 2027) an accessible, free/subsidized veterinary emergency and care system with an initial investment of $400,000,000 COP through a tiered Sisbén-style solidarity pass, preventing any animal from suffering or dying due to a family's lack of immediate liquidity.",
+        objetivo_es: "Estructurar, equipar y poner en marcha en un plazo de 3 meses (iniciando el 27 de enero de 2027) un sistema de urgencias y atención veterinaria accesible y gratuito/subsidiado con una inversión inicial de $400.000.000 COP mediante carnetización solidaria tipo Sisbén, evitando que ningún animal sufra o pierda la vida por falta de liquidez inmediata de su familia.",
+        alcance_en: "Initial 3-month execution starting January 27, 2027 with $400,000,000 COP in initial investment and district-wide coverage in Barranquilla via tiered socioeconomic passes (full fee waivers for vulnerable households and stray animals, and solidarity co-pays or a revolving fund for working families), coordinated with partner veterinary clinics and open monitoring.",
+        alcance_es: "Ejecución inicial de 3 meses a partir del 27 de enero de 2027 con una inversión inicial de $400.000.000 COP y cobertura distrital en Barranquilla mediante carnetización socioeconómica escalonada (gratuidad total para hogares vulnerables y animales en condición de calle, y copagos solidarios o fondo rotatorio para familias trabajadoras), articulado con clínicas veterinarias aliadas y monitoreo abierto.",
+        resultadosEsperados_en: "Launch within 3 months (January 27 to April 27, 2027) of the veterinary triage, stabilization, and emergency network with the $400,000,000 COP initial investment, achieving 100% peso-by-peso financial traceability on Data Life Foundation's public dashboards and a direct reduction in animal mortality from untreated emergencies.",
+        resultadosEsperados_es: "Puesta en operación en 3 meses (27 de enero al 27 de abril de 2027) de la red de triaje, estabilización y urgencias veterinarias con los $400.000.000 COP de inversión inicial, logrando trazabilidad financiera del 100% peso a peso en los tableros públicos de Fundación Data Life y reducción directa de la mortalidad animal por emergencias no atendidas.",
         beneficiarios: 0,
         evidencias: 0,
         actividades: 0,
         aliados: 0,
-        evidenciasDesc: "Registro fotográfico, historias clínicas anonimizadas y soportes de triaje y estabilización de cada urgencia atendida bajo el programa.",
+        evidenciasDesc_en: "Photographic logs, anonymized clinical records, and triage and stabilization documentation for every emergency treated under the program.",
+        evidenciasDesc_es: "Registro fotográfico, historias clínicas anonimizadas y soportes de triaje y estabilización de cada urgencia atendida bajo el programa.",
         cambio: "Por definir",
         generado: "Por definir",
         aprendido: "Por definir",
-        metricasDesc: "Seguimiento público de la ejecución de los $400.000.000 COP de inversión inicial, cronograma de implementación a 3 meses (desde el 27 de enero de 2027), urgencias atendidas, animales carnetizados y clínicas aliadas.",
-        trazabilidadDesc: "Auditoría abierta de la inversión inicial de $400.000.000 COP, presupuestos, convenios con clínicas veterinarias, actas de triaje y reportes de impacto verificables en el Dashboard Público.",
+        metricasDesc_en: "Public tracking of the $400,000,000 COP initial investment, 3-month implementation timeline (from January 27, 2027), emergencies treated, enrolled animals, and partner clinics.",
+        metricasDesc_es: "Seguimiento público de la ejecución de los $400.000.000 COP de inversión inicial, cronograma de implementación a 3 meses (desde el 27 de enero de 2027), urgencias atendidas, animales carnetizados y clínicas aliadas.",
+        trazabilidadDesc_en: "Open audit of the $400,000,000 COP initial investment, budgets, agreements with veterinary clinics, triage logs, and verifiable impact reports on the Public Dashboard.",
+        trazabilidadDesc_es: "Auditoría abierta de la inversión inicial de $400.000.000 COP, presupuestos, convenios con clínicas veterinarias, actas de triaje y reportes de impacto verificables en el Dashboard Público.",
         urlSoportes: "#transparencia"
       },
       {
         id: 2,
-        nombre: "Entorno y Comunidad",
+        nombre_en: "Environment & Community",
+        nombre_es: "Entorno y Comunidad",
         foto: "https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=900&q=80",
         estado: "Activo",
-        estadoBadge: "🟢 Activo",
+        estadoBadge_en: "🟢 Active",
+        estadoBadge_es: "🟢 Activo",
         categoria: "Comunidad",
+        categoria_en: "Community",
+        categoria_es: "Comunidad",
         ubicacion: "Por definir",
+        ubicacion_en: "To be defined",
+        ubicacion_es: "Por definir",
         anio: "Por definir",
-        fecha: "Por definir",
-        responsable: "Por definir",
-        problema: "Por definir",
-        objetivo: "Por definir",
-        alcance: "Por definir",
-        resultadosEsperados: "Por definir",
+        fecha_en: "To be defined",
+        fecha_es: "Por definir",
+        responsable_en: "To be defined",
+        responsable_es: "Por definir",
+        problema_en: "To be defined",
+        problema_es: "Por definir",
+        objetivo_en: "To be defined",
+        objetivo_es: "Por definir",
+        alcance_en: "To be defined",
+        alcance_es: "Por definir",
+        resultadosEsperados_en: "To be defined",
+        resultadosEsperados_es: "Por definir",
         beneficiarios: 0,
         evidencias: 0,
         actividades: 0,
         aliados: 0,
-        evidenciasDesc: "Registro fotográfico y audiovisual de intervenciones comunitarias y ambientales.",
+        evidenciasDesc_en: "Photographic and audiovisual log of community and environmental interventions.",
+        evidenciasDesc_es: "Registro fotográfico y audiovisual de intervenciones comunitarias y ambientales.",
         cambio: "Por definir",
         generado: "Por definir",
         aprendido: "Por definir",
-        metricasDesc: "Métricas operativas y seguimiento cuantitativo asociados a esta iniciativa.",
-        trazabilidadDesc: "Documentación formal y soportes verificables que respaldan cada indicador.",
+        metricasDesc_en: "Operational metrics and quantitative tracking associated with this initiative.",
+        metricasDesc_es: "Métricas operativas y seguimiento cuantitativo asociados a esta iniciativa.",
+        trazabilidadDesc_en: "Formal documentation and verifiable supporting records backing each indicator.",
+        trazabilidadDesc_es: "Documentación formal y soportes verificables que respaldan cada indicador.",
         urlSoportes: "#contacto"
       },
       {
         id: 3,
-        nombre: "Navidad Feliz",
+        nombre_en: "Happy Holiday",
+        nombre_es: "Navidad Feliz",
         foto: "https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=900&q=80",
         estado: "Activo",
-        estadoBadge: "🟢 Activo",
+        estadoBadge_en: "🟢 Active",
+        estadoBadge_es: "🟢 Activo",
         categoria: "Navidad Feliz",
+        categoria_en: "Happy Holiday",
+        categoria_es: "Navidad Feliz",
         ubicacion: "Por definir",
+        ubicacion_en: "To be defined",
+        ubicacion_es: "Por definir",
         anio: "Por definir",
-        fecha: "Por definir",
-        responsable: "Por definir",
-        problema: "Por definir",
-        objetivo: "Iniciativa estacional enfocada en niños sin hogar y niñez en condición de necesidad, priorizando entrega de juguetes, ropa y calzado.",
-        alcance: "Por definir",
-        resultadosEsperados: "Por definir",
+        fecha_en: "To be defined",
+        fecha_es: "Por definir",
+        responsable_en: "To be defined",
+        responsable_es: "Por definir",
+        problema_en: "To be defined",
+        problema_es: "Por definir",
+        objetivo_en: "Seasonal initiative focused on unhoused children and children in need, prioritizing delivery of toys, clothing, and footwear.",
+        objetivo_es: "Iniciativa estacional enfocada en niños sin hogar y niñez en condición de necesidad, priorizando entrega de juguetes, ropa y calzado.",
+        alcance_en: "To be defined",
+        alcance_es: "Por definir",
+        resultadosEsperados_en: "To be defined",
+        resultadosEsperados_es: "Por definir",
         beneficiarios: 0,
         evidencias: 0,
         actividades: 0,
         aliados: 0,
-        evidenciasDesc: "Registro fotográfico y audiovisual de entregas y actividades de la jornada estacional.",
+        evidenciasDesc_en: "Photographic and audiovisual log of deliveries and seasonal campaign activities.",
+        evidenciasDesc_es: "Registro fotográfico y audiovisual de entregas y actividades de la jornada estacional.",
         cambio: "Por definir",
         generado: "Por definir",
         aprendido: "Por definir",
-        metricasDesc: "Métricas operativas y seguimiento cuantitativo asociados a esta iniciativa.",
-        trazabilidadDesc: "Documentación formal y soportes verificables que respaldan cada indicador.",
+        metricasDesc_en: "Operational metrics and quantitative tracking associated with this initiative.",
+        metricasDesc_es: "Métricas operativas y seguimiento cuantitativo asociados a esta iniciativa.",
+        trazabilidadDesc_en: "Formal documentation and verifiable supporting records backing each indicator.",
+        trazabilidadDesc_es: "Documentación formal y soportes verificables que respaldan cada indicador.",
         urlSoportes: "#contacto"
       },
       {
         id: 4,
-        nombre: "⚙️♻️ Fábrica de Alimento Animal de Economía Circular y Músculo Financiero",
+        nombre_en: "⚙️♻️ Circular-Economy Pet Food Factory & Financial Engine",
+        nombre_es: "⚙️♻️ Fábrica de Alimento Animal de Economía Circular y Músculo Financiero",
         foto: "https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&w=900&q=80",
         estado: "Activo",
-        estadoBadge: "🟢 Activo",
+        estadoBadge_en: "🟢 Active",
+        estadoBadge_es: "🟢 Activo",
         categoria: "Músculo financiero autosostenible",
+        categoria_en: "Self-Sustaining Financial Engine",
+        categoria_es: "Músculo financiero autosostenible",
         ubicacion: "Barranquilla, Atlántico",
+        ubicacion_en: "Barranquilla, Atlántico",
+        ubicacion_es: "Barranquilla, Atlántico",
         anio: "2027",
-        fecha: "Arranque operativo 1 a 2 semanas tras completar el recaudo (Presupuesto inicial: $10.000.000 COP)",
-        responsable: "Fundación Data Life · Dirección de Sostenibilidad y Economía Circular",
-        problema: "El crecimiento constante de la población animal bajo el cobijo y atención de la fundación exige garantizar seguridad alimentaria diaria a gran escala, convirtiendo la alimentación en uno de los mayores rubros de gasto continuo mientras se impulsan simultáneamente múltiples frentes sociales y de bienestar animal.",
-        objetivo: "Poner en marcha, entre 1 y 2 semanas después de completado el recaudo y con una inversión inicial de $10.000.000 COP, una planta piloto de producción de alimento animal elaborada con insumos locales y procesos eficientes para asegurar el abastecimiento nutricional propio de la fundación y escalar luego mediante ventas hacia la autosostenibilidad.",
-        alcance: "Cobertura en Barranquilla enfocada en la producción de alimento animal con insumos locales económicos para abastecer primero a los animales bajo cobijo de la fundación y luego ampliar hacia entregas/ventas a refugios y aliados, iniciando entre 1 y 2 semanas después de completado el recaudo con el presupuesto inicial de $10.000.000 COP y bajo reglas de separación contable y precios de mercado.",
-        resultadosEsperados: "A partir del arranque operativo (1 a 2 semanas tras completar el recaudo) y con los $10.000.000 COP iniciales, obtener señales tempranas de aceptación o fallas en los primeros días y evaluar ciclos de varias semanas para validar el rendimiento de los insumos, la seguridad alimentaria interna y el potencial de convertir uno de los mayores gastos de la fundación en un ingreso recurrente.",
+        fecha_en: "Operational launch 1–2 weeks after fundraising completes (Initial budget: $10,000,000 COP)",
+        fecha_es: "Arranque operativo 1 a 2 semanas tras completar el recaudo (Presupuesto inicial: $10.000.000 COP)",
+        responsable_en: "Data Life Foundation · Sustainability & Circular Economy Directorate",
+        responsable_es: "Fundación Data Life · Dirección de Sostenibilidad y Economía Circular",
+        problema_en: "The steady growth of the animal population under the foundation's care requires reliable daily nutrition at scale, turning feed into one of the largest ongoing expense items while multiple social and animal welfare fronts run simultaneously.",
+        problema_es: "El crecimiento constante de la población animal bajo el cobijo y atención de la fundación exige garantizar seguridad alimentaria diaria a gran escala, convirtiendo la alimentación en uno de los mayores rubros de gasto continuo mientras se impulsan simultáneamente múltiples frentes sociales y de bienestar animal.",
+        objetivo_en: "Launch, within 1 to 2 weeks after fundraising is completed and with an initial investment of $10,000,000 COP, a pilot pet food production line using local inputs and efficient processes to secure the foundation's own nutritional supply and scale later through sales toward self-sustainability.",
+        objetivo_es: "Poner en marcha, entre 1 y 2 semanas después de completado el recaudo y con una inversión inicial de $10.000.000 COP, una planta piloto de producción de alimento animal elaborada con insumos locales y procesos eficientes para asegurar el abastecimiento nutricional propio de la fundación y escalar luego mediante ventas hacia la autosostenibilidad.",
+        alcance_en: "Coverage in Barranquilla focused on producing pet food from cost-effective local inputs to supply animals in the foundation's care first and then expand to deliveries/sales for shelters and partners, starting 1 to 2 weeks after fundraising completes with the $10,000,000 COP initial budget under accounting separation and market pricing rules.",
+        alcance_es: "Cobertura en Barranquilla enfocada en la producción de alimento animal con insumos locales económicos para abastecer primero a los animales bajo cobijo de la fundación y luego ampliar hacia entregas/ventas a refugios y aliados, iniciando entre 1 y 2 semanas después de completado el recaudo con el presupuesto inicial de $10.000.000 COP y bajo reglas de separación contable y precios de mercado.",
+        resultadosEsperados_en: "From operational launch (1 to 2 weeks after fundraising completes) and with the initial $10,000,000 COP, capture early signals of acceptance or issues in the first days and evaluate multi-week cycles to validate local input performance, internal food security, and the potential to turn one of the foundation's largest expenses into recurring revenue.",
+        resultadosEsperados_es: "A partir del arranque operativo (1 a 2 semanas tras completar el recaudo) y con los $10.000.000 COP iniciales, obtener señales tempranas de aceptación o fallas en los primeros días y evaluar ciclos de varias semanas para validar el rendimiento de los insumos, la seguridad alimentaria interna y el potencial de convertir uno de los mayores gastos de la fundación en un ingreso recurrente.",
         beneficiarios: 0,
         evidencias: 0,
         actividades: 0,
         aliados: 0,
-        evidenciasDesc: "Registro fotográfico del arranque operativo (1 a 2 semanas tras completar el recaudo), compras de insumos locales, lotes producidos y soportes de abastecimiento y ventas por ciclo.",
+        evidenciasDesc_en: "Photographic logs of operational launch (1–2 weeks after fundraising completes), local input purchases, produced batches, and supply/sales records by cycle.",
+        evidenciasDesc_es: "Registro fotográfico del arranque operativo (1 a 2 semanas tras completar el recaudo), compras de insumos locales, lotes producidos y soportes de abastecimiento y ventas por ciclo.",
         cambio: "Por definir",
         generado: "Por definir",
         aprendido: "Por definir",
-        metricasDesc: "Seguimiento público por ciclos de semanas (con alertas tempranas en los primeros días) sobre la ejecución del presupuesto inicial de $10.000.000 COP, volumen producido, costos de materias primas locales, abastecimiento interno y ventas.",
-        trazabilidadDesc: "Soportes de compras locales, control de costos y márgenes por ciclo, separación contable respecto a los fondos misionales de la fundación y reportes abiertos de trazabilidad.",
+        metricasDesc_en: "Public cycle-by-cycle tracking (with early alerts in the first days) on execution of the $10,000,000 COP initial budget, volume produced, local raw material costs, internal supply, and sales.",
+        metricasDesc_es: "Seguimiento público por ciclos de semanas (con alertas tempranas en los primeros días) sobre la ejecución del presupuesto inicial de $10.000.000 COP, volumen producido, costos de materias primas locales, abastecimiento interno y ventas.",
+        trazabilidadDesc_en: "Local purchase records, cycle cost and margin tracking, accounting separation from the foundation's mission funds, and open traceability reports.",
+        trazabilidadDesc_es: "Soportes de compras locales, control de costos y márgenes por ciclo, separación contable respecto a los fondos misionales de la fundación y reportes abiertos de trazabilidad.",
         urlSoportes: "#transparencia"
       }
     ];
+
+    function getInitialLang() {
+      const saved = localStorage.getItem("fdl_lang");
+      if (saved === "es" || saved === "en") return saved;
+      const browserLang = (navigator.language || navigator.userLanguage || "en").toLowerCase();
+      return browserLang.startsWith("es") ? "es" : "en";
+    }
+
+    let currentLang = getInitialLang();
+    let activeDetailId = null;
 
     const listaEl = document.getElementById("lista-proyectos");
     const filtroCategoria = document.getElementById("filtro-categoria");
@@ -1428,11 +1781,20 @@
     const quickButtons = document.querySelectorAll("[data-quick-status]");
     const detallePanel = document.getElementById("detalle-proyecto");
     const cerrarDetalleBtn = document.getElementById("cerrar-detalle");
+    const langToggleBtn = document.getElementById("lang-toggle");
+
+    function t(key) {
+      return (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || key;
+    }
+
+    function pickField(obj, field) {
+      return obj[`${field}_${currentLang}`] ?? obj[`${field}_en`] ?? obj[field] ?? "";
+    }
 
     function setImpactField(wrapId, spanId, value) {
       const wrap = document.getElementById(wrapId);
       const span = document.getElementById(spanId);
-      if (!value || value === "Por definir") {
+      if (!value || value === "Por definir" || value === "To be defined") {
         wrap.hidden = true;
       } else {
         wrap.hidden = false;
@@ -1455,56 +1817,60 @@
       });
 
       if (!filtrados.length) {
-        listaEl.innerHTML =
-          '<div class="empty-state">No hay proyectos que coincidan con los filtros seleccionados.</div>';
+        listaEl.innerHTML = `<div class="empty-state">${t("empty_projects")}</div>`;
         return;
       }
 
       listaEl.innerHTML = filtrados
-        .map(
-          (p) => `
+        .map((p) => {
+          const title = pickField(p, "nombre");
+          const statusBadge = pickField(p, "estadoBadge");
+          const category = pickField(p, "categoria");
+          const date = pickField(p, "fecha");
+          return `
           <article class="project-card">
-            <img src="${p.foto}" alt="${p.nombre}" />
+            <img src="${p.foto}" alt="${title}" />
             <div class="project-content">
-              <h3 class="project-title">${p.nombre}</h3>
+              <h3 class="project-title">${title}</h3>
               <ul class="project-meta">
-                <li><strong>Estado:</strong> ${p.estadoBadge}</li>
-                <li><strong>Categoría:</strong> ${p.categoria}</li>
-                <li><strong>Beneficiarios:</strong> ${p.beneficiarios}</li>
-                <li><strong>Evidencias:</strong> ${p.evidencias}</li>
-                <li><strong>Fecha:</strong> ${p.fecha}</li>
+                <li><strong>${t("card_status")}</strong> ${statusBadge}</li>
+                <li><strong>${t("card_category")}</strong> ${category}</li>
+                <li><strong>${t("card_beneficiaries")}</strong> ${p.beneficiarios}</li>
+                <li><strong>${t("card_evidence")}</strong> ${p.evidencias}</li>
+                <li><strong>${t("card_date")}</strong> ${date}</li>
               </ul>
             </div>
             <div class="project-footer">
-              <button type="button" class="btn btn-primary" onclick="abrirDetalle(${p.id})">Ver detalles</button>
+              <button type="button" class="btn btn-primary" onclick="abrirDetalle(${p.id}, false)">${t("card_btn")}</button>
             </div>
           </article>
-        `
-        )
+        `;
+        })
         .join("");
     }
 
-    window.abrirDetalle = function (id) {
+    window.abrirDetalle = function (id, shouldScroll = true) {
       const p = PROYECTOS_DATA.find((item) => item.id === id);
       if (!p) return;
+      activeDetailId = id;
 
-      document.getElementById("det-nombre").textContent = p.nombre;
-      document.getElementById("det-estado").textContent = `Estado: ${p.estadoBadge}`;
-      document.getElementById("det-fecha").textContent = `Fecha: ${p.fecha}`;
-      document.getElementById("det-responsable").textContent = `Responsable: ${p.responsable}`;
-      document.getElementById("det-categoria").textContent = `Categoría: ${p.categoria}`;
+      document.getElementById("det-nombre").textContent = pickField(p, "nombre");
+      document.getElementById("det-estado").textContent = `${t("card_status")} ${pickField(p, "estadoBadge")}`;
+      document.getElementById("det-fecha").textContent = `${t("card_date")} ${pickField(p, "fecha")}`;
+      document.getElementById("det-responsable").textContent = `${currentLang === "en" ? "Lead:" : "Responsable:"} ${pickField(p, "responsable")}`;
+      document.getElementById("det-categoria").textContent = `${t("card_category")} ${pickField(p, "categoria")}`;
 
-      document.getElementById("det-problema").textContent = p.problema;
-      document.getElementById("det-objetivo").textContent = p.objetivo;
-      document.getElementById("det-alcance").textContent = p.alcance;
-      document.getElementById("det-resultados-esperados").textContent = p.resultadosEsperados;
+      document.getElementById("det-problema").textContent = pickField(p, "problema");
+      document.getElementById("det-objetivo").textContent = pickField(p, "objetivo");
+      document.getElementById("det-alcance").textContent = pickField(p, "alcance");
+      document.getElementById("det-resultados-esperados").textContent = pickField(p, "resultadosEsperados");
 
       document.getElementById("det-beneficiarios").textContent = p.beneficiarios;
       document.getElementById("det-evidencias").textContent = p.evidencias;
       document.getElementById("det-actividades").textContent = p.actividades;
       document.getElementById("det-aliados").textContent = p.aliados;
 
-      document.getElementById("det-evidencias-desc").textContent = p.evidenciasDesc;
+      document.getElementById("det-evidencias-desc").textContent = pickField(p, "evidenciasDesc");
 
       const sinImpacto =
         (!p.cambio || p.cambio === "Por definir") &&
@@ -1514,8 +1880,7 @@
       const impactoMsg = document.getElementById("det-impacto-msg");
       if (sinImpacto) {
         impactoMsg.hidden = false;
-        impactoMsg.textContent =
-          "Los resultados de impacto y aprendizajes se publicarán a medida que avancen las fases del proyecto.";
+        impactoMsg.textContent = t("det_imp_pending");
       } else {
         impactoMsg.hidden = true;
       }
@@ -1524,18 +1889,45 @@
       setImpactField("det-generado-wrap", "det-generado", p.generado);
       setImpactField("det-aprendido-wrap", "det-aprendido", p.aprendido);
 
-      document.getElementById("det-metricas-desc").textContent = p.metricasDesc;
-      document.getElementById("det-trazabilidad-desc").textContent = p.trazabilidadDesc;
+      document.getElementById("det-metricas-desc").textContent = pickField(p, "metricasDesc");
+      document.getElementById("det-trazabilidad-desc").textContent = pickField(p, "trazabilidadDesc");
 
       const btnSoportes = document.getElementById("det-btn-soportes");
       btnSoportes.href = p.urlSoportes || "#contacto";
 
       detallePanel.hidden = false;
-      detallePanel.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (shouldScroll) {
+        detallePanel.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
     };
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem("fdl_lang", lang);
+      document.documentElement.lang = lang;
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (I18N[lang] && I18N[lang][key]) {
+          el.textContent = I18N[lang][key];
+        }
+      });
+
+      langToggleBtn.textContent = lang === "en" ? "🌐 EN | ES" : "🌐 ES | EN";
+      renderProyectos();
+
+      if (!detallePanel.hidden && activeDetailId !== null) {
+        abrirDetalle(activeDetailId, false);
+      }
+    }
+
+    langToggleBtn.addEventListener("click", () => {
+      applyLanguage(currentLang === "en" ? "es" : "en");
+    });
 
     cerrarDetalleBtn.addEventListener("click", () => {
       detallePanel.hidden = true;
+      activeDetailId = null;
     });
 
     quickButtons.forEach((btn) => {
@@ -1560,7 +1952,7 @@
       });
     });
 
-    renderProyectos();
+    applyLanguage(currentLang);
   </script>
 </body>
 </html>
