@@ -8,13 +8,13 @@
   <style>
     :root {
       --bg: #0f172a;
-      --card: #1e293b;
-      --card-hover: #273549;
+      --card: rgba(30, 41, 59, 0.88);
+      --card-hover: rgba(39, 53, 73, 0.95);
       --text: #f8fafc;
-      --muted: #94a3b8;
+      --muted: #cbd5e1;
       --accent: #10b981;
       --accent-hover: #059669;
-      --border: rgba(255, 255, 255, 0.08);
+      --border: rgba(255, 255, 255, 0.14);
     }
 
     * {
@@ -25,12 +25,39 @@
     }
 
     body {
-      background: radial-gradient(circle at top, #132a2e 0%, var(--bg) 60%);
+      background-color: var(--bg);
       color: var(--text);
       min-height: 100vh;
       display: flex;
       justify-content: center;
       padding: 24px 16px 40px;
+      position: relative;
+    }
+
+    /* Imagen de fondo fija al deslizar (ruta relativa desde /start/) */
+    .page-bg-image {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-image: url("../fondo-fundacion.jpg");
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      pointer-events: none;
+    }
+
+    /* Velo oscuro suave para mantener legible el texto sobre la escena */
+    .page-bg-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(
+        180deg,
+        rgba(15, 23, 42, 0.52) 0%,
+        rgba(15, 23, 42, 0.65) 55%,
+        rgba(15, 23, 42, 0.74) 100%
+      );
+      pointer-events: none;
     }
 
     .container {
@@ -53,6 +80,7 @@
       padding: 4px;
       display: inline-flex;
       gap: 4px;
+      backdrop-filter: blur(8px);
     }
 
     .lang-btn {
@@ -74,7 +102,11 @@
 
     header {
       text-align: center;
-      padding: 8px 0 4px;
+      padding: 12px 14px 10px;
+      background: rgba(15, 23, 42, 0.58);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      backdrop-filter: blur(8px);
     }
 
     .badge {
@@ -83,9 +115,9 @@
       font-weight: 600;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: var(--accent);
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.25);
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.32);
       padding: 4px 12px;
       border-radius: 999px;
       margin-bottom: 12px;
@@ -117,23 +149,24 @@
       border-radius: 14px;
       padding: 16px 18px;
       color: var(--text);
+      backdrop-filter: blur(8px);
       transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
     }
 
     .link-card:hover {
       background: var(--card-hover);
-      border-color: rgba(16, 185, 129, 0.4);
+      border-color: rgba(16, 185, 129, 0.45);
       transform: translateY(-1px);
     }
 
     .link-card.primary {
-      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.95) 0%, rgba(5, 150, 105, 0.95) 100%);
       color: #052e22;
       border: none;
     }
 
     .link-card.primary:hover {
-      background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+      background: linear-gradient(135deg, rgba(52, 211, 153, 0.98) 0%, rgba(16, 185, 129, 0.98) 100%);
     }
 
     .link-title {
@@ -142,6 +175,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       margin-bottom: 4px;
     }
 
@@ -152,7 +186,7 @@
     }
 
     .link-card.primary .link-desc {
-      color: rgba(5, 46, 34, 0.85);
+      color: rgba(5, 46, 34, 0.88);
       font-weight: 500;
     }
 
@@ -172,6 +206,7 @@
       border-radius: 12px;
       font-size: 0.88rem;
       font-weight: 600;
+      backdrop-filter: blur(8px);
       transition: background 0.2s ease;
     }
 
@@ -185,15 +220,24 @@
       font-size: 0.82rem;
       color: var(--muted);
       line-height: 1.6;
+      background: rgba(15, 23, 42, 0.58);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      backdrop-filter: blur(8px);
     }
 
     footer a {
-      color: var(--accent);
+      color: #6ee7b7;
       text-decoration: none;
+      font-weight: 600;
     }
   </style>
 </head>
 <body>
+  <div class="page-bg-image" aria-hidden="true"></div>
+  <div class="page-bg-overlay" aria-hidden="true"></div>
+
   <main class="container">
     <div class="top-bar">
       <div class="lang-toggle" role="group" aria-label="Language selector">
@@ -212,7 +256,7 @@
       <!-- 1. YouTube Playlist / Canal -->
       <a id="link-youtube" class="link-card primary" href="https://www.youtube.com/@DataLifeFoundation/playlists" target="_blank" rel="noopener">
         <div class="link-title">
-          <span id="yt-title">Mira nuestras historias en YouTube</span>
+          <span id="yt-title">Mira nuestras historias en YouTube 🎬</span>
           <span>→</span>
         </div>
         <p class="link-desc" id="yt-desc">Descubre el mundo desde la perspectiva de quienes comparten la ciudad con nosotros.</p>
@@ -221,16 +265,16 @@
       <!-- 2. WhatsApp Business -->
       <a id="link-wa" class="link-card" href="https://wa.me/573126500728?text=Hola%20Fundaci%C3%B3n%20Data%20Life%2C%20vengo%20desde%20el%20QR%20y%20quiero%20conocer%20c%C3%B3mo%20apoyar." target="_blank" rel="noopener">
         <div class="link-title">
-          <span id="wa-title">Escríbenos por WhatsApp Business</span>
+          <span id="wa-title">Escríbenos por WhatsApp Business 💬</span>
           <span>→</span>
         </div>
         <p class="link-desc" id="wa-desc">Súmate como voluntario, aliado o resuelve tus dudas directamente.</p>
       </a>
 
-      <!-- 3. Sitio Web Principal / Proyectos -->
+      <!-- 3. Sitio Web Principal / Proyectos / QR Hub -->
       <a id="link-web" class="link-card" href="https://datalifefoundation.org" target="_blank" rel="noopener">
         <div class="link-title">
-          <span id="web-title">Conoce nuestros proyectos y misión</span>
+          <span id="web-title">Conoce nuestros proyectos y misión 🔳</span>
           <span>→</span>
         </div>
         <p class="link-desc" id="web-desc">Iniciativas sostenibles, transparencia y bienestar animal en datalifefoundation.org.</p>
@@ -238,8 +282,8 @@
     </section>
 
     <section class="socials">
-      <a class="social-pill" href="https://www.tiktok.com/@datalifefoundation.org" target="_blank" rel="noopener">TikTok</a>
-      <a class="social-pill" href="https://www.youtube.com/@DataLifeFoundation" target="_blank" rel="noopener">YouTube</a>
+      <a class="social-pill" href="https://www.tiktok.com/@datalifefoundation.org" target="_blank" rel="noopener">TikTok 🎵</a>
+      <a class="social-pill" href="https://www.youtube.com/@DataLifeFoundation" target="_blank" rel="noopener">YouTube ▶️</a>
     </section>
 
     <footer>
@@ -256,12 +300,12 @@
         badge: "Barranquilla • Colombia",
         title: "Fundación Data Life",
         subtitle: "Ciencia, empatía y acción real por la vida animal.",
-        ytTitle: "Mira nuestras historias en YouTube",
+        ytTitle: "Mira nuestras historias en YouTube 🎬",
         ytDesc: "Descubre el mundo desde la perspectiva de quienes comparten la ciudad con nosotros.",
-        waTitle: "Escríbenos por WhatsApp Business",
+        waTitle: "Escríbenos por WhatsApp Business 💬",
         waDesc: "Súmate como voluntario, aliado o resuelve tus dudas directamente.",
         waText: "Hola Fundación Data Life, vengo desde el QR y quiero conocer cómo apoyar.",
-        webTitle: "Conoce nuestros proyectos y misión",
+        webTitle: "Conoce nuestros proyectos y misión 🔳",
         webDesc: "Iniciativas sostenibles, transparencia y bienestar animal en datalifefoundation.org.",
         footerContact: "Contacto público:"
       },
@@ -269,12 +313,12 @@
         badge: "Colombia • Global Impact",
         title: "Data Life Foundation",
         subtitle: "Data-driven empathy and real-world impact for animals.",
-        ytTitle: "Watch Our Stories on YouTube",
+        ytTitle: "Watch Our Stories on YouTube 🎬",
         ytDesc: "Experience everyday urban life from the perspective of the animals around us.",
-        waTitle: "Chat on WhatsApp Business",
+        waTitle: "Chat on WhatsApp Business 💬",
         waDesc: "Connect with us for partnerships, support, or direct inquiries.",
         waText: "Hello Data Life Foundation, I scanned your link and would like to learn how to support your mission.",
-        webTitle: "Explore Our Mission & Projects",
+        webTitle: "Explore Our Mission & Projects 🔳",
         webDesc: "Transparent, grassroots animal welfare initiatives at datalifefoundation.org.",
         footerContact: "Public inquiries:"
       }
