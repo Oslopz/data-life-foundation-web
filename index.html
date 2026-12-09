@@ -713,6 +713,13 @@
       text-decoration: none;
     }
 
+    .channel-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
     footer {
       background: var(--surface);
       border-top: 1px solid var(--border);
@@ -725,8 +732,21 @@
     .footer-wrap {
       display: flex;
       justify-content: space-between;
+      align-items: center;
       gap: 16px;
       flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--primary-dark);
+      text-decoration: none;
+      font-weight: 600;
     }
 
     @media print {
@@ -820,6 +840,7 @@
             <a class="btn btn-primary" href="#proyectos" data-i18n="btn_projects">View Projects</a>
             <a class="btn btn-secondary" href="#transparencia" data-i18n="btn_transp">View Transparency</a>
             <a class="btn btn-secondary" href="#inteligencia-animal" data-i18n="btn_cia">Animal Intelligence Center</a>
+            <a class="btn btn-secondary" href="https://datalifefoundation.org/start" target="_blank" rel="noopener" data-i18n="btn_start">Quick Start &amp; QR Hub</a>
           </div>
         </div>
       </div>
@@ -962,7 +983,10 @@
                 analytical dataset.
               </p>
             </div>
-            <a class="btn btn-primary" href="#contacto" data-i18n="cia_obs_btn">Submit citizen report</a>
+            <div class="actions-row">
+              <a class="btn btn-primary" id="btn-wa-report" href="https://wa.me/573000000000" target="_blank" rel="noopener" data-i18n="cia_obs_btn">Submit citizen report</a>
+              <a class="btn btn-secondary" href="https://www.youtube.com/@DataLifeFoundation/playlists" target="_blank" rel="noopener" data-i18n="btn_playlists">Stories &amp; Playlists</a>
+            </div>
           </div>
         </div>
       </div>
@@ -1273,6 +1297,13 @@
                 NIT: 902127537-1<br />
                 <span data-i18n="legal1_email_lbl">Contact:</span> <a href="mailto:datafaunalife@gmail.com">datafaunalife@gmail.com</a>
               </p>
+              <div class="channel-links">
+                <a class="btn btn-secondary" id="btn-wa-contact" href="https://wa.me/573000000000" target="_blank" rel="noopener">WhatsApp Business</a>
+                <a class="btn btn-secondary" href="https://www.youtube.com/@DataLifeFoundation" target="_blank" rel="noopener">YouTube</a>
+                <a class="btn btn-secondary" href="https://www.youtube.com/@DataLifeFoundation/playlists" target="_blank" rel="noopener" data-i18n="btn_playlists">Playlists</a>
+                <a class="btn btn-secondary" href="https://www.tiktok.com/@datalifefoundation.org" target="_blank" rel="noopener">TikTok</a>
+                <a class="btn btn-secondary" href="https://datalifefoundation.org/start" target="_blank" rel="noopener" data-i18n="btn_start">/start Hub</a>
+              </div>
             </div>
             <div class="legal-box">
               <h3 data-i18n="legal2_title">Data protection &amp; traceability</h3>
@@ -1290,11 +1321,19 @@
   <footer>
     <div class="container footer-wrap">
       <span>Fundación Data Life · NIT 902127537-1</span>
-      <span>https://www.datalifefoundation.org</span>
+      <div class="footer-links">
+        <a href="https://www.datalifefoundation.org">datalifefoundation.org</a>
+        <a href="https://datalifefoundation.org/start" target="_blank" rel="noopener">/start</a>
+        <a href="https://www.youtube.com/@DataLifeFoundation/playlists" target="_blank" rel="noopener">YouTube Playlists</a>
+        <a href="https://www.tiktok.com/@datalifefoundation.org" target="_blank" rel="noopener">TikTok</a>
+      </div>
     </div>
   </footer>
 
   <script>
+    // Reemplaza por el número real de WhatsApp Business (código de país + número sin espacios ni signos)
+    const WHATSAPP_NUMBER = "573126500728";
+
     const I18N = {
       en: {
         brand: "DATA LIFE FOUNDATION",
@@ -1316,6 +1355,8 @@
         btn_projects: "View Projects",
         btn_transp: "View Transparency",
         btn_cia: "Animal Intelligence Center",
+        btn_start: "Quick Start & QR Hub",
+        btn_playlists: "Stories & Playlists",
         how_title: "How do we operate?",
         how_subtitle: "Our cycle connects field work with verifiable evidence and public access.",
         step1_title: "We identify needs",
@@ -1346,6 +1387,8 @@
         cia_obs_title: "Citizen Animal Welfare Observatory",
         cia_obs_desc: "Open channel to receive verifiable community reports and feed Data Life Foundation's analytical dataset.",
         cia_obs_btn: "Submit citizen report",
+        wa_report_msg: "Hello Data Life Foundation, I want to share a citizen report or inquiry.",
+        wa_contact_msg: "Hello Data Life Foundation, I reached out from datalifefoundation.org.",
         transp_title: "Transparency & Public Dashboard",
         transp_subtitle: "Open visualization of consolidated indicators, tracking methodology, reports, and verifiable records from Data Life Foundation.",
         kpi1_label: "Active projects",
@@ -1463,6 +1506,8 @@
         btn_projects: "Ver Proyectos",
         btn_transp: "Ver Transparencia",
         btn_cia: "Centro de Inteligencia Animal",
+        btn_start: "Acceso Rápido y QR (/start)",
+        btn_playlists: "Historias y Playlists",
         how_title: "¿Cómo funcionamos?",
         how_subtitle: "Nuestro ciclo conecta el trabajo en territorio con evidencias y consulta pública.",
         step1_title: "Identificamos necesidades",
@@ -1493,6 +1538,8 @@
         cia_obs_title: "Observatorio Ciudadano de Bienestar Animal",
         cia_obs_desc: "Canal abierto para recibir reportes comunitarios verificables y alimentar la base analítica de Fundación Data Life.",
         cia_obs_btn: "Enviar reporte ciudadano",
+        wa_report_msg: "Hola Fundación Data Life, quiero enviar un reporte ciudadano o consulta.",
+        wa_contact_msg: "Hola Fundación Data Life, me comunico desde datalifefoundation.org.",
         transp_title: "Transparencia y Dashboard Público",
         transp_subtitle: "Visualización abierta de indicadores consolidados, metodología de seguimiento, reportes y soportes verificables de Fundación Data Life.",
         kpi1_label: "Proyectos activos",
@@ -1764,6 +1811,9 @@
     ];
 
     function getInitialLang() {
+      const params = new URLSearchParams(window.location.search);
+      const urlLang = params.get("lang");
+      if (urlLang === "es" || urlLang === "en") return urlLang;
       const saved = localStorage.getItem("fdl_lang");
       if (saved === "es" || saved === "en") return saved;
       const browserLang = (navigator.language || navigator.userLanguage || "en").toLowerCase();
@@ -1782,6 +1832,8 @@
     const detallePanel = document.getElementById("detalle-proyecto");
     const cerrarDetalleBtn = document.getElementById("cerrar-detalle");
     const langToggleBtn = document.getElementById("lang-toggle");
+    const waReportBtn = document.getElementById("btn-wa-report");
+    const waContactBtn = document.getElementById("btn-wa-contact");
 
     function t(key) {
       return (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || key;
@@ -1789,6 +1841,13 @@
 
     function pickField(obj, field) {
       return obj[`${field}_${currentLang}`] ?? obj[`${field}_en`] ?? obj[field] ?? "";
+    }
+
+    function updateWaLinks() {
+      const reportUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t("wa_report_msg"))}`;
+      const contactUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t("wa_contact_msg"))}`;
+      if (waReportBtn) waReportBtn.href = reportUrl;
+      if (waContactBtn) waContactBtn.href = contactUrl;
     }
 
     function setImpactField(wrapId, spanId, value) {
@@ -1914,6 +1973,7 @@
       });
 
       langToggleBtn.textContent = lang === "en" ? "🌐 EN | ES" : "🌐 ES | EN";
+      updateWaLinks();
       renderProyectos();
 
       if (!detallePanel.hidden && activeDetailId !== null) {
