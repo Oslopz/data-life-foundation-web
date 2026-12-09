@@ -10,9 +10,9 @@
       --primary-dark: #115e59;
       --accent: #0284c7;
       --bg: #f1f5f9;
-      --surface: rgba(255, 255, 255, 0.94);
+      --surface: rgba(255, 255, 255, 0.92);
       --surface-solid: #ffffff;
-      --surface-alt: rgba(248, 250, 252, 0.92);
+      --surface-alt: rgba(248, 250, 252, 0.90);
       --text: #0f172a;
       --muted: #475569;
       --border: #cbd5e1;
@@ -38,31 +38,30 @@
       min-height: 100vh;
     }
 
-    /* Fondo fijo de la escena de la fundación mientras el usuario desliza */
-    body::before {
-      content: "";
+    /* Imagen de fondo fija mientras el usuario desliza por la página */
+    .page-bg-image {
       position: fixed;
       inset: 0;
       z-index: -2;
-      background-image: url("fondo-fundacion.jpg");
+      background-image: url("./fondo-fundacion.jpg");
       background-size: cover;
       background-position: center center;
       background-repeat: no-repeat;
+      pointer-events: none;
     }
 
-    /* Velo suave para mantener alto contraste y legibilidad sin ocultar los detalles */
-    body::after {
-      content: "";
+    /* Capa suave para mantener el texto legible sin ocultar los detalles de la escena */
+    .page-bg-overlay {
       position: fixed;
       inset: 0;
       z-index: -1;
       background: linear-gradient(
         180deg,
-        rgba(241, 245, 249, 0.62) 0%,
-        rgba(241, 245, 249, 0.74) 50%,
-        rgba(241, 245, 249, 0.80) 100%
+        rgba(241, 245, 249, 0.45) 0%,
+        rgba(241, 245, 249, 0.58) 55%,
+        rgba(241, 245, 249, 0.65) 100%
       );
-      backdrop-filter: blur(1.5px);
+      pointer-events: none;
     }
 
     .container {
@@ -783,8 +782,6 @@
     }
 
     @media print {
-      body::before,
-      body::after,
       header,
       .catalog-controls,
       .project-footer,
@@ -812,6 +809,9 @@
   </style>
 </head>
 <body>
+  <div class="page-bg-image" aria-hidden="true"></div>
+  <div class="page-bg-overlay" aria-hidden="true"></div>
+
   <header>
     <div class="container nav-wrap">
       <a class="brand" href="#inicio" data-i18n="brand">DATA LIFE FOUNDATION</a>
@@ -875,7 +875,7 @@
             <a class="btn btn-primary" href="#proyectos" data-i18n="btn_projects">View Projects</a>
             <a class="btn btn-secondary" href="#transparencia" data-i18n="btn_transp">View Transparency</a>
             <a class="btn btn-secondary" href="#inteligencia-animal" data-i18n="btn_cia">Animal Intelligence Center</a>
-            <a class="btn btn-secondary" href="https://datalifefoundation.org/start" target="_blank" rel="noopener" data-i18n="btn_start">Quick Start &amp; QR Hub</a>
+            <a class="btn btn-secondary" href="https://datalifefoundation.org/start" target="_blank" rel="noopener" data-i18n="btn_start">Quick Start &amp; QR Hub 🔳</a>
           </div>
         </div>
       </div>
@@ -1020,7 +1020,7 @@
             </div>
             <div class="actions-row">
               <a class="btn btn-primary" id="btn-wa-report" href="https://wa.me/573126500728" target="_blank" rel="noopener" data-i18n="cia_obs_btn">Submit citizen report</a>
-              <a class="btn btn-secondary" href="https://www.youtube.com/@DataLifeFoundation/playlists" target="_blank" rel="noopener" data-i18n="btn_playlists">Stories &amp; Playlists</a>
+              <a class="btn btn-secondary" href="https://www.youtube.com/@DataLifeFoundation/playlists" target="_blank" rel="noopener" data-i18n="btn_playlists">Stories &amp; Playlists 🎬</a>
             </div>
           </div>
         </div>
@@ -1334,11 +1334,11 @@
                 <span data-i18n="legal1_legal_email_lbl">Legal &amp; formal filings:</span> <a href="mailto:datafaunalife@gmail.com">datafaunalife@gmail.com</a>
               </p>
               <div class="channel-links">
-                <a class="btn btn-secondary" id="btn-wa-contact" href="https://wa.me/573126500728" target="_blank" rel="noopener">WhatsApp Business</a>
-                <a class="btn btn-secondary" href="https://www.youtube.com/@DataLifeFoundation" target="_blank" rel="noopener">YouTube</a>
-                <a class="btn btn-secondary" href="https://www.youtube.com/@DataLifeFoundation/playlists" target="_blank" rel="noopener" data-i18n="btn_playlists">Playlists</a>
-                <a class="btn btn-secondary" href="https://www.tiktok.com/@datalifefoundation.org" target="_blank" rel="noopener">TikTok</a>
-                <a class="btn btn-secondary" href="https://datalifefoundation.org/start" target="_blank" rel="noopener" data-i18n="btn_start">/start Hub</a>
+                <a class="btn btn-secondary" id="btn-wa-contact" href="https://wa.me/573126500728" target="_blank" rel="noopener">WhatsApp Business 💬</a>
+                <a class="btn btn-secondary" href="https://www.youtube.com/@DataLifeFoundation" target="_blank" rel="noopener">YouTube ▶️</a>
+                <a class="btn btn-secondary" href="https://www.youtube.com/@DataLifeFoundation/playlists" target="_blank" rel="noopener" data-i18n="btn_playlists">Stories &amp; Playlists 🎬</a>
+                <a class="btn btn-secondary" href="https://www.tiktok.com/@datalifefoundation.org" target="_blank" rel="noopener">TikTok 🎵</a>
+                <a class="btn btn-secondary" href="https://datalifefoundation.org/start" target="_blank" rel="noopener" data-i18n="btn_start">/start Hub 🔳</a>
               </div>
             </div>
             <div class="legal-box">
@@ -1359,9 +1359,9 @@
       <span>Fundación Data Life · NIT 902127537-1</span>
       <div class="footer-links">
         <a href="https://www.datalifefoundation.org">datalifefoundation.org</a>
-        <a href="https://datalifefoundation.org/start" target="_blank" rel="noopener">/start</a>
-        <a href="https://www.youtube.com/@DataLifeFoundation/playlists" target="_blank" rel="noopener">YouTube Playlists</a>
-        <a href="https://www.tiktok.com/@datalifefoundation.org" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://datalifefoundation.org/start" target="_blank" rel="noopener">/start 🔳</a>
+        <a href="https://www.youtube.com/@DataLifeFoundation/playlists" target="_blank" rel="noopener">YouTube Playlists 🎬</a>
+        <a href="https://www.tiktok.com/@datalifefoundation.org" target="_blank" rel="noopener">TikTok 🎵</a>
       </div>
     </div>
   </footer>
@@ -1390,8 +1390,8 @@
         btn_projects: "View Projects",
         btn_transp: "View Transparency",
         btn_cia: "Animal Intelligence Center",
-        btn_start: "Quick Start & QR Hub",
-        btn_playlists: "Stories & Playlists",
+        btn_start: "Quick Start & QR Hub 🔳",
+        btn_playlists: "Stories & Playlists 🎬",
         how_title: "How do we operate?",
         how_subtitle: "Our cycle connects field work with verifiable evidence and public access.",
         step1_title: "We identify needs",
@@ -1542,8 +1542,8 @@
         btn_projects: "Ver Proyectos",
         btn_transp: "Ver Transparencia",
         btn_cia: "Centro de Inteligencia Animal",
-        btn_start: "Acceso Rápido y QR (/start)",
-        btn_playlists: "Historias y Playlists",
+        btn_start: "Acceso Rápido y QR (/start) 🔳",
+        btn_playlists: "Historias y Playlists 🎬",
         how_title: "¿Cómo funcionamos?",
         how_subtitle: "Nuestro ciclo conecta el trabajo en territorio con evidencias y consulta pública.",
         step1_title: "Identificamos necesidades",
