@@ -1,1 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fundación Data Life | Data Life Foundation</title>
+  <meta name="description" content="Ciencia, empatía y acción real por la vida animal. Data-driven empathy and real-world impact for animals." />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-hover: #273549;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --border: rgba(255, 255, 255, 0.08);
+    }
 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #132a2e 0%, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 24px 16px 40px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 460px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .lang-toggle {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px;
+      display: inline-flex;
+      gap: 4px;
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--accent);
+      color: #06281e;
+    }
+
+    header {
+      text-align: center;
+      padding: 8px 0 4px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 1.65rem;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.96rem;
+      line-height: 1.45;
+    }
+
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .link-card {
+      display: block;
+      text-decoration: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      color: var(--text);
+      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .link-card:hover {
+      background: var(--card-hover);
+      border-color: rgba(16, 185, 129, 0.4);
+      transform: translateY(-1px);
+    }
+
+    .link-card.primary {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #052e22;
+      border: none;
+    }
+
+    .link-card.primary:hover {
+      background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+    }
+
+    .link-title {
+      font-weight: 700;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+
+    .link-desc {
+      font-size: 0.85rem;
+      line-height: 1.4;
+      color: var(--muted);
+    }
+
+    .link-card.primary .link-desc {
+      color: rgba(5, 46, 34, 0.85);
+      font-weight: 500;
+    }
+
+    .socials {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .social-pill {
+      text-align: center;
+      text-decoration: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: background 0.2s ease;
+    }
+
+    .social-pill:hover {
+      background: var(--card-hover);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 8px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="top-bar">
+      <div class="lang-toggle" role="group" aria-label="Language selector">
+        <button id="btn-es" class="lang-btn" onclick="setLang('es')">ES</button>
+        <button id="btn-en" class="lang-btn" onclick="setLang('en')">EN</button>
+      </div>
+    </div>
+
+    <header>
+      <span class="badge" id="badge">Barranquilla • Colombia</span>
+      <h1 id="title">Fundación Data Life</h1>
+      <p class="subtitle" id="subtitle">Ciencia, empatía y acción real por la vida animal.</p>
+    </header>
+
+    <section class="links">
+      <!-- 1. YouTube Playlist / Canal -->
+      <a id="link-youtube" class="link-card primary" href="https://www.youtube.com/@DataLifeFoundation/playlists" target="_blank" rel="noopener">
+        <div class="link-title">
+          <span id="yt-title">Mira nuestras historias en YouTube</span>
+          <span>→</span>
+        </div>
+        <p class="link-desc" id="yt-desc">Descubre el mundo desde la perspectiva de quienes comparten la ciudad con nosotros.</p>
+      </a>
+
+      <!-- 2. WhatsApp Business (reemplaza 573000000000 por tu número de WhatsApp Business) -->
+      <a id="link-wa" class="link-card" href="https://wa.me/573000000000?text=Hola%20Fundaci%C3%B3n%20Data%20Life%2C%20vengo%20desde%20el%20QR%20y%20quiero%20conocer%20c%C3%B3mo%20apoyar." target="_blank" rel="noopener">
+        <div class="link-title">
+          <span id="wa-title">Escríbenos por WhatsApp Business</span>
+          <span>→</span>
+        </div>
+        <p class="link-desc" id="wa-desc">Súmate como voluntario, aliado o resuelve tus dudas directamente.</p>
+      </a>
+
+      <!-- 3. Sitio Web Principal / Proyectos -->
+      <a id="link-web" class="link-card" href="https://datalifefoundation.org" target="_blank" rel="noopener">
+        <div class="link-title">
+          <span id="web-title">Conoce nuestros proyectos y misión</span>
+          <span>→</span>
+        </div>
+        <p class="link-desc" id="web-desc">Iniciativas sostenibles, transparencia y bienestar animal en datalifefoundation.org.</p>
+      </a>
+    </section>
+
+    <section class="socials">
+      <a class="social-pill" href="https://www.tiktok.com/@datalifefoundation.org" target="_blank" rel="noopener">TikTok</a>
+      <a class="social-pill" href="https://www.youtube.com/@DataLifeFoundation" target="_blank" rel="noopener">YouTube</a>
+    </section>
+
+    <footer>
+      <div id="footer-contact">Contacto institucional:</div>
+      <a href="mailto:datafaunalife@gmail.com">datafaunalife@gmail.com</a>
+    </footer>
+  </main>
+
+  <script>
+    // IMPORTANTE: Reemplaza este número con el número real de WhatsApp Business de la fundación (código de país 57 + número sin espacios)
+    const WHATSAPP_NUMBER = "573000000000";
+
+    const content = {
+      es: {
+        badge: "Barranquilla • Colombia",
+        title: "Fundación Data Life",
+        subtitle: "Ciencia, empatía y acción real por la vida animal.",
+        ytTitle: "Mira nuestras historias en YouTube",
+        ytDesc: "Descubre el mundo desde la perspectiva de quienes comparten la ciudad con nosotros.",
+        waTitle: "Escríbenos por WhatsApp Business",
+        waDesc: "Súmate como voluntario, aliado o resuelve tus dudas directamente.",
+        waText: "Hola Fundación Data Life, vengo desde el QR y quiero conocer cómo apoyar.",
+        webTitle: "Conoce nuestros proyectos y misión",
+        webDesc: "Iniciativas sostenibles, transparencia y bienestar animal en datalifefoundation.org.",
+        footerContact: "Contacto institucional:"
+      },
+      en: {
+        badge: "Colombia • Global Impact",
+        title: "Data Life Foundation",
+        subtitle: "Data-driven empathy and real-world impact for animals.",
+        ytTitle: "Watch Our Stories on YouTube",
+        ytDesc: "Experience everyday urban life from the perspective of the animals around us.",
+        waTitle: "Chat on WhatsApp Business",
+        waDesc: "Connect with us for partnerships, support, or direct inquiries.",
+        waText: "Hello Data Life Foundation, I scanned your link and would like to learn how to support your mission.",
+        webTitle: "Explore Our Mission & Projects",
+        webDesc: "Transparent, grassroots animal welfare initiatives at datalifefoundation.org.",
+        footerContact: "Official inquiries:"
+      }
+    };
+
+    function setLang(lang) {
+      const t = content[lang] || content.es;
+      document.documentElement.lang = lang;
+      document.getElementById("badge").textContent = t.badge;
+      document.getElementById("title").textContent = t.title;
+      document.getElementById("subtitle").textContent = t.subtitle;
+      document.getElementById("yt-title").textContent = t.ytTitle;
+      document.getElementById("yt-desc").textContent = t.ytDesc;
+      document.getElementById("wa-title").textContent = t.waTitle;
+      document.getElementById("wa-desc").textContent = t.waDesc;
+      document.getElementById("web-title").textContent = t.webTitle;
+      document.getElementById("web-desc").textContent = t.webDesc;
+      document.getElementById("footer-contact").textContent = t.footerContact;
+
+      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t.waText)}`;
+      document.getElementById("link-wa").href = waUrl;
+
+      document.getElementById("btn-es").classList.toggle("active", lang === "es");
+      document.getElementById("btn-en").classList.toggle("active", lang === "en");
+    }
+
+    (function initLang() {
+      const params = new URLSearchParams(window.location.search);
+      const urlLang = params.get("lang");
+      if (urlLang === "en" || urlLang === "es") {
+        setLang(urlLang);
+        return;
+      }
+      const browserLang = (navigator.language || "es").toLowerCase();
+      setLang(browserLang.startsWith("es") ? "es" : "en");
+    })();
+  </script>
+</body>
+</html>
