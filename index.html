@@ -204,6 +204,23 @@
       color: var(--primary-dark);
     }
 
+    .btn-sm {
+      padding: 8px 13px;
+      font-size: 0.86rem;
+    }
+
+    .btn-danger-outline {
+      background-color: var(--surface-solid);
+      color: #b91c1c;
+      border-color: #fecaca;
+    }
+
+    .btn-danger-outline:hover {
+      background-color: #fef2f2;
+      border-color: #dc2626;
+      color: #991b1b;
+    }
+
     .lang-btn {
       padding: 6px 12px;
       font-size: 0.85rem;
@@ -715,6 +732,59 @@
       color: var(--muted);
     }
 
+    .policies-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+
+    .policy-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary-dark);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .policy-card.policy-wide {
+      grid-column: 1 / -1;
+      border-top-color: var(--primary);
+    }
+
+    .policy-card h3 {
+      font-size: 1.06rem;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .policy-card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .policy-card p + p {
+      margin-top: 8px;
+    }
+
+    .policy-card a {
+      color: var(--primary-dark);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .arco-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
     .legal-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -800,7 +870,8 @@
       .sub-box,
       .step-card,
       .dash-kpi-card,
-      .cia-card {
+      .cia-card,
+      .policy-card {
         box-shadow: none;
         break-inside: avoid;
         background: #ffffff;
@@ -822,6 +893,7 @@
         <a href="#transparencia" data-i18n="nav_transp">Transparency &amp; Dashboard</a>
         <a href="#proyectos" data-i18n="nav_projects">Projects</a>
         <a href="#muestrario-demos" data-i18n="nav_demos">Demos</a>
+        <a href="#politicas" data-i18n="nav_policies">Site Policies</a>
         <a href="#contacto" data-i18n="nav_contact">Contact</a>
         <button type="button" id="lang-toggle" class="btn btn-secondary lang-btn" aria-label="Switch language">
           🌐 EN | ES
@@ -1316,6 +1388,113 @@
       </div>
     </section>
 
+    <!-- SITE POLICIES & HABEAS DATA -->
+    <section id="politicas">
+      <div class="container">
+        <div class="card-panel">
+          <h2 class="section-title" data-i18n="pol_title">Site Policies &amp; Data Governance</h2>
+          <p class="section-subtitle" data-i18n="pol_subtitle">
+            Clear standards on public books, personal data protection (Colombian Law 1581 of 2012),
+            response timelines, citizen report validation, local storage, and web analytics.
+          </p>
+
+          <div class="policies-grid">
+            <!-- 1. Transparency -->
+            <article class="policy-card">
+              <div>
+                <h3 data-i18n="pol1_title">1. Transparency, Public Books &amp; Traceability</h3>
+                <p data-i18n="pol1_p1">
+                  Our books are public. Every indicator is backed by document traceability and
+                  verifiable records—without inflated numbers or unsubstantiated promises.
+                </p>
+                <p data-i18n="pol1_p2">
+                  Dashboards reflect only validated records as of the last update (showing zero or
+                  pending values prior to operational closure) and maintain strict accounting
+                  separation between mission funds and circular-economy self-sustaining lines.
+                </p>
+              </div>
+            </article>
+
+            <!-- 2. Citizen Reports -->
+            <article class="policy-card">
+              <div>
+                <h3 data-i18n="pol3_title">2. Citizen Reports &amp; Evidence Validation</h3>
+                <p data-i18n="pol3_p1">
+                  Citizen reports feed our territorial diagnosis and analytics once validated with
+                  location, date, and verifiable evidence.
+                </p>
+                <p data-i18n="pol3_p2">
+                  Submitting a digital report does not trigger automatic immediate dispatch or
+                  replace competent authorities or emergency veterinary services during acute crises.
+                </p>
+              </div>
+            </article>
+
+            <!-- 3. Cookies, Local Storage & Web Analytics -->
+            <article class="policy-card">
+              <div>
+                <h3 data-i18n="pol4_title">3. Cookies, Local Storage &amp; Web Analytics</h3>
+                <p data-i18n="pol4_p1">
+                  This site uses browser local storage (localStorage) strictly to remember your
+                  preferred language (EN / ES) across visits.
+                </p>
+                <p data-i18n="pol4_p2">
+                  We may use aggregated web analytics and outreach pixels (such as GA4, Meta, or
+                  TikTok) solely to measure public reach and optimize awareness campaigns—never to
+                  sell, rent, or transfer personal records to third parties.
+                </p>
+              </div>
+            </article>
+
+            <!-- 4. Terms & Demos -->
+            <article class="policy-card">
+              <div>
+                <h3 data-i18n="pol5_title">4. Terms of Use &amp; Prototypes (Demos)</h3>
+                <p data-i18n="pol5_p1">
+                  This portal is provided for informational, educational, and public transparency
+                  purposes. Prototypes (Demos) are evolving models and do not constitute binding
+                  commercial offers or clinical records.
+                </p>
+                <p data-i18n="pol5_p2">
+                  Unauthorized scraping, content tampering, or misuse of Data Life Foundation's name
+                  or identity without express authorization is prohibited.
+                </p>
+              </div>
+            </article>
+
+            <!-- 5. Habeas Data, Response Timelines & Direct ARCO Action Buttons -->
+            <article class="policy-card policy-wide">
+              <div>
+                <h3 data-i18n="pol2_title">5. Privacy, Response Timelines &amp; Personal Data Rights (Colombian Law 1581 of 2012)</h3>
+                <p data-i18n="pol2_p1">
+                  Personal data shared through our channels is processed strictly for inquiries,
+                  volunteering, partnerships, and report follow-up, applying data minimization and
+                  anonymization prior to any public release.
+                </p>
+                <p data-i18n="pol2_p2">
+                  Under Colombian Law 1581 of 2012, access inquiries are addressed within up to 10
+                  business days (extendable by up to 5 business days with prior notice) and update,
+                  rectification, or deletion claims within up to 15 business days (extendable by up
+                  to 8 business days with notice).
+                </p>
+                <p data-i18n="pol2_p3">
+                  As a data subject, you can exercise your rights to Access (Know), Update,
+                  Rectify (correct), or Delete (Suppress) your records at any time using the direct
+                  protocol buttons below (routed to datalifefoundation@gmail.com):
+                </p>
+              </div>
+              <div class="arco-actions" role="group" aria-label="Personal data rights actions">
+                <a class="btn btn-secondary btn-sm" id="btn-arco-conocer" href="mailto:datalifefoundation@gmail.com" data-i18n="btn_arco_conocer">🔍 Access My Data</a>
+                <a class="btn btn-secondary btn-sm" id="btn-arco-actualizar" href="mailto:datalifefoundation@gmail.com" data-i18n="btn_arco_actualizar">🔄 Update My Data</a>
+                <a class="btn btn-secondary btn-sm" id="btn-arco-rectificar" href="mailto:datalifefoundation@gmail.com" data-i18n="btn_arco_rectificar">✏️ Rectify My Data</a>
+                <a class="btn btn-danger-outline btn-sm" id="btn-arco-suprimir" href="mailto:datalifefoundation@gmail.com" data-i18n="btn_arco_suprimir">🗑️ Delete My Data</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- CONTACT & INSTITUTIONAL BACKING -->
     <section id="contacto">
       <div class="container">
@@ -1362,12 +1541,14 @@
         <a href="https://datalifefoundation.org/start" target="_blank" rel="noopener">/start 🔳</a>
         <a href="https://www.youtube.com/@DataLifeFoundation/playlists" target="_blank" rel="noopener">YouTube Playlists 🎬</a>
         <a href="https://www.tiktok.com/@datalifefoundation.org" target="_blank" rel="noopener">TikTok 🎵</a>
+        <a href="#politicas" data-i18n="nav_policies">Site Policies</a>
       </div>
     </div>
   </footer>
 
   <script>
     const WHATSAPP_NUMBER = "573126500728";
+    const PUBLIC_EMAIL = "datalifefoundation@gmail.com";
 
     const I18N = {
       en: {
@@ -1378,6 +1559,7 @@
         nav_transp: "Transparency & Dashboard",
         nav_projects: "Projects",
         nav_demos: "Demos",
+        nav_policies: "Site Policies",
         nav_contact: "Contact",
         hero_title: "Our books are public. Real impact you can verify.",
         hero_desc: "Data Life Foundation turns data, verifiable records, and community action into real impact for animal welfare, vulnerable communities, and the environment.",
@@ -1514,6 +1696,36 @@
         demo2_title: "Digital Goods",
         demo2_desc: "Downloadable resources with a community and partner non-profit focus.",
         demo_btn: "Open demo",
+        pol_title: "Site Policies & Data Governance",
+        pol_subtitle: "Clear standards on public books, personal data protection (Colombian Law 1581 of 2012), response timelines, citizen report validation, local storage, and web analytics.",
+        pol1_title: "1. Transparency, Public Books & Traceability",
+        pol1_p1: "Our books are public. Every indicator is backed by document traceability and verifiable records—without inflated numbers or unsubstantiated promises.",
+        pol1_p2: "Dashboards reflect only validated records as of the last update (showing zero or pending values prior to operational closure) and maintain strict accounting separation between mission funds and circular-economy self-sustaining lines.",
+        pol3_title: "2. Citizen Reports & Evidence Validation",
+        pol3_p1: "Citizen reports feed our territorial diagnosis and analytics once validated with location, date, and verifiable evidence.",
+        pol3_p2: "Submitting a digital report does not trigger automatic immediate dispatch or replace competent authorities or emergency veterinary services during acute crises.",
+        pol4_title: "3. Cookies, Local Storage & Web Analytics",
+        pol4_p1: "This site uses browser local storage (localStorage) strictly to remember your preferred language (EN / ES) across visits.",
+        pol4_p2: "We may use aggregated web analytics and outreach pixels (such as GA4, Meta, or TikTok) solely to measure public reach and optimize awareness campaigns—never to sell, rent, or transfer personal records to third parties.",
+        pol5_title: "4. Terms of Use & Prototypes (Demos)",
+        pol5_p1: "This portal is provided for informational, educational, and public transparency purposes. Prototypes (Demos) are evolving models and do not constitute binding commercial offers or clinical records.",
+        pol5_p2: "Unauthorized scraping, content tampering, or misuse of Data Life Foundation's name or identity without express authorization is prohibited.",
+        pol2_title: "5. Privacy, Response Timelines & Personal Data Rights (Colombian Law 1581 of 2012)",
+        pol2_p1: "Personal data shared through our channels is processed strictly for inquiries, volunteering, partnerships, and report follow-up, applying data minimization and anonymization prior to any public release.",
+        pol2_p2: "Under Colombian Law 1581 of 2012, access inquiries are addressed within up to 10 business days (extendable by up to 5 business days with prior notice) and update, rectification, or deletion claims within up to 15 business days (extendable by up to 8 business days with notice).",
+        pol2_p3: "As a data subject, you can exercise your rights to Access (Know), Update, Rectify (correct), or Delete (Suppress) your records at any time using the direct protocol buttons below (routed to datalifefoundation@gmail.com):",
+        btn_arco_conocer: "🔍 Access My Data",
+        btn_arco_actualizar: "🔄 Update My Data",
+        btn_arco_rectificar: "✏️ Rectify My Data",
+        btn_arco_suprimir: "🗑️ Delete My Data",
+        arco_subj_conocer: "[HABEAS DATA - ACCESS DATA] Data Subject Request — Data Life Foundation",
+        arco_body_conocer: "Hello Data Life Foundation,\n\nUnder personal data protection regulations (Law 1581 of 2012), I request to ACCESS (KNOW) what personal data of mine is recorded in your channels.\n\n- Full name:\n- Contact channel used (email / WhatsApp / other):\n- Additional details:\n",
+        arco_subj_actualizar: "[HABEAS DATA - UPDATE DATA] Data Subject Request — Data Life Foundation",
+        arco_body_actualizar: "Hello Data Life Foundation,\n\nUnder personal data protection regulations (Law 1581 of 2012), I request to UPDATE my personal records.\n\n- Full name:\n- Channel where I shared my data:\n- Data to update:\n",
+        arco_subj_rectificar: "[HABEAS DATA - RECTIFY DATA] Data Subject Request — Data Life Foundation",
+        arco_body_rectificar: "Hello Data Life Foundation,\n\nUnder personal data protection regulations (Law 1581 of 2012), I request to RECTIFY (correct) inaccurate or incomplete personal data.\n\n- Full name:\n- Channel where I shared my data:\n- Correction details:\n",
+        arco_subj_suprimir: "[HABEAS DATA - DELETE DATA] Data Subject Request — Data Life Foundation",
+        arco_body_suprimir: "Hello Data Life Foundation,\n\nUnder personal data protection regulations (Law 1581 of 2012), I request the DELETION (SUPPRESSION) of my personal data from your records.\n\n- Full name:\n- Channel where I shared my data:\n- Observations:\n",
         contact_title: "Contact & institutional backing",
         contact_subtitle: "Formal identification of Data Life Foundation and channels for oversight and inquiries.",
         legal1_title: "Identification & contact",
@@ -1530,6 +1742,7 @@
         nav_transp: "Transparencia y Dashboard",
         nav_projects: "Proyectos",
         nav_demos: "Demos",
+        nav_policies: "Políticas del Sitio",
         nav_contact: "Contacto",
         hero_title: "Nuestras cuentas son públicas. Impacto real que puedes verificar.",
         hero_desc: "Fundación Data Life transforma datos, registros verificables y acción comunitaria en impacto real para el bienestar animal, las comunidades vulnerables y el medio ambiente.",
@@ -1666,6 +1879,36 @@
         demo2_title: "Bienes Digitales",
         demo2_desc: "Recursos descargables con enfoque comunitario y ESAL aliadas.",
         demo_btn: "Abrir demo",
+        pol_title: "Políticas del Sitio y Gobernanza de Datos",
+        pol_subtitle: "Lineamientos claros sobre cuentas públicas, protección de datos personales (Ley 1581 de 2012), tiempos de respuesta, validación de reportes, almacenamiento local y analítica web.",
+        pol1_title: "1. Transparencia, Cuentas Públicas y Trazabilidad",
+        pol1_p1: "Nuestras cuentas son públicas. Cada indicador se respalda con trazabilidad documental y registros verificables, sin cifras infladas ni promesas sin sustento.",
+        pol1_p2: "Los tableros muestran únicamente datos validados a la fecha de actualización (pudiendo reflejar valores en cero o en preparación antes del cierre operativo) y separan contablemente los recursos misionales de las líneas de autosostenibilidad y economía circular.",
+        pol3_title: "2. Reportes Ciudadanos y Validación de Evidencias",
+        pol3_p1: "Los reportes enviados al Observatorio alimentan nuestro diagnóstico territorial y analítica cuando cuentan con ubicación, fecha y respaldo verificable.",
+        pol3_p2: "Un reporte digital no activa atención inmediata automática ni sustituye a las autoridades competentes o clínicas veterinarias de urgencia en emergencias críticas.",
+        pol4_title: "3. Cookies, Almacenamiento Local y Analítica Web",
+        pol4_p1: "Este sitio utiliza almacenamiento local del navegador (localStorage) únicamente para recordar tu preferencia de idioma (ES / EN) entre visitas.",
+        pol4_p2: "Podemos emplear herramientas de analítica web agregada y píxeles de difusión (como GA4, Meta o TikTok) exclusivamente para medir el alcance público y optimizar campañas de sensibilización, sin vender, alquilar ni ceder bases de datos a terceros.",
+        pol5_title: "4. Términos de Uso y Prototipos (Demos)",
+        pol5_p1: "Este portal es informativo, educativo y de consulta pública. Los prototipos (Demos) son modelos funcionales en evolución y no constituyen ofertas comerciales vinculantes ni historias clínicas.",
+        pol5_p2: "Queda prohibido el scraping no autorizado, la alteración de contenidos o el uso del nombre o identidad de Fundación Data Life sin autorización expresa.",
+        pol2_title: "5. Privacidad, Tiempos de Respuesta y Derechos del Titular (Ley 1581 de 2012)",
+        pol2_p1: "Tratamos los datos recibidos en nuestros canales únicamente para gestión de contacto, voluntariado, alianzas y seguimiento de reportes, aplicando minimización y anonimización antes de cualquier publicación abierta.",
+        pol2_p2: "Conforme a la Ley 1581 de 2012, las consultas se atienden en un máximo de 10 días hábiles (ampliables hasta por 5 días hábiles más con aviso previo) y los reclamos de actualización, rectificación o supresión en un máximo de 15 días hábiles (ampliables hasta por 8 días hábiles más con aviso).",
+        pol2_p3: "Como titular de tus datos personales, puedes ejercer en cualquier momento tus derechos de Conocer, Actualizar, Rectificar (corregir) o Suprimir (eliminar) tu información mediante estos botones directos (dirigidos a datalifefoundation@gmail.com):",
+        btn_arco_conocer: "🔍 Conocer mis datos",
+        btn_arco_actualizar: "🔄 Actualizar mis datos",
+        btn_arco_rectificar: "✏️ Rectificar mis datos",
+        btn_arco_suprimir: "🗑️ Suprimir mis datos",
+        arco_subj_conocer: "[HABEAS DATA - CONOCER DATOS] Solicitud de titular — Fundación Data Life",
+        arco_body_conocer: "Hola Fundación Data Life,\n\nEn ejercicio de la Ley 1581 de 2012, solicito CONOCER qué datos personales míos se encuentran registrados en sus canales.\n\n- Nombre completo:\n- Canal por el cual compartí mis datos (correo / WhatsApp / otro):\n- Detalle adicional:\n",
+        arco_subj_actualizar: "[HABEAS DATA - ACTUALIZAR DATOS] Solicitud de titular — Fundación Data Life",
+        arco_body_actualizar: "Hola Fundación Data Life,\n\nEn ejercicio de la Ley 1581 de 2012, solicito ACTUALIZAR mis datos personales.\n\n- Nombre completo:\n- Canal por el cual compartí mis datos:\n- Datos a actualizar:\n",
+        arco_subj_rectificar: "[HABEAS DATA - RECTIFICAR DATOS] Solicitud de titular — Fundación Data Life",
+        arco_body_rectificar: "Hola Fundación Data Life,\n\nEn ejercicio de la Ley 1581 de 2012, solicito RECTIFICAR (corregir) datos personales inexactos o incompletos.\n\n- Nombre completo:\n- Canal por el cual compartí mis datos:\n- Corrección solicitada:\n",
+        arco_subj_suprimir: "[HABEAS DATA - SUPRIMIR DATOS] Solicitud de titular — Fundación Data Life",
+        arco_body_suprimir: "Hola Fundación Data Life,\n\nEn ejercicio de la Ley 1581 de 2012, solicito SUPRIMIR (eliminar) mis datos personales de sus registros.\n\n- Nombre completo:\n- Canal por el cual compartí mis datos:\n- Observaciones:\n",
         contact_title: "Contacto y respaldo institucional",
         contact_subtitle: "Identificación formal de Fundación Data Life y canales de veeduría y consulta.",
         legal1_title: "Identificación y contacto",
@@ -1880,11 +2123,27 @@
       return obj[`${field}_${currentLang}`] ?? obj[`${field}_en`] ?? obj[field] ?? "";
     }
 
-    function updateWaLinks() {
+    function buildMailtoUrl(subjectKey, bodyKey) {
+      const subject = encodeURIComponent(t(subjectKey));
+      const body = encodeURIComponent(t(bodyKey));
+      return `mailto:${PUBLIC_EMAIL}?subject=${subject}&body=${body}`;
+    }
+
+    function updateDynamicLinks() {
       const reportUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t("wa_report_msg"))}`;
       const contactUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t("wa_contact_msg"))}`;
       if (waReportBtn) waReportBtn.href = reportUrl;
       if (waContactBtn) waContactBtn.href = contactUrl;
+
+      const arcoConocer = document.getElementById("btn-arco-conocer");
+      const arcoActualizar = document.getElementById("btn-arco-actualizar");
+      const arcoRectificar = document.getElementById("btn-arco-rectificar");
+      const arcoSuprimir = document.getElementById("btn-arco-suprimir");
+
+      if (arcoConocer) arcoConocer.href = buildMailtoUrl("arco_subj_conocer", "arco_body_conocer");
+      if (arcoActualizar) arcoActualizar.href = buildMailtoUrl("arco_subj_actualizar", "arco_body_actualizar");
+      if (arcoRectificar) arcoRectificar.href = buildMailtoUrl("arco_subj_rectificar", "arco_body_rectificar");
+      if (arcoSuprimir) arcoSuprimir.href = buildMailtoUrl("arco_subj_suprimir", "arco_body_suprimir");
     }
 
     function setImpactField(wrapId, spanId, value) {
@@ -2010,7 +2269,7 @@
       });
 
       langToggleBtn.textContent = lang === "en" ? "🌐 EN | ES" : "🌐 ES | EN";
-      updateWaLinks();
+      updateDynamicLinks();
       renderProyectos();
 
       if (!detallePanel.hidden && activeDetailId !== null) {
