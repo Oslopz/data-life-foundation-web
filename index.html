@@ -1003,6 +1003,208 @@
       font-size: 0.9rem;
     }
 
+
+    .btn-featured {
+      padding: 14px 24px;
+      font-size: 1.02rem;
+      font-weight: 700;
+      box-shadow: 0 6px 16px rgba(15, 118, 110, 0.26);
+    }
+
+    .btn-subtle {
+      background-color: transparent;
+      color: var(--muted);
+      border-color: transparent;
+      font-weight: 500;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .btn-subtle:hover {
+      color: var(--text);
+      background-color: rgba(15, 23, 42, 0.04);
+    }
+
+    .qr-context-banner {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-left: 5px solid var(--primary);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.93rem;
+    }
+
+    .utm-context-banner {
+      background: rgba(240, 249, 255, 0.94);
+      border: 1px solid #bae6fd;
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 10px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .utm-pill {
+      display: inline-block;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      margin-right: 4px;
+    }
+
+    .tag-chip {
+      display: inline-block;
+      background: #f0fdfa;
+      color: var(--primary-dark);
+      border: 1px solid #99f6e4;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      margin-right: 4px;
+    }
+
+    .allocation-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 24px;
+    }
+
+    .allocation-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .allocation-header h3 {
+      font-size: 1.15rem;
+      color: var(--primary-dark);
+    }
+
+    .version-pill {
+      display: inline-block;
+      background: #ccfbf1;
+      color: var(--primary-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #99f6e4;
+    }
+
+    .allocation-bar-visual {
+      display: flex;
+      height: 12px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: #e2e8f0;
+      margin-bottom: 16px;
+    }
+
+    .allocation-bar-visual span:nth-child(1) { width: 45%; background: #0f766e; }
+    .allocation-bar-visual span:nth-child(2) { width: 25%; background: #0284c7; }
+    .allocation-bar-visual span:nth-child(3) { width: 20%; background: #0d9488; }
+    .allocation-bar-visual span:nth-child(4) { width: 10%; background: #64748b; }
+
+    .alloc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .alloc-prio {
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: #e2e8f0;
+      color: var(--text);
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .primary-donation-banner {
+      background: #f0fdfa;
+      border: 1px solid #5eead4;
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .directed-donation-secondary {
+      background: rgba(248, 250, 252, 0.72);
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-top: 10px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .directed-toggle-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .project-code-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    .project-footer {
+      padding: 0 18px 18px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .utm-session-strip {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.83rem;
+      color: var(--muted);
+      margin: 12px 0 16px;
+    }
+
   </style>
 </head>
 <body>
@@ -1019,7 +1221,6 @@
         <a href="#distribucion-fondos" data-i18n="nav_alloc">Fund Allocation</a>
         <a href="#transparencia" data-i18n="nav_transp">Transparency &amp; Dashboard</a>
         <a href="#proyectos" data-i18n="nav_projects">Projects</a>
-        <a href="#demo-veterinaria" data-i18n="nav_demos">Veterinary</a>
         <a href="#politicas" data-i18n="nav_policies">Site Policies</a>
         <a href="#contacto" data-i18n="nav_contact">Contact</a>
         <button type="button" id="lang-toggle" class="btn btn-secondary lang-btn" aria-label="Switch language">
@@ -1034,6 +1235,28 @@
     <section class="hero" id="quienes-somos">
       <div class="container">
         <div class="card-panel">
+          <!-- Banner Station QR Verified (?estacion=EST-BAQ-XXX o vista directa) -->
+          <div class="qr-context-banner" id="station-qr-banner">
+            <div>
+              <span class="tag-chip" id="station-badge">Station QR Verified</span>
+              <strong id="station-banner-title" data-i18n="qr_banner_title">Estación de Red en Parque · Trazabilidad activa</strong>
+              <span id="station-banner-sub" style="display:block; font-size:0.84rem; color:var(--muted); margin-top:2px;" data-i18n="qr_banner_desc">Escanea o selecciona una estación numerada para reportar estado de limpieza, alimento o apoyar el mantenimiento de la red.</span>
+            </div>
+            <div class="actions-row">
+              <a class="btn btn-primary btn-sm" id="btn-station-report" href="https://wa.me/573126500728" target="_blank" rel="noopener" data-i18n="btn_station_report">Reportar estado de estación</a>
+              <a class="btn btn-secondary btn-sm" id="btn-station-support" href="#distribucion-fondos" data-i18n="btn_station_support">Apoyar esta red</a>
+            </div>
+          </div>
+
+          <!-- Banner CNT-001 / Registro de Contenidos -->
+          <div class="utm-context-banner" id="utm-hero-banner">
+            <div>
+              <span class="utm-pill" id="utm-content-pill">CNT-001</span>
+              <span id="utm-hero-text" data-i18n="utm_banner_desc">Trazabilidad pública activa · Cada pieza audiovisual y enlace conecta directamente con nuestros registros verificables.</span>
+            </div>
+            <a class="btn btn-secondary btn-sm" href="https://docs.google.com/spreadsheets/d/1tcsw2aMJadYD8k8khGqZbXhfSSNvBzpTWcb3UMy8EiM/edit" target="_blank" rel="noopener" data-i18n="btn_content_registry">📊 Registro de Contenidos</a>
+          </div>
+
           <h1 data-i18n="hero_title">Our books are public. Real impact you can verify.</h1>
           <p data-i18n="hero_desc">
             Data Life Foundation turns data, verifiable records, and community action into real
@@ -1214,15 +1437,15 @@
 
           <div class="cia-observatory-bar">
             <div>
-              <h3 data-i18n="cia_obs_title">Citizen Animal Welfare Observatory</h3>
+              <h3 data-i18n="cia_obs_title">Observatorio Ciudadano de Bienestar Animal y Red QR</h3>
               <p data-i18n="cia_obs_desc">
-                Open channel to receive verifiable community reports and feed Data Life Foundation's
-                analytical dataset.
+                Canal abierto para reportar poblaciones vulnerables, sugerir parques para scouting, reportar el estado de una estación vía QR o acceder al triaje veterinario.
               </p>
             </div>
             <div class="actions-row">
-              <a class="btn btn-primary" id="btn-wa-report" href="https://wa.me/573126500728" target="_blank" rel="noopener" data-i18n="cia_obs_btn">Submit citizen report</a>
-              <a class="btn btn-secondary" href="https://www.youtube.com/@DataLifeFoundation/playlists" target="_blank" rel="noopener" data-i18n="btn_playlists">Stories &amp; Playlists 🎬</a>
+              <a class="btn btn-primary" id="btn-wa-report" href="https://wa.me/573126500728" target="_blank" rel="noopener" data-i18n="cia_obs_btn">Enviar reporte ciudadano</a>
+              <a class="btn btn-secondary" href="demos/veterinaria/index.html" data-i18n="btn_vet_unit">🩺 Módulo de Triaje Veterinario</a>
+              <a class="btn btn-secondary" href="https://www.youtube.com/@DataLifeFoundation/playlists" target="_blank" rel="noopener" data-i18n="btn_playlists">Historias y Playlists 🎬</a>
             </div>
           </div>
         </div>
@@ -1230,72 +1453,105 @@
     </section>
 
 
-    <!-- FUND ALLOCATION & CONTRIBUTION TABLE -->
+    <!-- FUND ALLOCATION & CONTRIBUTION TABLE (POL-FIN-001) -->
     <section id="distribucion-fondos">
       <div class="container">
         <div class="card-panel">
-          <h2 class="section-title" data-i18n="alloc_title">Contribution Allocation Table &amp; Human Base</h2>
-          <p class="section-subtitle" data-i18n="alloc_subtitle">
-            Primary contributions follow our default percentage allocation table (TABLA-2026-V1), including dedicated human resource sustainment (veterinary specialists, caregivers, and operational team) alongside emergency relief, infrastructure, and reserve.
-          </p>
+          <div class="allocation-header">
+            <div>
+              <h2 class="section-title" data-i18n="alloc_title">Asignación Dinámica de Fondos y Cascada de Prelación (POL-FIN-001)</h2>
+              <p class="section-subtitle" style="margin-bottom: 0;" data-i18n="alloc_subtitle">
+                Los aportes generales sin proyecto específico siguen la tabla porcentual vigente (TABLA-2026-V1). Si un proyecto cubre el 100% de su presupuesto del ciclo, el excedente fluye automáticamente según el orden de prelación.
+              </p>
+            </div>
+            <span class="version-pill" data-i18n="alloc_version">Tabla Vigente: TABLA-2026-V1</span>
+          </div>
+
+          <div class="allocation-bar-visual" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
 
           <div class="allocation-grid">
             <article class="allocation-card">
-              <div class="allocation-pct">45%</div>
-              <h3 data-i18n="alloc_1_title">Immediate Relief &amp; Nutrition</h3>
-              <p data-i18n="alloc_1_desc">Street animal nutrition, focalized care, and urgent field response.</p>
+              <div class="alloc-top">
+                <span class="allocation-pct" style="margin-bottom:0;">45%</span>
+                <span class="alloc-prio" data-i18n="prio_2">2.ª Prelación · Campo</span>
+              </div>
+              <h3 data-i18n="al_prj1_t">PRJ-01 · El Parque es mi Hogar</h3>
+              <p data-i18n="al_prj1_d">Estaciones impermeabilizadas en parques, placa QR, insumos iniciales y mantenimiento.</p>
             </article>
+
             <article class="allocation-card">
-              <div class="allocation-pct">25%</div>
-              <h3 data-i18n="alloc_2_title">Human Resource &amp; Care Team</h3>
-              <p data-i18n="alloc_2_desc">Veterinary specialists, caregivers, and operational staff required to sustain real service delivery.</p>
+              <div class="alloc-top">
+                <span class="allocation-pct" style="margin-bottom:0;">25%</span>
+                <span class="alloc-prio" data-i18n="prio_1">1.ª Prelación · Vital</span>
+              </div>
+              <h3 data-i18n="al_prj2_t">PRJ-02 · Alivio Inmediato y Salud</h3>
+              <p data-i18n="al_prj2_d">Urgencias veterinarias, esterilizaciones focalizadas y alimentación crítica en calle.</p>
             </article>
+
             <article class="allocation-card">
-              <div class="allocation-pct">20%</div>
-              <h3 data-i18n="alloc_3_title">Stations, Ecosystem &amp; Education</h3>
-              <p data-i18n="alloc_3_desc">Numbered QR stations, circular-economy food line, and vulnerable community education.</p>
+              <div class="alloc-top">
+                <span class="allocation-pct" style="margin-bottom:0;">20%</span>
+                <span class="alloc-prio" data-i18n="prio_3">3.ª Prelación · Escala</span>
+              </div>
+              <h3 data-i18n="al_prj3_t">PRJ-03 · Economía Circular y Escala</h3>
+              <p data-i18n="al_prj3_d">Fondo de reserva para línea productiva de alimento animal y capacidad autosostenible.</p>
             </article>
+
             <article class="allocation-card">
-              <div class="allocation-pct">10%</div>
-              <h3 data-i18n="alloc_4_title">Operational Reserve &amp; Audit</h3>
-              <p data-i18n="alloc_4_desc">Contingency buffer, accounting verification, and public traceability.</p>
+              <div class="alloc-top">
+                <span class="allocation-pct" style="margin-bottom:0;">10%</span>
+                <span class="alloc-prio" data-i18n="prio_4">4.ª Prelación · Equipo y Edu</span>
+              </div>
+              <h3 data-i18n="al_prj4_t">PRJ-04 · Base Humana, Educación y Ecosistema</h3>
+              <p data-i18n="al_prj4_d">Especialistas veterinarios, cuidadores y equipo operativo, planes educativos en comunidades vulnerables y trazabilidad digital.</p>
             </article>
           </div>
 
-          <div class="donation-box">
-            <div class="donation-primary-row">
-              <div>
-                <h3 style="font-size: 1.08rem; margin-bottom: 4px;" data-i18n="don_default_title">Contribute under Default Table (Recommended)</h3>
-                <p style="font-size: 0.92rem; color: var(--muted); max-width: 60ch;" data-i18n="don_default_desc">
-                  Supports the balanced foundation model (45% / 25% / 20% / 10%) so both immediate animal care and the human base have real continuity.
-                </p>
-              </div>
-              <div class="actions-row">
-                <a class="btn btn-primary" id="btn-donate-default" href="https://wa.me/573126500728" target="_blank" rel="noopener" data-i18n="btn_donate_default">
-                  💚 Contribute via Default Table
-                </a>
-                <button type="button" class="btn btn-secondary btn-sm" id="toggle-directed-btn" aria-expanded="false" aria-controls="directed-controls" data-i18n="btn_toggle_directed">
-                  Choose a specific project (100%) ▾
-                </button>
-              </div>
+          <div class="primary-donation-banner">
+            <div>
+              <strong style="font-size: 1.04rem; color: var(--primary-dark);" data-i18n="main_donate_title">Apoya toda la misión a través de la tabla predeterminada (45% / 25% / 20% / 10%)</strong>
+              <p style="font-size: 0.9rem; color: var(--muted); margin-top: 3px;" data-i18n="main_donate_desc">
+                Nuestro flujo principal distribuye los aportes generales entre los frentes prioritarios con cascada automática si se completa un tope.
+              </p>
+            </div>
+            <a class="btn btn-primary btn-featured" id="btn-donate-default" href="https://wa.me/573126500728" target="_blank" rel="noopener" data-i18n="btn_donate_default">
+              💚 Aportar bajo tabla predeterminada
+            </a>
+          </div>
+
+          <div class="directed-donation-secondary">
+            <div class="directed-toggle-row">
+              <span data-i18n="dir_secondary_note">¿Prefieres destinar el 100% neto de tu aporte a un solo proyecto?</span>
+              <button type="button" class="btn btn-subtle btn-sm" id="toggle-directed-btn" aria-expanded="false" aria-controls="directed-controls" data-i18n="btn_toggle_directed">
+                Elegir un proyecto específico ▾
+              </button>
             </div>
 
             <div id="directed-controls" class="directed-dropdown-wrap" hidden>
               <div class="directed-select-row">
                 <div class="filter-group">
-                  <label for="select-directed-project" data-i18n="lbl_select_directed">Select target project (100% net allocation)</label>
+                  <label for="select-directed-project" data-i18n="lbl_select_directed">Selecciona el proyecto destino (asignación 100% neta)</label>
                   <select id="select-directed-project">
-                    <option value="URG-VET-2027" data-i18n="opt_dir_vet">Veterinary Emergency Center for All (URG-VET-2027)</option>
-                    <option value="ALIVIO-NUT-1215" data-i18n="opt_dir_relief">Immediate Street Nutrition &amp; Focalized Health (ALIVIO-NUT-1215)</option>
-                    <option value="PARQUE-QR-NET" data-i18n="opt_dir_park">The Park Is My Home — Numbered QR Stations Network (PARQUE-QR-NET)</option>
-                    <option value="EDU-DATOS-ECO" data-i18n="opt_dir_edu">Education, Data &amp; Ecosystem — Human &amp; Digital Base (EDU-DATOS-ECO)</option>
-                    <option value="RRHH-BASE-HUMANA" data-i18n="opt_dir_hr">Human Resource &amp; Care Specialists Base (RRHH-BASE-HUMANA)</option>
-                    <option value="ECO-CIRCULAR-ALIM" data-i18n="opt_dir_circ">Circular-Economy Pet Food Factory &amp; Financial Engine (ECO-CIRCULAR-ALIM)</option>
-                    <option value="NAVIDAD-FELIZ" data-i18n="opt_dir_xmas">Happy Holiday Seasonal Initiative (NAVIDAD-FELIZ)</option>
+                    <option value="URG-VET-2027" data-i18n="opt_dir_vet">Centro de Urgencias Veterinarias para Todos (URG-VET-2027)</option>
+                    <option value="ALIVIO-NUT-1215" data-i18n="opt_dir_relief">Alivio Inmediato: Nutrición de la Calle y Salud Focalizada (ALIVIO-NUT-1215)</option>
+                    <option value="PARQUE-QR-NET" data-i18n="opt_dir_park">El Parque Es Mi Hogar — Red de Estaciones Numeradas con QR (PARQUE-QR-NET)</option>
+                    <option value="EDU-DATOS-ECO" data-i18n="opt_dir_edu">Educación, Datos y Ecosistema — Base Humana y Digital (EDU-DATOS-ECO)</option>
+                    <option value="RRHH-BASE-HUMANA" data-i18n="opt_dir_hr">Base de Recurso Humano y Especialistas (RRHH-BASE-HUMANA)</option>
+                    <option value="ECO-CIRCULAR-ALIM" data-i18n="opt_dir_circ">Fábrica de Alimento Animal de Economía Circular (ECO-CIRCULAR-ALIM)</option>
+                    <option value="NAVIDAD-FELIZ" data-i18n="opt_dir_xmas">Navidad Feliz — Iniciativa Estacional (NAVIDAD-FELIZ)</option>
                   </select>
                 </div>
-                <a class="btn btn-secondary btn-sm" id="btn-donate-directed" href="https://wa.me/573126500728" target="_blank" rel="noopener" data-i18n="btn_donate_directed">
-                  Direct 100% to selected project
+                <div class="filter-group">
+                  <label for="directed-note-input" data-i18n="directed_note_lbl">Nota o detalle opcional del aporte</label>
+                  <input type="text" id="directed-note-input" class="directed-note-input" placeholder="Ej. Estación EST-BAQ-001 / Donación en especie" />
+                </div>
+                <a class="btn btn-primary btn-sm" id="btn-donate-directed" href="https://wa.me/573126500728" target="_blank" rel="noopener" data-i18n="btn_donate_directed">
+                  Dirigir 100% al proyecto elegido
                 </a>
               </div>
             </div>
@@ -1378,16 +1634,6 @@
           </div>
 
 
-          <div class="vet-hub-banner" id="demo-veterinaria">
-            <div>
-              <h3 data-i18n="vet_standalone_title">Veterinary Clinical &amp; Triage Reference</h3>
-              <p data-i18n="vet_standalone_desc">
-                Standalone clinical care and service reference separated from personal profiles, supporting veterinary triage workflows and community care.
-              </p>
-            </div>
-            <a class="btn btn-secondary" href="demos/veterinaria/index.html" data-i18n="vet_standalone_btn">Open Veterinary Demo</a>
-          </div>
-
           <div class="public-dashboard-box">
             <div class="bars-preview" aria-hidden="true">
               <span></span>
@@ -1396,11 +1642,16 @@
               <span></span>
               <span></span>
             </div>
-            <h3 data-i18n="dash_box_title">Public tracking dashboard</h3>
+            <h3 data-i18n="dash_box_title">Dashboard público y Registro Maestro de Contenidos</h3>
             <p data-i18n="dash_box_desc">
-              Consolidated view to explore time series, breakdown by category, and execution status
-              once initial operational records are published.
+              Panel consolidado para explorar series de tiempo, versiones de tabla (TABLA-2026-V1), bitácora de estaciones y cola continua de publicaciones vinculada por UTM.
             </p>
+            <div class="utm-session-strip" id="attribution-summary">
+              <span>Atribución UTM lista: prueba con <code>?utm_source=tiktok&amp;utm_campaign=eje1_educativo_digital&amp;utm_content=cnt001</code></span>
+            </div>
+            <div class="actions-row" style="justify-content: center;">
+              <a class="btn btn-secondary btn-sm" href="https://docs.google.com/spreadsheets/d/1tcsw2aMJadYD8k8khGqZbXhfSSNvBzpTWcb3UMy8EiM/edit" target="_blank" rel="noopener" data-i18n="btn_open_sheet">📊 Abrir Sheet Maestro de Contenidos</a>
+            </div>
           </div>
         </div>
       </div>
@@ -1609,10 +1860,23 @@
               </div>
             </article>
 
-            <!-- 2. Citizen Reports -->
+            <!-- 2. Dynamic Allocation Policy POL-FIN-001 -->
             <article class="policy-card">
               <div>
-                <h3 data-i18n="pol3_title">2. Citizen Reports &amp; Evidence Validation</h3>
+                <h3 data-i18n="pol6_title">2. Asignación Dinámica de Fondos y Cascada de Prelación (POL-FIN-001)</h3>
+                <p data-i18n="pol6_p1">
+                  Cuando un aportante no selecciona un proyecto específico, delega expresamente en Fundación Data Life la facultad exclusiva de distribuir dichos recursos conforme a la tabla porcentual vigente al momento de la transacción. Los porcentajes pueden actualizarse periódicamente según las necesidades detectadas en campo, aplicándose únicamente a ingresos posteriores y respetando las tablas históricas.
+                </p>
+                <p data-i18n="pol6_p2">
+                  Los aportes dirigidos a un proyecto específico se destinan 100% netos a dicho proyecto. Cuando un proyecto alcance el 100% de su presupuesto del ciclo, el excedente general se reasigna automáticamente en cascada al siguiente proyecto prioritario con trazabilidad contable.
+                </p>
+              </div>
+            </article>
+
+            <!-- 3. Citizen Reports -->
+            <article class="policy-card">
+              <div>
+                <h3 data-i18n="pol3_title">3. Reportes Ciudadanos, Scouting y Validación de Evidencias</h3>
                 <p data-i18n="pol3_p1">
                   Citizen reports feed our territorial diagnosis and analytics once validated with
                   location, date, and verifiable evidence.
@@ -1627,7 +1891,7 @@
             <!-- 3. Cookies, Local Storage & Web Analytics -->
             <article class="policy-card">
               <div>
-                <h3 data-i18n="pol4_title">3. Cookies, Local Storage &amp; Web Analytics</h3>
+                <h3 data-i18n="pol4_title">4. Cookies, Local Storage &amp; Web Analytics</h3>
                 <p data-i18n="pol4_p1">
                   This site uses browser local storage (localStorage) strictly to remember your
                   preferred language (EN / ES) across visits.
@@ -1643,7 +1907,7 @@
             <!-- 4. Terms & Demos -->
             <article class="policy-card">
               <div>
-                <h3 data-i18n="pol5_title">4. Terms of Use &amp; Prototypes (Demos)</h3>
+                <h3 data-i18n="pol5_title">5. Terms of Use &amp; Clinical Reference Modules</h3>
                 <p data-i18n="pol5_p1">
                   This portal is provided for informational, educational, and public transparency
                   purposes. Prototypes (Demos) are evolving models and do not constitute binding
@@ -1659,7 +1923,7 @@
             <!-- 5. Habeas Data, Response Timelines & Direct ARCO Action Buttons -->
             <article class="policy-card policy-wide">
               <div>
-                <h3 data-i18n="pol2_title">5. Privacy, Response Timelines &amp; Personal Data Rights (Colombian Law 1581 of 2012)</h3>
+                <h3 data-i18n="pol2_title">6. Privacy, Response Timelines &amp; Personal Data Rights (Colombian Law 1581 of 2012)</h3>
                 <p data-i18n="pol2_p1">
                   Personal data shared through our channels is processed strictly for inquiries,
                   volunteering, partnerships, and report follow-up, applying data minimization and
@@ -1737,6 +2001,7 @@
       <div class="footer-links">
         <a href="https://www.datalifefoundation.org">datalifefoundation.org</a>
         <a href="https://datalifefoundation.org/start" target="_blank" rel="noopener">/start 🔳</a>
+        <a href="https://docs.google.com/spreadsheets/d/1tcsw2aMJadYD8k8khGqZbXhfSSNvBzpTWcb3UMy8EiM/edit" target="_blank" rel="noopener">Content Sheet 📊</a>
         <a href="https://www.youtube.com/@DataLifeFoundation/playlists" target="_blank" rel="noopener">YouTube Playlists 🎬</a>
         <a href="https://www.tiktok.com/@datalifefoundation.org" target="_blank" rel="noopener">TikTok 🎵</a>
         <a href="#politicas" data-i18n="nav_policies">Site Policies</a>
@@ -1751,6 +2016,42 @@
     const I18N = {
       en: {
         brand: "DATA LIFE FOUNDATION",
+        qr_banner_title: "Park Station Network · Active Traceability",
+        qr_banner_desc: "Scan or select a numbered station to report cleanliness, food status, or support the network.",
+        btn_station_report: "Report station status",
+        btn_station_support: "Support this network",
+        utm_banner_desc: "Public traceability active · Every audiovisual piece and link connects directly to our verifiable records.",
+        btn_content_registry: "📊 Content Registry",
+        btn_vet_unit: "🩺 Veterinary Triage Module",
+        alloc_title: "Dynamic Fund Allocation & Priority Cascade (POL-FIN-001)",
+        alloc_subtitle: "General contributions without a specific project follow the active percentage table (TABLA-2026-V1). Once a project reaches 100% of its cycle budget, any surplus flows automatically by priority order.",
+        alloc_version: "Active Table: TABLA-2026-V1",
+        prio_1: "1st Priority · Vital",
+        prio_2: "2nd Priority · Field",
+        prio_3: "3rd Priority · Scale",
+        prio_4: "4th Priority · Team & Edu",
+        al_prj1_t: "PRJ-01 · The Park Is My Home",
+        al_prj1_d: "Weatherproof park stations, QR plate, initial supplies, and maintenance.",
+        al_prj2_t: "PRJ-02 · Immediate Relief & Health",
+        al_prj2_d: "Veterinary emergencies, targeted spay/neuter, and critical street feeding.",
+        al_prj3_t: "PRJ-03 · Circular Economy & Scale",
+        al_prj3_d: "Reserve fund for circular-economy pet food production line and self-sustainability.",
+        al_prj4_t: "PRJ-04 · Human Base, Education & Ecosystem",
+        al_prj4_d: "Veterinary specialists, caregivers, operational team, vulnerable community education, and digital traceability.",
+        main_donate_title: "Support the entire mission via the default table (45% / 25% / 20% / 10%)",
+        main_donate_desc: "Our primary flow distributes general contributions across priority fronts with automatic cascade once a target is met.",
+        btn_donate_default: "💚 Contribute via default table",
+        dir_secondary_note: "Prefer to direct 100% net of your contribution to a single project?",
+        btn_toggle_directed: "Choose a specific project ▾",
+        btn_open_sheet: "📊 Open Master Content Sheet",
+        card_support_btn: "Support this project",
+        pol6_title: "2. Dynamic Fund Allocation & Priority Cascade (POL-FIN-001)",
+        pol6_p1: "When a contributor does not select a specific project, they expressly delegate to Data Life Foundation the authority to allocate those funds under the active percentage table at the time of the transaction. Percentages may be updated periodically based on field needs, applying only to future inflows while preserving historical tables.",
+        pol6_p2: "Contributions directed to a specific project go 100% net to that project. When a project reaches 100% of its cycle budget, general surplus automatically cascades to the next priority project with full accounting traceability.",
+        pol3_title: "3. Citizen Reports, Scouting & Evidence Validation",
+        pol4_title: "4. Cookies, Local Storage & Web Analytics",
+        pol5_title: "5. Terms of Use & Clinical Reference Modules",
+        pol2_title: "6. Privacy, Response Timelines & Personal Data Rights (Colombian Law 1581 of 2012)",
         nav_alloc: "Fund Allocation",
         nav_demos: "Veterinary",
         cutoff_banner: "Data status — Cutoff as of December 12, 2026: initial verified operational records (no public social post or publication analytics).",
@@ -1965,6 +2266,42 @@
       },
       es: {
         brand: "FUNDACIÓN DATA LIFE",
+        qr_banner_title: "Estación de Red en Parque · Trazabilidad activa",
+        qr_banner_desc: "Escanea o selecciona una estación numerada para reportar estado de limpieza, alimento o apoyar el mantenimiento de la red.",
+        btn_station_report: "Reportar estado de estación",
+        btn_station_support: "Apoyar esta red",
+        utm_banner_desc: "Trazabilidad pública activa · Cada pieza audiovisual y enlace conecta directamente con nuestros registros verificables.",
+        btn_content_registry: "📊 Registro de Contenidos",
+        btn_vet_unit: "🩺 Módulo de Triaje Veterinario",
+        alloc_title: "Asignación Dinámica de Fondos y Cascada de Prelación (POL-FIN-001)",
+        alloc_subtitle: "Los aportes generales sin proyecto específico siguen la tabla porcentual vigente (TABLA-2026-V1). Si un proyecto cubre el 100% de su presupuesto del ciclo, el excedente fluye automáticamente según el orden de prelación.",
+        alloc_version: "Tabla Vigente: TABLA-2026-V1",
+        prio_1: "1.ª Prelación · Vital",
+        prio_2: "2.ª Prelación · Campo",
+        prio_3: "3.ª Prelación · Escala",
+        prio_4: "4.ª Prelación · Equipo y Edu",
+        al_prj1_t: "PRJ-01 · El Parque es mi Hogar",
+        al_prj1_d: "Estaciones impermeabilizadas en parques, placa QR, insumos iniciales y mantenimiento.",
+        al_prj2_t: "PRJ-02 · Alivio Inmediato y Salud",
+        al_prj2_d: "Urgencias veterinarias, esterilizaciones focalizadas y alimentación crítica en calle.",
+        al_prj3_t: "PRJ-03 · Economía Circular y Escala",
+        al_prj3_d: "Fondo de reserva para línea productiva de alimento animal y capacidad autosostenible.",
+        al_prj4_t: "PRJ-04 · Base Humana, Educación y Ecosistema",
+        al_prj4_d: "Especialistas veterinarios, cuidadores y equipo operativo, planes educativos en comunidades vulnerables y trazabilidad digital.",
+        main_donate_title: "Apoya toda la misión a través de la tabla predeterminada (45% / 25% / 20% / 10%)",
+        main_donate_desc: "Nuestro flujo principal distribuye los aportes generales entre los frentes prioritarios con cascada automática si se completa un tope.",
+        btn_donate_default: "💚 Aportar bajo tabla predeterminada",
+        dir_secondary_note: "¿Prefieres destinar el 100% neto de tu aporte a un solo proyecto?",
+        btn_toggle_directed: "Elegir un proyecto específico ▾",
+        btn_open_sheet: "📊 Abrir Sheet Maestro de Contenidos",
+        card_support_btn: "Apoyar este proyecto",
+        pol6_title: "2. Asignación Dinámica de Fondos y Cascada de Prelación (POL-FIN-001)",
+        pol6_p1: "Cuando un aportante no selecciona un proyecto específico, delega expresamente en Fundación Data Life la facultad exclusiva de distribuir dichos recursos conforme a la tabla porcentual vigente al momento de la transacción. Los porcentajes pueden actualizarse periódicamente según las necesidades detectadas en campo, aplicándose únicamente a ingresos posteriores y respetando las tablas históricas.",
+        pol6_p2: "Los aportes dirigidos a un proyecto específico se destinan 100% netos a dicho proyecto. Cuando un proyecto alcance el 100% de su presupuesto del ciclo, el excedente general se reasigna automáticamente en cascada al siguiente proyecto prioritario con trazabilidad contable.",
+        pol3_title: "3. Reportes Ciudadanos, Scouting y Validación de Evidencias",
+        pol4_title: "4. Cookies, Almacenamiento Local y Analítica Web",
+        pol5_title: "5. Términos de Uso y Módulos de Referencia",
+        pol2_title: "6. Privacidad, Tiempos de Respuesta y Derechos del Titular (Ley 1581 de 2012)",
         nav_alloc: "Asignación de Fondos",
         nav_demos: "Veterinaria",
         cutoff_banner: "Estado de datos — Corte al 12 de diciembre de 2026: registros operativos iniciales verificados (sin analítica pública de publicaciones o redes sociales).",
@@ -2587,6 +2924,61 @@
     }
 
 
+    window.seleccionarAporteProyecto = function (projectCode) {
+      if (directedControls && toggleDirectedBtn && selectDirectedProject) {
+        directedControls.hidden = false;
+        toggleDirectedBtn.setAttribute("aria-expanded", "true");
+        selectDirectedProject.value = projectCode;
+        updateDonationLinks();
+      initContextBanners();
+        const allocSection = document.getElementById("distribucion-fondos");
+        if (allocSection) {
+          allocSection.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }
+    };
+
+    function initContextBanners() {
+      const estacionParam = (urlParams.get("estacion") || "").trim().toUpperCase();
+      const stationBadge = document.getElementById("station-badge");
+      const stationTitle = document.getElementById("station-banner-title");
+      const btnStationReport = document.getElementById("btn-station-report");
+
+      if (estacionParam) {
+        if (stationBadge) stationBadge.textContent = `Station QR Verified · ${estacionParam}`;
+        if (stationTitle) {
+          stationTitle.textContent = currentLang === "es"
+            ? `Estación verificada: ${estacionParam} · Trazabilidad activa`
+            : `Verified Station: ${estacionParam} · Active Traceability`;
+        }
+        if (directedNoteInput && !directedNoteInput.value) {
+          directedNoteInput.value = `Estación ${estacionParam}`;
+        }
+      }
+
+      if (btnStationReport) {
+        const stLabel = estacionParam || "Red de Estaciones QR";
+        const msgSt = currentLang === "es"
+          ? `Hola Fundación Data Life, quiero reportar el estado de la estación (${stLabel}) desde la web.`
+          : `Hello Data Life Foundation, I want to report the status of station (${stLabel}) from the website.`;
+        btnStationReport.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msgSt)}`;
+      }
+
+      const contentCode = (activeUtmContext.utm_content || "cnt001").toUpperCase();
+      const utmPill = document.getElementById("utm-content-pill");
+      if (utmPill) utmPill.textContent = contentCode;
+
+      const attrSummary = document.getElementById("attribution-summary");
+      if (attrSummary && (activeUtmContext.utm_source || activeUtmContext.utm_campaign || activeUtmContext.utm_content)) {
+        const parts = [
+          activeUtmContext.utm_source ? `Canal: <strong>${activeUtmContext.utm_source}</strong>` : "",
+          activeUtmContext.utm_campaign ? `Campaña: <strong>${activeUtmContext.utm_campaign}</strong>` : "",
+          activeUtmContext.utm_content ? `Pieza: <strong>${contentCode}</strong>` : ""
+        ].filter(Boolean);
+        attrSummary.innerHTML = `<span>Atribución UTM activa → ${parts.join(" · ")}</span>`;
+      }
+    }
+
     function updateDynamicLinks() {
       const reportUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t("wa_report_msg"))}`;
       const contactUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t("wa_contact_msg"))}`;
@@ -2645,6 +3037,7 @@
           <article class="project-card">
             <img src="${p.foto}" alt="${title}" />
             <div class="project-content">
+              <span class="project-code-tag">${p.code}</span>
               <h3 class="project-title">${title}</h3>
               <ul class="project-meta">
                 <li><strong>${t("card_status")}</strong> ${statusBadge}</li>
@@ -2655,7 +3048,8 @@
               </ul>
             </div>
             <div class="project-footer">
-              <button type="button" class="btn btn-primary" onclick="abrirDetalle(${p.id}, false)">${t("card_btn")}</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="abrirDetalle(${p.id}, true)">${t("card_btn")}</button>
+              <button type="button" class="btn btn-subtle btn-sm" onclick="seleccionarAporteProyecto('${p.directCode}')">${t("card_support_btn")}</button>
             </div>
           </article>
         `;
