@@ -975,6 +975,34 @@
       max-width: 64ch;
     }
 
+  
+    .data-cutoff-banner {
+      margin: 12px 0 18px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: #ecfeff;
+      border: 1px solid #a5f3fc;
+      color: #0f172a;
+      font-size: 0.92rem;
+    }
+    .directed-note-input {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+    .policy-law-note {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      border: 1px dashed var(--border);
+      font-size: 0.9rem;
+    }
+
   </style>
 </head>
 <body>
@@ -1123,6 +1151,9 @@
             Monitoring, community participation, and data analysis system for animal welfare in the
             field, structured to record findings with verifiable evidence.
           </p>
+          <div class="data-cutoff-banner" role="status" aria-live="polite" data-i18n="cutoff_banner">
+            Estado de datos — Corte al 12 de diciembre de 2026: registros operativos iniciales verificados (sin analítica pública de publicaciones o redes sociales).
+          </div>
 
           <div class="cia-grid">
             <article class="cia-card alert-accent">
@@ -1282,6 +1313,9 @@
             Open visualization of consolidated indicators, tracking methodology, reports, and
             verifiable records from Data Life Foundation.
           </p>
+          <div class="data-cutoff-banner" role="status" aria-live="polite" data-i18n="cutoff_banner">
+            Estado de datos — Corte al 12 de diciembre de 2026: registros operativos iniciales verificados (sin analítica pública de publicaciones o redes sociales).
+          </div>
 
           <div class="dashboard-kpis">
             <div class="dash-kpi-card">
@@ -1669,6 +1703,7 @@
               <p>
                 <strong>Fundación Data Life</strong><br />
                 NIT: 902127537-1<br />
+                <span data-i18n="legal1_loc_lbl">Location:</span> Barranquilla, Atlántico, Colombia<br />
                 <span data-i18n="legal1_email_lbl">Public contact:</span> <a href="mailto:datalifefoundation@gmail.com">datalifefoundation@gmail.com</a><br />
                 <span data-i18n="legal1_legal_email_lbl">Legal &amp; formal filings:</span> <a href="mailto:datafaunalife@gmail.com">datafaunalife@gmail.com</a>
               </p>
@@ -1686,6 +1721,9 @@
                 Published indicators and supporting records prioritize traceability and personal data
                 anonymization in accordance with applicable data protection laws.
               </p>
+              <div class="policy-law-note" data-i18n="legal2_arco_note">
+                Ley 1581 de 2012 (Colombia): consultas hasta en 10 días hábiles y reclamos/ARCO hasta en 15 días hábiles a través de datalifefoundation@gmail.com o datafaunalife@gmail.com.
+              </div>
             </div>
           </div>
         </div>
@@ -1715,6 +1753,10 @@
         brand: "DATA LIFE FOUNDATION",
         nav_alloc: "Fund Allocation",
         nav_demos: "Veterinary",
+        cutoff_banner: "Data status — Cutoff as of December 12, 2026: initial verified operational records (no public social post or publication analytics).",
+        directed_note_lbl: "Optional note or support detail",
+        legal1_loc_lbl: "Location:",
+        legal2_arco_note: "Law 1581 of 2012 (Colombia): inquiries up to 10 business days and ARCO claims up to 15 business days via datalifefoundation@gmail.com or datafaunalife@gmail.com.",
         opt_cat_hr: "Human Resource & Care Team",
         alloc_title: "Contribution Allocation Table & Human Base",
         alloc_subtitle: "Primary contributions follow our default percentage allocation table (TABLA-2026-V1), including dedicated human resource sustainment (veterinary specialists, caregivers, and operational team) alongside emergency relief, infrastructure, and reserve.",
@@ -1789,7 +1831,7 @@
         cia_m4_desc: "Community-submitted records with location, date, and visual proof for validation.",
         cia_m5_badge: "Module 5 · Analytics",
         cia_m5_title: "Analytics",
-        cia_m5_desc: "Consolidated indicators, location breakdowns, and open dashboards for decision-making.",
+        cia_m5_desc: "Verified field cross-checks and operational records structured for internal validation (no public social post analytics).",
         cia_obs_title: "Citizen Animal Welfare Observatory",
         cia_obs_desc: "Open channel to receive verifiable community reports and feed Data Life Foundation's analytical dataset.",
         cia_obs_btn: "Submit citizen report",
@@ -1886,7 +1928,7 @@
         demo2_desc: "Downloadable resources with a community and partner non-profit focus.",
         demo_btn: "Open demo",
         pol_title: "Site Policies & Data Governance",
-        pol_subtitle: "Clear standards on public books, personal data protection (Colombian Law 1581 of 2012), response timelines, citizen report validation, local storage, and web analytics.",
+        pol_subtitle: "Clear standards on public books, personal data protection (Colombian Law 1581 of 2012), response timelines (10 business days inquiries / 15 business days claims), citizen report validation, and local storage.",
         pol1_title: "1. Transparency, Public Books & Traceability",
         pol1_p1: "Our books are public. Every indicator is backed by document traceability and verifiable records—without inflated numbers or unsubstantiated promises.",
         pol1_p2: "Dashboards reflect only validated records as of the last update (showing zero or pending values prior to operational closure) and maintain strict accounting separation between mission funds and circular-economy self-sustaining lines.",
@@ -1927,6 +1969,10 @@
         brand: "FUNDACIÓN DATA LIFE",
         nav_alloc: "Asignación de Fondos",
         nav_demos: "Veterinaria",
+        cutoff_banner: "Estado de datos — Corte al 12 de diciembre de 2026: registros operativos iniciales verificados (sin analítica pública de publicaciones o redes sociales).",
+        directed_note_lbl: "Nota o detalle opcional del aporte",
+        legal1_loc_lbl: "Ubicación:",
+        legal2_arco_note: "Ley 1581 de 2012 (Colombia): consultas hasta en 10 días hábiles y reclamos/ARCO hasta en 15 días hábiles a través de datalifefoundation@gmail.com o datafaunalife@gmail.com.",
         opt_cat_hr: "Recurso Humano y Cuidadores",
         alloc_title: "Tabla de Asignación de Aportes y Base Humana",
         alloc_subtitle: "Los aportes principales se rigen por nuestra tabla porcentual predeterminada (TABLA-2026-V1), incluyendo el respaldo porcentual al recurso humano (especialistas médico veterinarios, cuidadores y equipo relacionado) junto con alivio inmediato, estaciones/ecosistema y reserva.",
@@ -2001,7 +2047,7 @@
         cia_m4_desc: "Registros enviados por la comunidad con ubicación, fecha y respaldo visual para validación.",
         cia_m5_badge: "Módulo 5 · Analítica",
         cia_m5_title: "Analítica",
-        cia_m5_desc: "Indicadores consolidados, cruces territoriales y tableros abiertos para la toma de decisiones.",
+        cia_m5_desc: "Cruces operativos y registros verificados en territorio para validación interna (sin analítica pública de publicaciones).",
         cia_obs_title: "Observatorio Ciudadano de Bienestar Animal",
         cia_obs_desc: "Canal abierto para recibir reportes comunitarios verificables y alimentar la base analítica de Fundación Data Life.",
         cia_obs_btn: "Enviar reporte ciudadano",
@@ -2511,6 +2557,7 @@
       if (btnDonateDirected && selectDirectedProject) {
         const selectedCode = selectDirectedProject.value;
         const selectedLabel = selectDirectedProject.options[selectDirectedProject.selectedIndex]?.text || selectedCode;
+        const extraNote = (directedNoteInput && directedNoteInput.value.trim()) ? ` | Nota:${directedNoteInput.value.trim()}` : "";
         const msgDirected = currentLang === "es"
           ? `Hola Fundación Data Life, deseo dirigir el 100% neto de mi aporte al proyecto específico: ${selectedLabel} [${sourceTag}].`
           : `Hello Data Life Foundation, I want to direct 100% net of my contribution to the specific project: ${selectedLabel} [${sourceTag}].`;
@@ -2530,6 +2577,11 @@
     if (selectDirectedProject) {
       selectDirectedProject.addEventListener("change", updateDonationLinks);
     }
+    const directedNoteInput = document.getElementById("directed-note-input");
+    if (directedNoteInput) {
+      directedNoteInput.addEventListener("input", updateDonationLinks);
+    }
+
 
     function updateDynamicLinks() {
       const reportUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t("wa_report_msg"))}`;
@@ -2558,6 +2610,47 @@
         wrap.hidden = false;
         span.textContent = value;
       }
+    }
+
+    
+    function openProyectoDetalle(p) {
+      if (!detalleEl || !p) return;
+      document.getElementById("det-nombre").textContent = pickField(p, "nombre");
+      document.getElementById("det-estado").textContent = pickField(p, "estadoBadge");
+      document.getElementById("det-fecha").textContent = pickField(p, "fecha");
+      document.getElementById("det-responsable").textContent = pickField(p, "responsable");
+      document.getElementById("det-categoria").textContent = pickField(p, "categoria");
+      document.getElementById("det-problema").textContent = pickField(p, "problema");
+      document.getElementById("det-objetivo").textContent = pickField(p, "objetivo");
+      document.getElementById("det-alcance").textContent = pickField(p, "alcance");
+      document.getElementById("det-resultados-esperados").textContent = pickField(p, "resultadosEsperados");
+      document.getElementById("det-evidencias-desc").textContent = pickField(p, "evidenciasDesc");
+      document.getElementById("det-trazabilidad-desc").textContent = pickField(p, "trazabilidadDesc");
+      document.getElementById("det-metricas-desc").textContent = pickField(p, "metricasDesc");
+      document.getElementById("det-beneficiarios").textContent = p.beneficiarios ?? 0;
+      document.getElementById("det-evidencias").textContent = p.evidencias ?? 0;
+      document.getElementById("det-actividades").textContent = p.actividades ?? 0;
+      document.getElementById("det-aliados").textContent = p.aliados ?? 0;
+      setOptionalDetailField("det-cambio-wrap", "det-cambio", pickField(p, "cambio"));
+      setOptionalDetailField("det-generado-wrap", "det-generado", pickField(p, "generado"));
+      setOptionalDetailField("det-aprendido-wrap", "det-aprendido", pickField(p, "aprendido"));
+      detalleEl.hidden = false;
+      detalleEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    if (listaEl) {
+      listaEl.addEventListener("click", (e) => {
+        const card = e.target.closest("[data-project-id]");
+        if (!card) return;
+        const proj = PROYECTOS_DATA.find((item) => item.id === card.getAttribute("data-project-id"));
+        if (proj) openProyectoDetalle(proj);
+      });
+    }
+
+    if (cerrarDetalleBtn && detalleEl) {
+      cerrarDetalleBtn.addEventListener("click", () => {
+        detalleEl.hidden = true;
+      });
     }
 
     function renderProyectos() {
