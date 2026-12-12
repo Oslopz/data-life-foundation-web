@@ -1788,9 +1788,7 @@
         nav_how: "How We Work",
         nav_cia: "Animal Intelligence",
         nav_transp: "Transparency & Dashboard",
-        nav_projects: "Projects",
-        nav_demos: "Demos",
-        nav_policies: "Site Policies",
+        nav_projects: "Projects",        nav_policies: "Site Policies",
         nav_contact: "Contact",
         hero_title: "Our books are public. Real impact you can verify.",
         hero_desc: "Data Life Foundation turns data, verifiable records, and community action into real impact for animal welfare, vulnerable communities, and the environment.",
@@ -2004,9 +2002,7 @@
         nav_how: "Cómo funcionamos",
         nav_cia: "Inteligencia Animal",
         nav_transp: "Transparencia y Dashboard",
-        nav_projects: "Proyectos",
-        nav_demos: "Demos",
-        nav_policies: "Políticas del Sitio",
+        nav_projects: "Proyectos",        nav_policies: "Políticas del Sitio",
         nav_contact: "Contacto",
         hero_title: "Nuestras cuentas son públicas. Impacto real que puedes verificar.",
         hero_desc: "Fundación Data Life transforma datos, registros verificables y acción comunitaria en impacto real para el bienestar animal, las comunidades vulnerables y el medio ambiente.",
@@ -2501,7 +2497,7 @@
       const saved = localStorage.getItem("fdl_lang");
       if (saved === "es" || saved === "en") return saved;
       const browserLang = (navigator.language || navigator.userLanguage || "en").toLowerCase();
-      return browserLang.startsWith("es") ? "es" : "en";
+      return browserLang.startsWith("en") ? "en" : "es";
     }
 
     let currentLang = getInitialLang();
@@ -2540,6 +2536,14 @@
     const btnDonateDefault = document.getElementById("btn-donate-default");
     const btnDonateDirected = document.getElementById("btn-donate-directed");
 
+    const urlParams = new URLSearchParams(window.location.search);
+    const activeUtmContext = {
+      utm_source: urlParams.get("utm_source") || "",
+      utm_medium: urlParams.get("utm_medium") || "",
+      utm_campaign: urlParams.get("utm_campaign") || "",
+      utm_content: urlParams.get("utm_content") || ""
+    };
+
     function updateDonationLinks() {
       const sourceTag = [
         activeUtmContext && activeUtmContext.utm_content ? `Pieza:${activeUtmContext.utm_content.toUpperCase()}` : "",
@@ -2559,8 +2563,8 @@
         const selectedLabel = selectDirectedProject.options[selectDirectedProject.selectedIndex]?.text || selectedCode;
         const extraNote = (directedNoteInput && directedNoteInput.value.trim()) ? ` | Nota:${directedNoteInput.value.trim()}` : "";
         const msgDirected = currentLang === "es"
-          ? `Hola Fundación Data Life, deseo dirigir el 100% neto de mi aporte al proyecto específico: ${selectedLabel} [${sourceTag}].`
-          : `Hello Data Life Foundation, I want to direct 100% net of my contribution to the specific project: ${selectedLabel} [${sourceTag}].`;
+          ? `Hola Fundación Data Life, deseo dirigir el 100% neto de mi aporte al proyecto específico: ${selectedLabel} [${sourceTag}${extraNote}].`
+          : `Hello Data Life Foundation, I want to direct 100% net of my contribution to the specific project: ${selectedLabel} [${sourceTag}${extraNote}].`;
         btnDonateDirected.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msgDirected)}`;
       }
     }
@@ -2610,47 +2614,6 @@
         wrap.hidden = false;
         span.textContent = value;
       }
-    }
-
-    
-    function openProyectoDetalle(p) {
-      if (!detalleEl || !p) return;
-      document.getElementById("det-nombre").textContent = pickField(p, "nombre");
-      document.getElementById("det-estado").textContent = pickField(p, "estadoBadge");
-      document.getElementById("det-fecha").textContent = pickField(p, "fecha");
-      document.getElementById("det-responsable").textContent = pickField(p, "responsable");
-      document.getElementById("det-categoria").textContent = pickField(p, "categoria");
-      document.getElementById("det-problema").textContent = pickField(p, "problema");
-      document.getElementById("det-objetivo").textContent = pickField(p, "objetivo");
-      document.getElementById("det-alcance").textContent = pickField(p, "alcance");
-      document.getElementById("det-resultados-esperados").textContent = pickField(p, "resultadosEsperados");
-      document.getElementById("det-evidencias-desc").textContent = pickField(p, "evidenciasDesc");
-      document.getElementById("det-trazabilidad-desc").textContent = pickField(p, "trazabilidadDesc");
-      document.getElementById("det-metricas-desc").textContent = pickField(p, "metricasDesc");
-      document.getElementById("det-beneficiarios").textContent = p.beneficiarios ?? 0;
-      document.getElementById("det-evidencias").textContent = p.evidencias ?? 0;
-      document.getElementById("det-actividades").textContent = p.actividades ?? 0;
-      document.getElementById("det-aliados").textContent = p.aliados ?? 0;
-      setOptionalDetailField("det-cambio-wrap", "det-cambio", pickField(p, "cambio"));
-      setOptionalDetailField("det-generado-wrap", "det-generado", pickField(p, "generado"));
-      setOptionalDetailField("det-aprendido-wrap", "det-aprendido", pickField(p, "aprendido"));
-      detalleEl.hidden = false;
-      detalleEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    }
-
-    if (listaEl) {
-      listaEl.addEventListener("click", (e) => {
-        const card = e.target.closest("[data-project-id]");
-        if (!card) return;
-        const proj = PROYECTOS_DATA.find((item) => item.id === card.getAttribute("data-project-id"));
-        if (proj) openProyectoDetalle(proj);
-      });
-    }
-
-    if (cerrarDetalleBtn && detalleEl) {
-      cerrarDetalleBtn.addEventListener("click", () => {
-        detalleEl.hidden = true;
-      });
     }
 
     function renderProyectos() {
