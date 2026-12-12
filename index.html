@@ -877,6 +877,104 @@
         background: #ffffff;
       }
     }
+  
+    .allocation-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .allocation-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .allocation-pct {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .allocation-card h3 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .allocation-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .donation-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-top: 8px;
+    }
+
+    .donation-primary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .directed-dropdown-wrap {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .directed-select-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: flex-end;
+    }
+
+    .directed-select-row .filter-group {
+      flex: 1 1 260px;
+      margin-bottom: 0;
+    }
+
+    .vet-hub-banner {
+      margin-top: 22px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 18px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .vet-hub-banner h3 {
+      font-size: 1.04rem;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    .vet-hub-banner p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      max-width: 64ch;
+    }
+
   </style>
 </head>
 <body>
@@ -890,9 +988,10 @@
         <a href="#quienes-somos" data-i18n="nav_home">Home</a>
         <a href="#como-funcionamos" data-i18n="nav_how">How We Work</a>
         <a href="#inteligencia-animal" data-i18n="nav_cia">Animal Intelligence</a>
+        <a href="#distribucion-fondos" data-i18n="nav_alloc">Fund Allocation</a>
         <a href="#transparencia" data-i18n="nav_transp">Transparency &amp; Dashboard</a>
         <a href="#proyectos" data-i18n="nav_projects">Projects</a>
-        <a href="#muestrario-demos" data-i18n="nav_demos">Demos</a>
+        <a href="#demo-veterinaria" data-i18n="nav_demos">Veterinary</a>
         <a href="#politicas" data-i18n="nav_policies">Site Policies</a>
         <a href="#contacto" data-i18n="nav_contact">Contact</a>
         <button type="button" id="lang-toggle" class="btn btn-secondary lang-btn" aria-label="Switch language">
@@ -1099,6 +1198,81 @@
       </div>
     </section>
 
+
+    <!-- FUND ALLOCATION & CONTRIBUTION TABLE -->
+    <section id="distribucion-fondos">
+      <div class="container">
+        <div class="card-panel">
+          <h2 class="section-title" data-i18n="alloc_title">Contribution Allocation Table &amp; Human Base</h2>
+          <p class="section-subtitle" data-i18n="alloc_subtitle">
+            Primary contributions follow our default percentage allocation table (TABLA-2026-V1), including dedicated human resource sustainment (veterinary specialists, caregivers, and operational team) alongside emergency relief, infrastructure, and reserve.
+          </p>
+
+          <div class="allocation-grid">
+            <article class="allocation-card">
+              <div class="allocation-pct">45%</div>
+              <h3 data-i18n="alloc_1_title">Immediate Relief &amp; Nutrition</h3>
+              <p data-i18n="alloc_1_desc">Street animal nutrition, focalized care, and urgent field response.</p>
+            </article>
+            <article class="allocation-card">
+              <div class="allocation-pct">25%</div>
+              <h3 data-i18n="alloc_2_title">Human Resource &amp; Care Team</h3>
+              <p data-i18n="alloc_2_desc">Veterinary specialists, caregivers, and operational staff required to sustain real service delivery.</p>
+            </article>
+            <article class="allocation-card">
+              <div class="allocation-pct">20%</div>
+              <h3 data-i18n="alloc_3_title">Stations, Ecosystem &amp; Education</h3>
+              <p data-i18n="alloc_3_desc">Numbered QR stations, circular-economy food line, and vulnerable community education.</p>
+            </article>
+            <article class="allocation-card">
+              <div class="allocation-pct">10%</div>
+              <h3 data-i18n="alloc_4_title">Operational Reserve &amp; Audit</h3>
+              <p data-i18n="alloc_4_desc">Contingency buffer, accounting verification, and public traceability.</p>
+            </article>
+          </div>
+
+          <div class="donation-box">
+            <div class="donation-primary-row">
+              <div>
+                <h3 style="font-size: 1.08rem; margin-bottom: 4px;" data-i18n="don_default_title">Contribute under Default Table (Recommended)</h3>
+                <p style="font-size: 0.92rem; color: var(--muted); max-width: 60ch;" data-i18n="don_default_desc">
+                  Supports the balanced foundation model (45% / 25% / 20% / 10%) so both immediate animal care and the human base have real continuity.
+                </p>
+              </div>
+              <div class="actions-row">
+                <a class="btn btn-primary" id="btn-donate-default" href="https://wa.me/573126500728" target="_blank" rel="noopener" data-i18n="btn_donate_default">
+                  💚 Contribute via Default Table
+                </a>
+                <button type="button" class="btn btn-secondary btn-sm" id="toggle-directed-btn" aria-expanded="false" aria-controls="directed-controls" data-i18n="btn_toggle_directed">
+                  Choose a specific project (100%) ▾
+                </button>
+              </div>
+            </div>
+
+            <div id="directed-controls" class="directed-dropdown-wrap" hidden>
+              <div class="directed-select-row">
+                <div class="filter-group">
+                  <label for="select-directed-project" data-i18n="lbl_select_directed">Select target project (100% net allocation)</label>
+                  <select id="select-directed-project">
+                    <option value="URG-VET-2027" data-i18n="opt_dir_vet">Veterinary Emergency Center for All (URG-VET-2027)</option>
+                    <option value="ALIVIO-NUT-1215" data-i18n="opt_dir_relief">Immediate Street Nutrition &amp; Focalized Health (ALIVIO-NUT-1215)</option>
+                    <option value="PARQUE-QR-NET" data-i18n="opt_dir_park">The Park Is My Home — Numbered QR Stations Network (PARQUE-QR-NET)</option>
+                    <option value="EDU-DATOS-ECO" data-i18n="opt_dir_edu">Education, Data &amp; Ecosystem — Human &amp; Digital Base (EDU-DATOS-ECO)</option>
+                    <option value="RRHH-BASE-HUMANA" data-i18n="opt_dir_hr">Human Resource &amp; Care Specialists Base (RRHH-BASE-HUMANA)</option>
+                    <option value="ECO-CIRCULAR-ALIM" data-i18n="opt_dir_circ">Circular-Economy Pet Food Factory &amp; Financial Engine (ECO-CIRCULAR-ALIM)</option>
+                    <option value="NAVIDAD-FELIZ" data-i18n="opt_dir_xmas">Happy Holiday Seasonal Initiative (NAVIDAD-FELIZ)</option>
+                  </select>
+                </div>
+                <a class="btn btn-secondary btn-sm" id="btn-donate-directed" href="https://wa.me/573126500728" target="_blank" rel="noopener" data-i18n="btn_donate_directed">
+                  Direct 100% to selected project
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- TRANSPARENCY & PUBLIC DASHBOARD -->
     <section id="transparencia">
       <div class="container">
@@ -1169,6 +1343,17 @@
             </article>
           </div>
 
+
+          <div class="vet-hub-banner" id="demo-veterinaria">
+            <div>
+              <h3 data-i18n="vet_standalone_title">Veterinary Clinical &amp; Triage Reference</h3>
+              <p data-i18n="vet_standalone_desc">
+                Standalone clinical care and service reference separated from personal profiles, supporting veterinary triage workflows and community care.
+              </p>
+            </div>
+            <a class="btn btn-secondary" href="demos/veterinaria/index.html" data-i18n="vet_standalone_btn">Open Veterinary Demo</a>
+          </div>
+
           <div class="public-dashboard-box">
             <div class="bars-preview" aria-hidden="true">
               <span></span>
@@ -1211,7 +1396,8 @@
                   <option value="Todas" data-i18n="opt_all">All</option>
                   <option value="Bienestar Animal" data-i18n="opt_cat_animal">Animal Welfare</option>
                   <option value="Conservación" data-i18n="opt_cat_conservation">Conservation</option>
-                  <option value="Educación" data-i18n="opt_cat_education">Education</option>
+                  <option value="Educación" data-i18n="opt_cat_education">Education, Data &amp; Ecosystem</option>
+                  <option value="Recurso Humano" data-i18n="opt_cat_hr">Human Resource &amp; Care Team</option>
                   <option value="Comunidad" data-i18n="opt_cat_community">Community</option>
                   <option value="Investigación" data-i18n="opt_cat_research">Research</option>
                   <option value="Comunidades vulnerables" data-i18n="opt_cat_vulnerable">Vulnerable Communities</option>
@@ -1360,33 +1546,7 @@
       </div>
     </section>
 
-    <!-- PROTOTYPE SHOWCASE -->
-    <section id="muestrario-demos">
-      <div class="container">
-        <div class="card-panel">
-          <h2 class="section-title" data-i18n="demos_title">Foundation Prototypes</h2>
-          <p class="section-subtitle" data-i18n="demos_subtitle">
-            Functional prototypes focused directly on community support, partner non-profits (ESAL), and animal welfare.
-          </p>
-          <div class="pillars-grid" style="margin-bottom: 0;">
-            <article class="pillar-card">
-              <div>
-                <h3 data-i18n="demo1_title">Veterinary</h3>
-                <p data-i18n="demo1_desc">Clinical care, services, and direct contact.</p>
-              </div>
-              <a class="btn btn-secondary" href="demos/veterinaria/index.html" data-i18n="demo_btn">Open demo</a>
-            </article>
-            <article class="pillar-card">
-              <div>
-                <h3 data-i18n="demo2_title">Digital Goods</h3>
-                <p data-i18n="demo2_desc">Downloadable resources with a community and partner non-profit focus.</p>
-              </div>
-              <a class="btn btn-secondary" href="demos/digitales/index.html" data-i18n="demo_btn">Open demo</a>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
+
 
     <!-- SITE POLICIES & HABEAS DATA -->
     <section id="politicas">
@@ -1553,6 +1713,35 @@
     const I18N = {
       en: {
         brand: "DATA LIFE FOUNDATION",
+        nav_alloc: "Fund Allocation",
+        nav_demos: "Veterinary",
+        opt_cat_hr: "Human Resource & Care Team",
+        alloc_title: "Contribution Allocation Table & Human Base",
+        alloc_subtitle: "Primary contributions follow our default percentage allocation table (TABLA-2026-V1), including dedicated human resource sustainment (veterinary specialists, caregivers, and operational team) alongside emergency relief, infrastructure, and reserve.",
+        alloc_1_title: "Immediate Relief & Nutrition",
+        alloc_1_desc: "Street animal nutrition, focalized care, and urgent field response.",
+        alloc_2_title: "Human Resource & Care Team",
+        alloc_2_desc: "Veterinary specialists, caregivers, and operational staff required to sustain real service delivery.",
+        alloc_3_title: "Stations, Ecosystem & Education",
+        alloc_3_desc: "Numbered QR stations, circular-economy food line, and vulnerable community education.",
+        alloc_4_title: "Operational Reserve & Audit",
+        alloc_4_desc: "Contingency buffer, accounting verification, and public traceability.",
+        don_default_title: "Contribute under Default Table (Recommended)",
+        don_default_desc: "Supports the balanced foundation model (45% / 25% / 20% / 10%) so both immediate animal care and the human base have real continuity.",
+        btn_donate_default: "💚 Contribute via Default Table",
+        btn_toggle_directed: "Choose a specific project (100%) ▾",
+        lbl_select_directed: "Select target project (100% net allocation)",
+        opt_dir_vet: "Veterinary Emergency Center for All (URG-VET-2027)",
+        opt_dir_relief: "Immediate Street Nutrition & Focalized Health (ALIVIO-NUT-1215)",
+        opt_dir_park: "The Park Is My Home — Numbered QR Stations Network (PARQUE-QR-NET)",
+        opt_dir_edu: "Education, Data & Ecosystem — Human & Digital Base (EDU-DATOS-ECO)",
+        opt_dir_hr: "Human Resource & Care Specialists Base (RRHH-BASE-HUMANA)",
+        opt_dir_circ: "Circular-Economy Pet Food Factory & Financial Engine (ECO-CIRCULAR-ALIM)",
+        opt_dir_xmas: "Happy Holiday Seasonal Initiative (NAVIDAD-FELIZ)",
+        btn_donate_directed: "Direct 100% to selected project",
+        vet_standalone_title: "Veterinary Clinical & Triage Reference",
+        vet_standalone_desc: "Standalone clinical care and service reference separated from personal profiles, supporting veterinary triage workflows and community care.",
+        vet_standalone_btn: "Open Veterinary Demo",
         nav_home: "Home",
         nav_how: "How We Work",
         nav_cia: "Animal Intelligence",
@@ -1736,6 +1925,35 @@
       },
       es: {
         brand: "FUNDACIÓN DATA LIFE",
+        nav_alloc: "Asignación de Fondos",
+        nav_demos: "Veterinaria",
+        opt_cat_hr: "Recurso Humano y Cuidadores",
+        alloc_title: "Tabla de Asignación de Aportes y Base Humana",
+        alloc_subtitle: "Los aportes principales se rigen por nuestra tabla porcentual predeterminada (TABLA-2026-V1), incluyendo el respaldo porcentual al recurso humano (especialistas médico veterinarios, cuidadores y equipo relacionado) junto con alivio inmediato, estaciones/ecosistema y reserva.",
+        alloc_1_title: "Alivio Inmediato y Nutrición",
+        alloc_1_desc: "Nutrición en calle, salud focalizada y respuesta rápida en territorio.",
+        alloc_2_title: "Recurso Humano y Cuidadores",
+        alloc_2_desc: "Especialistas médico veterinarios, cuidadores y equipo operativo necesario para asegurar los servicios.",
+        alloc_3_title: "Estaciones, Ecosistema y Educación",
+        alloc_3_desc: "Estaciones numeradas con QR, alimento circular y educación a comunidades vulnerables.",
+        alloc_4_title: "Reserva Operativa y Auditoría",
+        alloc_4_desc: "Respaldo de contingencia, orden contable y trazabilidad pública.",
+        don_default_title: "Aportar bajo Tabla Predeterminada (Principal)",
+        don_default_desc: "Impulsa el esquema equilibrado de la fundación (45% / 25% / 20% / 10%) para dar continuidad real tanto a la atención inmediata como a la base humana.",
+        btn_donate_default: "💚 Aportar bajo Tabla Predeterminada",
+        btn_toggle_directed: "Elegir un proyecto específico (100%) ▾",
+        lbl_select_directed: "Selecciona el proyecto destino (asignación 100% neta)",
+        opt_dir_vet: "Centro de Urgencias Veterinarias para Todos (URG-VET-2027)",
+        opt_dir_relief: "Alivio Inmediato: Nutrición de la Calle y Salud Focalizada (ALIVIO-NUT-1215)",
+        opt_dir_park: "El Parque Es Mi Hogar — Red de Estaciones Numeradas con QR (PARQUE-QR-NET)",
+        opt_dir_edu: "Educación, Datos y Ecosistema — Base Humana y Digital (EDU-DATOS-ECO)",
+        opt_dir_hr: "Base de Recurso Humano y Especialistas (RRHH-BASE-HUMANA)",
+        opt_dir_circ: "Fábrica de Alimento Animal de Economía Circular (ECO-CIRCULAR-ALIM)",
+        opt_dir_xmas: "Navidad Feliz — Iniciativa Estacional (NAVIDAD-FELIZ)",
+        btn_donate_directed: "Dirigir 100% al proyecto elegido",
+        vet_standalone_title: "Referencia Clínica y de Triaje Veterinario",
+        vet_standalone_desc: "Módulo de referencia veterinaria independiente de perfiles personales, pensado para apoyar flujos de triaje y atención comunitaria.",
+        vet_standalone_btn: "Abrir Demo Veterinaria",
         nav_home: "Inicio",
         nav_how: "Cómo funcionamos",
         nav_cia: "Inteligencia Animal",
@@ -1922,6 +2140,8 @@
     const PROYECTOS_DATA = [
       {
         id: 1,
+        code: "URG-VET-2027",
+        directCode: "URG-VET-2027",
         nombre_en: "🏅 Flagship Project · 🚨🐾 Veterinary Emergency Center for All",
         nombre_es: "🏅 Proyecto Insignia · 🚨🐾 Centro de Urgencias Veterinarias para Todos",
         foto: "https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=900&q=80",
@@ -1964,90 +2184,184 @@
       },
       {
         id: 2,
-        nombre_en: "Environment & Community",
-        nombre_es: "Entorno y Comunidad",
-        foto: "https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=900&q=80",
+        code: "ALIVIO-NUT-1215",
+        directCode: "ALIVIO-NUT-1215",
+        nombre_en: "🥣🩺 Immediate Relief: Street Nutrition & Focalized Health",
+        nombre_es: "🥣🩺 Alivio Inmediato: Nutrición de la Calle y Salud Focalizada",
+        foto: "https://images.unsplash.com/photo-1601758228041-f3b2795255f1?auto=format&fit=crop&w=900&q=80",
         estado: "Activo",
         estadoBadge_en: "🟢 Active",
         estadoBadge_es: "🟢 Activo",
-        categoria: "Comunidad",
-        categoria_en: "Community",
-        categoria_es: "Comunidad",
-        ubicacion: "Por definir",
-        ubicacion_en: "To be defined",
-        ubicacion_es: "Por definir",
-        anio: "Por definir",
-        fecha_en: "To be defined",
-        fecha_es: "Por definir",
-        responsable_en: "To be defined",
-        responsable_es: "Por definir",
-        problema_en: "To be defined",
-        problema_es: "Por definir",
-        objetivo_en: "To be defined",
-        objetivo_es: "Por definir",
-        alcance_en: "To be defined",
-        alcance_es: "Por definir",
-        resultadosEsperados_en: "To be defined",
-        resultadosEsperados_es: "Por definir",
+        categoria: "Bienestar Animal",
+        categoria_en: "Animal Welfare",
+        categoria_es: "Bienestar Animal",
+        ubicacion: "Barranquilla, Atlántico",
+        ubicacion_en: "Barranquilla, Atlántico",
+        ubicacion_es: "Barranquilla, Atlántico",
+        anio: "2026",
+        fecha_en: "December 15, 2026",
+        fecha_es: "15 de diciembre",
+        responsable_en: "Data Life Foundation · Field Relief & Animal Welfare",
+        responsable_es: "Fundación Data Life · Alivio en Campo y Bienestar Animal",
+        problema_en: "Street animals and vulnerable feeding points face immediate nutritional deficits and focalized health conditions that require rapid, verifiable field attention.",
+        problema_es: "Los animales en situación de calle y puntos vulnerables enfrentan déficits nutricionales inmediatos y condiciones de salud focalizadas que requieren atención rápida y verificable en territorio.",
+        objetivo_en: "Deliver immediate street nutrition and focalized health support starting December 15, 2026, logging every intervention with verifiable field evidence.",
+        objetivo_es: "Brindar nutrición de calle y salud focalizada de alivio inmediato a partir del 15 de diciembre, registrando cada intervención con evidencia verificable en campo.",
+        alcance_en: "Priority street feeding points and focalized health actions in Barranquilla with documented before/after records.",
+        alcance_es: "Puntos prioritarios de alimentación en calle y acciones de salud focalizada en Barranquilla con registros documentados.",
+        resultadosEsperados_en: "Verified field deliveries, nutritional/health logs, and open reporting starting December 15, 2026.",
+        resultadosEsperados_es: "Entregas verificadas en campo, registros de nutrición/salud y reporte abierto a partir del 15 de diciembre.",
         beneficiarios: 0,
         evidencias: 0,
         actividades: 0,
         aliados: 0,
-        evidenciasDesc_en: "Photographic and audiovisual log of community and environmental interventions.",
-        evidenciasDesc_es: "Registro fotográfico y audiovisual de intervenciones comunitarias y ambientales.",
+        evidenciasDesc_en: "Field photos, delivery logs, and focalized health notes dated from December 15 onward.",
+        evidenciasDesc_es: "Fotografías de campo, bitácoras de entrega y notas de salud focalizada desde el 15 de diciembre.",
         cambio: "Por definir",
         generado: "Por definir",
         aprendido: "Por definir",
-        metricasDesc_en: "Operational metrics and quantitative tracking associated with this initiative.",
-        metricasDesc_es: "Métricas operativas y seguimiento cuantitativo asociados a esta iniciativa.",
-        trazabilidadDesc_en: "Formal documentation and verifiable supporting records backing each indicator.",
-        trazabilidadDesc_es: "Documentación formal y soportes verificables que respaldan cada indicador.",
-        urlSoportes: "#contacto"
+        metricasDesc_en: "Animals reached, portions/treatments delivered, and validated evidence items.",
+        metricasDesc_es: "Animales atendidos, raciones/atenciones entregadas y soportes validados.",
+        trazabilidadDesc_en: "Itemized delivery records and public impact updates.",
+        trazabilidadDesc_es: "Registros detallados de entregas y actualizaciones públicas de impacto.",
+        urlSoportes: "#transparencia"
       },
       {
         id: 3,
-        nombre_en: "Happy Holiday",
-        nombre_es: "Navidad Feliz",
-        foto: "https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=900&q=80",
-        estado: "Activo",
-        estadoBadge_en: "🟢 Active",
-        estadoBadge_es: "🟢 Activo",
-        categoria: "Navidad Feliz",
-        categoria_en: "Happy Holiday",
-        categoria_es: "Navidad Feliz",
-        ubicacion: "Por definir",
-        ubicacion_en: "To be defined",
-        ubicacion_es: "Por definir",
+        code: "PARQUE-QR-NET",
+        directCode: "PARQUE-QR-NET",
+        nombre_en: "🌳📱 The Park Is My Home — Numbered QR Stations Network",
+        nombre_es: "🌳📱 El Parque Es Mi Hogar — Red de Estaciones Numeradas con QR",
+        foto: "https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=900&q=80",
+        estado: "En preparación",
+        estadoBadge_en: "🟡 In preparation",
+        estadoBadge_es: "🟡 En preparación",
+        categoria: "Comunidad",
+        categoria_en: "Community",
+        categoria_es: "Comunidad",
+        ubicacion: "Barranquilla, Atlántico",
+        ubicacion_en: "Barranquilla, Atlántico",
+        ubicacion_es: "Barranquilla, Atlántico",
         anio: "Por definir",
         fecha_en: "To be defined",
         fecha_es: "Por definir",
-        responsable_en: "To be defined",
-        responsable_es: "Por definir",
-        problema_en: "To be defined",
-        problema_es: "Por definir",
-        objetivo_en: "Seasonal initiative focused on unhoused children and children in need, prioritizing delivery of toys, clothing, and footwear.",
-        objetivo_es: "Iniciativa estacional enfocada en niños sin hogar y niñez en condición de necesidad, priorizando entrega de juguetes, ropa y calzado.",
-        alcance_en: "To be defined",
-        alcance_es: "Por definir",
-        resultadosEsperados_en: "To be defined",
-        resultadosEsperados_es: "Por definir",
+        responsable_en: "Data Life Foundation · Territorial & Community Network",
+        responsable_es: "Fundación Data Life · Red Territorial y Comunitaria",
+        problema_en: "Public parks and neighborhood green spaces lack numbered, trackable stations with quick QR reporting to monitor animal care and environmental conditions.",
+        problema_es: "Los parques y espacios públicos carecen de estaciones numeradas y trazables con QR para reportar estado, cuidado animal y condiciones ambientales de forma ágil.",
+        objetivo_en: "Deploy a network of numbered QR stations in parks so citizens and caregivers can log status reports and verifiable updates.",
+        objetivo_es: "Desplegar una red de estaciones numeradas con QR en parques para que ciudadanía y cuidadores registren reportes de estado y actualizaciones verificables.",
+        alcance_en: "Park stations with unique numbering, QR access, and structured status reporting; launch date to be defined.",
+        alcance_es: "Estaciones en parques con numeración única, acceso por QR y reporte estructurado de estado; fecha por definir.",
+        resultadosEsperados_en: "Numbered station network live with active QR reporting and public station logs once schedule is confirmed.",
+        resultadosEsperados_es: "Red de estaciones numeradas operativa con reportes QR activos y bitácora pública una vez definida la fecha.",
         beneficiarios: 0,
         evidencias: 0,
         actividades: 0,
         aliados: 0,
-        evidenciasDesc_en: "Photographic and audiovisual log of deliveries and seasonal campaign activities.",
-        evidenciasDesc_es: "Registro fotográfico y audiovisual de entregas y actividades de la jornada estacional.",
+        evidenciasDesc_en: "Station installation photos, QR verification checks, and citizen status logs.",
+        evidenciasDesc_es: "Fotografías de instalación de estaciones, validación de QR y reportes ciudadanos por estación.",
         cambio: "Por definir",
         generado: "Por definir",
         aprendido: "Por definir",
-        metricasDesc_en: "Operational metrics and quantitative tracking associated with this initiative.",
-        metricasDesc_es: "Métricas operativas y seguimiento cuantitativo asociados a esta iniciativa.",
-        trazabilidadDesc_en: "Formal documentation and verifiable supporting records backing each indicator.",
-        trazabilidadDesc_es: "Documentación formal y soportes verificables que respaldan cada indicador.",
+        metricasDesc_en: "Numbered stations deployed, QR scans/reports logged, and resolved incidents.",
+        metricasDesc_es: "Estaciones numeradas activas, reportes QR registrados e incidencias atendidas.",
+        trazabilidadDesc_en: "Station registry and public monitoring logs.",
+        trazabilidadDesc_es: "Registro de estaciones y bitácoras públicas de seguimiento.",
         urlSoportes: "#contacto"
       },
       {
         id: 4,
+        code: "EDU-DATOS-ECO",
+        directCode: "EDU-DATOS-ECO",
+        nombre_en: "📚📊 Education, Data & Ecosystem — Human & Digital Base",
+        nombre_es: "📚📊 Educación, Datos y Ecosistema — Base Humana y Digital",
+        foto: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80",
+        estado: "Activo",
+        estadoBadge_en: "🟢 Active",
+        estadoBadge_es: "🟢 Activo",
+        categoria: "Educación",
+        categoria_en: "Education, Data & Ecosystem",
+        categoria_es: "Educación, Datos y Ecosistema",
+        ubicacion: "Barranquilla, Atlántico",
+        ubicacion_en: "Barranquilla, Atlántico",
+        ubicacion_es: "Barranquilla, Atlántico",
+        anio: "Por definir",
+        fecha_en: "Ongoing / To be defined by cohort",
+        fecha_es: "En curso / Por definir por cohorte",
+        responsable_en: "Data Life Foundation · Education, Data & Care Operations",
+        responsable_es: "Fundación Data Life · Educación, Datos y Operación de Cuidado",
+        problema_en: "Data and digital tools alone do not sustain real-world animal welfare or community education unless backed by real human expenses: veterinary specialists, trained caregivers, and field coordinators who execute care and teach vulnerable communities.",
+        problema_es: "Los datos y herramientas digitales por sí solos no sostienen el bienestar animal ni la educación comunitaria si no se financia el gasto humano real: especialistas médico veterinarios, cuidadores y equipo operativo que sostienen el servicio y acompañan a comunidades vulnerables.",
+        objetivo_en: "Fund and operate a defined human-and-digital program that covers real human resource costs (veterinary specialists, caregivers, and operational support) while delivering education plans to vulnerable communities supported by digital tools and open data.",
+        objetivo_es: "Estructurar y financiar un proyecto definido que cubra el gasto humano real (especialistas médico veterinarios, cuidadores y apoyo operativo necesario para asegurar los servicios) e incluya planes de educación a comunidades vulnerables respaldados por apoyo digital y datos abiertos.",
+        alcance_en: "Dedicated funding for veterinary specialists, caregivers, and operational staff alongside structured educational plans for vulnerable communities enhanced by digital learning and transparent data tracking.",
+        alcance_es: "Asignación concreta para especialistas médico veterinarios, cuidadores y personal relacionado que asegure los servicios, sumada a planes de educación para comunidades vulnerables beneficiadas por el apoyo digital y el seguimiento de datos.",
+        resultadosEsperados_en: "Active specialists and caregivers sustaining clinical/care operations, documented educational sessions for vulnerable communities, digital support materials, and open indicator tracking.",
+        resultadosEsperados_es: "Especialistas y cuidadores activos sosteniendo la operación, planes educativos ejecutados con comunidades vulnerables, apoyo digital aplicado y métricas abiertas de seguimiento.",
+        beneficiarios: 0,
+        evidencias: 0,
+        actividades: 0,
+        aliados: 0,
+        evidenciasDesc_en: "Service staffing logs, educational workshop attendance/materials, and digital learning & data reports.",
+        evidenciasDesc_es: "Registros de cobertura de especialistas y cuidadores, evidencias de planes educativos a comunidades vulnerables y reportes de apoyo digital.",
+        cambio: "Por definir",
+        generado: "Por definir",
+        aprendido: "Por definir",
+        metricasDesc_en: "Specialists/caregivers funded, vulnerable communities reached with education plans, and digital support metrics.",
+        metricasDesc_es: "Especialistas y cuidadores cubiertos, comunidades vulnerables formadas con apoyo digital y registros publicados.",
+        trazabilidadDesc_en: "Expense allocation records for human specialists/caregivers, curriculum logs, and public dashboard updates.",
+        trazabilidadDesc_es: "Soportes de destinación para especialistas y cuidadores, registros de planes educativos y publicación en el dashboard.",
+        urlSoportes: "#distribucion-fondos"
+      },
+      {
+        id: 5,
+        code: "RRHH-BASE-HUMANA",
+        directCode: "RRHH-BASE-HUMANA",
+        nombre_en: "🩺🤝 Human Resource & Care Specialists Base (Percentage Allocation)",
+        nombre_es: "🩺🤝 Base de Recurso Humano y Especialistas (Asignación Porcentual)",
+        foto: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=900&q=80",
+        estado: "Activo",
+        estadoBadge_en: "🟢 Active",
+        estadoBadge_es: "🟢 Activo",
+        categoria: "Recurso Humano",
+        categoria_en: "Human Resource & Care Team",
+        categoria_es: "Recurso Humano y Cuidadores",
+        ubicacion: "Barranquilla, Atlántico",
+        ubicacion_en: "Barranquilla, Atlántico",
+        ubicacion_es: "Barranquilla, Atlántico",
+        anio: "Por definir",
+        fecha_en: "Percentage-backed from contributions (TABLA-2026-V1: 25% human base)",
+        fecha_es: "Respaldado por porcentaje de aportes (TABLA-2026-V1: 25% base humana)",
+        responsable_en: "Data Life Foundation · Operations & Human Base",
+        responsable_es: "Fundación Data Life · Operación y Base Humana",
+        problema_en: "Care initiatives stall when volunteer goodwill is asked to replace specialized veterinary medical oversight, dedicated caregivers, and structured operational continuity.",
+        problema_es: "Las iniciativas de cuidado se frenan cuando se espera que la buena voluntad reemplace la presencia de especialistas médico veterinarios, cuidadores dedicados y continuidad operativa real.",
+        objetivo_en: "Allocate a transparent percentage of contributions (25% in TABLA-2026-V1) to sustain veterinary specialists, caregivers, and essential operational personnel required to keep services running reliably.",
+        objetivo_es: "Destinar un porcentaje transparente de los aportes recibidos (25% en TABLA-2026-V1) para sostener especialistas médico veterinarios, cuidadores y personal relacionado indispensable para asegurar los servicios.",
+        alcance_en: "Percentage-based human resource funding tied to contribution inflows and public reporting, covering clinical/care specialists, caregivers, and operational coordination.",
+        alcance_es: "Financiación porcentual vinculada al ingreso de aportes y reporte público, cubriendo especialistas médico veterinarios, cuidadores y coordinación operativa.",
+        resultadosEsperados_en: "Predictable availability of veterinary specialists and caregivers, lower operational bottlenecks, and clear public reporting of percentage allocations.",
+        resultadosEsperados_es: "Disponibilidad continua de especialistas médico veterinarios y cuidadores, menor rotación/cuellos de botella y reporte público de porcentajes asignados.",
+        beneficiarios: 0,
+        evidencias: 0,
+        actividades: 0,
+        aliados: 0,
+        evidenciasDesc_en: "Service coverage schedules, specialist and caregiver participation records, and allocation reports.",
+        evidenciasDesc_es: "Cronogramas de cobertura de servicio, registros de especialistas y cuidadores y reportes de asignación porcentual.",
+        cambio: "Por definir",
+        generado: "Por definir",
+        aprendido: "Por definir",
+        metricasDesc_en: "Percentage allocated (25% default table), active specialists/caregivers, and service continuity hours.",
+        metricasDesc_es: "Porcentaje asignado (25% tabla base), especialistas/cuidadores activos y horas de continuidad del servicio.",
+        trazabilidadDesc_en: "Percentage allocation rules (TABLA-2026-V1) and public accounting traceability.",
+        trazabilidadDesc_es: "Reglas de asignación porcentual (TABLA-2026-V1) y trazabilidad contable pública.",
+        urlSoportes: "#distribucion-fondos"
+      },
+      {
+        id: 6,
+        code: "ECO-CIRCULAR-ALIM",
+        directCode: "ECO-CIRCULAR-ALIM",
         nombre_en: "⚙️♻️ Circular-Economy Pet Food Factory & Financial Engine",
         nombre_es: "⚙️♻️ Fábrica de Alimento Animal de Economía Circular y Músculo Financiero",
         foto: "https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&w=900&q=80",
@@ -2087,6 +2401,50 @@
         trazabilidadDesc_en: "Local purchase records, cycle cost and margin tracking, accounting separation from the foundation's mission funds, and open traceability reports.",
         trazabilidadDesc_es: "Soportes de compras locales, control de costos y márgenes por ciclo, separación contable respecto a los fondos misionales de la fundación y reportes abiertos de trazabilidad.",
         urlSoportes: "#transparencia"
+      },
+      {
+        id: 7,
+        code: "NAVIDAD-FELIZ",
+        directCode: "NAVIDAD-FELIZ",
+        nombre_en: "Happy Holiday",
+        nombre_es: "Navidad Feliz",
+        foto: "https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=900&q=80",
+        estado: "Activo",
+        estadoBadge_en: "🟢 Active",
+        estadoBadge_es: "🟢 Activo",
+        categoria: "Navidad Feliz",
+        categoria_en: "Happy Holiday",
+        categoria_es: "Navidad Feliz",
+        ubicacion: "Por definir",
+        ubicacion_en: "To be defined",
+        ubicacion_es: "Por definir",
+        anio: "Por definir",
+        fecha_en: "To be defined",
+        fecha_es: "Por definir",
+        responsable_en: "To be defined",
+        responsable_es: "Por definir",
+        problema_en: "To be defined",
+        problema_es: "Por definir",
+        objetivo_en: "Seasonal initiative focused on unhoused children and children in need, prioritizing delivery of toys, clothing, and footwear.",
+        objetivo_es: "Iniciativa estacional enfocada en niños sin hogar y niñez en condición de necesidad, priorizando entrega de juguetes, ropa y calzado.",
+        alcance_en: "To be defined",
+        alcance_es: "Por definir",
+        resultadosEsperados_en: "To be defined",
+        resultadosEsperados_es: "Por definir",
+        beneficiarios: 0,
+        evidencias: 0,
+        actividades: 0,
+        aliados: 0,
+        evidenciasDesc_en: "Photographic and audiovisual log of deliveries and seasonal campaign activities.",
+        evidenciasDesc_es: "Registro fotográfico y audiovisual de entregas y actividades de la jornada estacional.",
+        cambio: "Por definir",
+        generado: "Por definir",
+        aprendido: "Por definir",
+        metricasDesc_en: "Operational metrics and quantitative tracking associated with this initiative.",
+        metricasDesc_es: "Métricas operativas y seguimiento cuantitativo asociados a esta iniciativa.",
+        trazabilidadDesc_en: "Formal documentation and verifiable supporting records backing each indicator.",
+        trazabilidadDesc_es: "Documentación formal y soportes verificables que respaldan cada indicador.",
+        urlSoportes: "#contacto"
       }
     ];
 
@@ -2100,66 +2458,6 @@
       return browserLang.startsWith("es") ? "es" : "en";
     }
 
-
-    function captureAndPersistUtm() {
-      const params = new URLSearchParams(window.location.search);
-      const keys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
-      let hasNew = false;
-      const incoming = {};
-
-      keys.forEach((k) => {
-        const val = params.get(k);
-        if (val && val.trim() !== "") {
-          incoming[k] = val.trim();
-          hasNew = true;
-        }
-      });
-
-      if (hasNew) {
-        const payload = {
-          ...incoming,
-          captured_at: new Date().toISOString()
-        };
-        try {
-          localStorage.setItem("fdl_last_utm", JSON.stringify(payload));
-        } catch (_) {}
-
-        window.dataLayer = window.dataLayer || [];
-        window.dataLayer.push({
-          event: "fdl_content_attribution",
-          utm_source: payload.utm_source || "",
-          utm_medium: payload.utm_medium || "",
-          utm_campaign: payload.utm_campaign || "",
-          utm_content: payload.utm_content || "",
-          content_id: (payload.utm_content || "").toUpperCase()
-        });
-        return payload;
-      }
-
-      try {
-        const saved = localStorage.getItem("fdl_last_utm");
-        return saved ? JSON.parse(saved) : null;
-      } catch (_) {
-        return null;
-      }
-    }
-
-    function appendUtmToWaUrl(baseUrl, textMessage) {
-      const tagParts = [];
-      if (activeUtmContext && activeUtmContext.utm_content) {
-        tagParts.push("Pieza:" + String(activeUtmContext.utm_content).toUpperCase());
-      }
-      if (activeUtmContext && activeUtmContext.utm_source) {
-        tagParts.push("Canal:" + String(activeUtmContext.utm_source));
-      }
-      if (activeUtmContext && activeUtmContext.utm_campaign) {
-        tagParts.push("Campana:" + String(activeUtmContext.utm_campaign));
-      }
-      const suffix = tagParts.length ? " [" + tagParts.join(" | ") + "]" : "";
-      return baseUrl + "?text=" + encodeURIComponent(textMessage + suffix);
-    }
-
-    const activeUtmContext = captureAndPersistUtm();
     let currentLang = getInitialLang();
     let activeDetailId = null;
 
@@ -2189,11 +2487,56 @@
       return `mailto:${PUBLIC_EMAIL}?subject=${subject}&body=${body}`;
     }
 
+
+    const toggleDirectedBtn = document.getElementById("toggle-directed-btn");
+    const directedControls = document.getElementById("directed-controls");
+    const selectDirectedProject = document.getElementById("select-directed-project");
+    const btnDonateDefault = document.getElementById("btn-donate-default");
+    const btnDonateDirected = document.getElementById("btn-donate-directed");
+
+    function updateDonationLinks() {
+      const sourceTag = [
+        activeUtmContext && activeUtmContext.utm_content ? `Pieza:${activeUtmContext.utm_content.toUpperCase()}` : "",
+        activeUtmContext && activeUtmContext.utm_source ? `Canal:${activeUtmContext.utm_source}` : "",
+        activeUtmContext && activeUtmContext.utm_campaign ? `Campana:${activeUtmContext.utm_campaign}` : ""
+      ].filter(Boolean).join(" | ") || "SitioWeb";
+
+      if (btnDonateDefault) {
+        const msgDefault = currentLang === "es"
+          ? `Hola Fundación Data Life, quiero realizar un aporte bajo la tabla predeterminada (TABLA-2026-V1: 45% Alivio / 25% Recurso Humano y Especialistas / 20% Estaciones, Ecosistema y Educación / 10% Reserva) [${sourceTag}].`
+          : `Hello Data Life Foundation, I want to contribute under the default table (TABLA-2026-V1: 45% Relief / 25% Human Resource & Specialists / 20% Stations, Ecosystem & Education / 10% Reserve) [${sourceTag}].`;
+        btnDonateDefault.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msgDefault)}`;
+      }
+
+      if (btnDonateDirected && selectDirectedProject) {
+        const selectedCode = selectDirectedProject.value;
+        const selectedLabel = selectDirectedProject.options[selectDirectedProject.selectedIndex]?.text || selectedCode;
+        const msgDirected = currentLang === "es"
+          ? `Hola Fundación Data Life, deseo dirigir el 100% neto de mi aporte al proyecto específico: ${selectedLabel} [${sourceTag}].`
+          : `Hello Data Life Foundation, I want to direct 100% net of my contribution to the specific project: ${selectedLabel} [${sourceTag}].`;
+        btnDonateDirected.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msgDirected)}`;
+      }
+    }
+
+    if (toggleDirectedBtn && directedControls) {
+      toggleDirectedBtn.addEventListener("click", () => {
+        const willOpen = directedControls.hidden;
+        directedControls.hidden = !willOpen;
+        toggleDirectedBtn.setAttribute("aria-expanded", String(willOpen));
+        if (willOpen) updateDonationLinks();
+      });
+    }
+
+    if (selectDirectedProject) {
+      selectDirectedProject.addEventListener("change", updateDonationLinks);
+    }
+
     function updateDynamicLinks() {
-      const reportUrl = appendUtmToWaUrl(`https://wa.me/${WHATSAPP_NUMBER}`, t("wa_report_msg"));
-      const contactUrl = appendUtmToWaUrl(`https://wa.me/${WHATSAPP_NUMBER}`, t("wa_contact_msg"));
+      const reportUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t("wa_report_msg"))}`;
+      const contactUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t("wa_contact_msg"))}`;
       if (waReportBtn) waReportBtn.href = reportUrl;
       if (waContactBtn) waContactBtn.href = contactUrl;
+      updateDonationLinks();
 
       const arcoConocer = document.getElementById("btn-arco-conocer");
       const arcoActualizar = document.getElementById("btn-arco-actualizar");
