@@ -255,13 +255,40 @@
       border-left: 5px solid var(--primary);
       border-radius: 12px;
       padding: 14px 18px;
-      margin-bottom: 20px;
+      margin-bottom: 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
       flex-wrap: wrap;
       font-size: 0.93rem;
+    }
+
+    /* Banner discreto cuando se llega desde una pieza UTM del Registro Maestro */
+    .utm-context-banner {
+      background: rgba(240, 249, 255, 0.92);
+      border: 1px solid #bae6fd;
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 10px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .utm-pill {
+      display: inline-block;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.78rem;
     }
 
     .pillars-grid {
@@ -640,7 +667,7 @@
     .public-dashboard-box {
       border: 2px dashed var(--border);
       border-radius: 12px;
-      padding: 30px 22px;
+      padding: 28px 22px;
       text-align: center;
       background: var(--surface-alt);
     }
@@ -674,8 +701,8 @@
     .public-dashboard-box p {
       font-size: 0.92rem;
       color: var(--muted);
-      max-width: 62ch;
-      margin: 0 auto;
+      max-width: 64ch;
+      margin: 0 auto 16px;
     }
 
     .catalog-controls {
@@ -1122,6 +1149,17 @@
             </div>
           </div>
 
+          <!-- Banner discreto si entra con parámetros UTM / pieza del Registro Maestro (ej. utm_content=cnt001) -->
+          <div id="utm-content-banner" class="utm-context-banner" hidden>
+            <div>
+              <span class="utm-pill" id="utm-piece-badge">CNT-001</span>
+              <span id="utm-content-desc"></span>
+            </div>
+            <a class="btn btn-secondary btn-sm" href="https://docs.google.com/spreadsheets/d/1tcsw2aMJadYD8k8khGqZbXhfSSNvBzpTWcb3UMy8EiM/edit" target="_blank" rel="noopener" data-i18n="utm_sheet_btn">
+              📊 Content Registry
+            </a>
+          </div>
+
           <h1 data-i18n="hero_title">Our books are public. Real impact you can verify.</h1>
           <p data-i18n="hero_desc">
             Data Life Foundation turns data, verifiable records, and community action into real
@@ -1496,11 +1534,16 @@
               <span></span>
               <span></span>
             </div>
-            <h3 data-i18n="dash_box_title">Public tracking dashboard</h3>
+            <h3 data-i18n="dash_box_title">Public tracking dashboard &amp; Content Registry</h3>
             <p data-i18n="dash_box_desc">
               Consolidated view to explore time series, allocation versions (TABLA-2026-V1), station logs,
-              and execution status once initial operational records are published.
+              and continuous content queue tracking linked to UTM attribution.
             </p>
+            <div class="actions-row" style="justify-content: center;">
+              <a class="btn btn-secondary btn-sm" href="https://docs.google.com/spreadsheets/d/1tcsw2aMJadYD8k8khGqZbXhfSSNvBzpTWcb3UMy8EiM/edit" target="_blank" rel="noopener" data-i18n="btn_open_sheet">
+                📊 Open Continuous Content Sheet
+              </a>
+            </div>
           </div>
         </div>
       </div>
@@ -1747,8 +1790,8 @@
               <div>
                 <h3 data-i18n="pol4_title">4. Cookies, Local Storage &amp; Web Analytics</h3>
                 <p data-i18n="pol4_p1">
-                  This site uses browser local storage (localStorage) strictly to remember your
-                  preferred language (EN / ES) across visits.
+                  This site uses browser local storage (localStorage) to remember your preferred
+                  language (EN / ES) and maintain campaign/content attribution parameters across visits.
                 </p>
                 <p data-i18n="pol4_p2">
                   We may use aggregated web analytics and outreach pixels (such as GA4, Meta, or
@@ -1851,6 +1894,7 @@
       <div class="footer-links">
         <a href="https://www.datalifefoundation.org">datalifefoundation.org</a>
         <a href="https://datalifefoundation.org/start" target="_blank" rel="noopener">/start 🔳</a>
+        <a href="https://docs.google.com/spreadsheets/d/1tcsw2aMJadYD8k8khGqZbXhfSSNvBzpTWcb3UMy8EiM/edit" target="_blank" rel="noopener">Content Sheet 📊</a>
         <a href="https://www.youtube.com/@DataLifeFoundation/playlists" target="_blank" rel="noopener">YouTube Playlists 🎬</a>
         <a href="https://www.tiktok.com/@datalifefoundation.org" target="_blank" rel="noopener">TikTok 🎵</a>
         <a href="#politicas" data-i18n="nav_policies">Site Policies</a>
@@ -1861,6 +1905,7 @@
   <script>
     const WHATSAPP_NUMBER = "573126500728";
     const PUBLIC_EMAIL = "datalifefoundation@gmail.com";
+    const CONTENT_SHEET_URL = "https://docs.google.com/spreadsheets/d/1tcsw2aMJadYD8k8khGqZbXhfSSNvBzpTWcb3UMy8EiM/edit";
 
     const I18N = {
       en: {
@@ -1874,6 +1919,7 @@
         nav_contact: "Contact",
         qr_btn_report: "Report station status",
         qr_btn_support: "Support this network",
+        utm_sheet_btn: "📊 Content Registry",
         hero_title: "Our books are public. Real impact you can verify.",
         hero_desc: "Data Life Foundation turns data, verifiable records, and community action into real impact for animal welfare, vulnerable communities, and the environment.",
         pillar1_title: "Who are we?",
@@ -1888,6 +1934,7 @@
         btn_start: "Quick Start & QR Hub 🔳",
         btn_playlists: "Stories & Playlists 🎬",
         btn_vet_unit: "🩺 Veterinary Triage Module",
+        btn_open_sheet: "📊 Open Continuous Content Sheet",
         how_title: "How do we operate?",
         how_subtitle: "Our cycle connects evidence-backed scouting with verifiable field execution and public access.",
         step1_title: "Data-backed scouting",
@@ -1970,8 +2017,8 @@
         tp3_desc: "Supporting accounting receipts, records, and before/after photographic logs linked to each outcome.",
         tp4_title: "Methodology",
         tp4_desc: "End-to-end traceability from initial scouting to final impact validation, while protecting personal data.",
-        dash_box_title: "Public tracking dashboard",
-        dash_box_desc: "Consolidated view to explore time series, allocation versions (TABLA-2026-V1), station logs, and execution status once initial operational records are published.",
+        dash_box_title: "Public tracking dashboard & Content Registry",
+        dash_box_desc: "Consolidated view to explore time series, allocation versions (TABLA-2026-V1), station logs, and continuous content queue tracking linked to UTM attribution.",
         proj_title: "Projects — What are we actually doing?",
         proj_subtitle: "Explore social and environmental initiatives driven by Data Life Foundation. Each project includes goals, priority rank, evidence, indicators, and public tracking.",
         q_active: "Active",
@@ -2045,7 +2092,7 @@
         pol3_p1: "Citizen reports and field scouting diagnostics feed our territorial analytics once validated with location, date, and verifiable before/after evidence. Sensitive colony coordinates are generalized publicly when required for animal safety.",
         pol3_p2: "Submitting a digital report does not trigger automatic immediate dispatch or replace competent authorities or emergency veterinary services during acute crises.",
         pol4_title: "4. Cookies, Local Storage & Web Analytics",
-        pol4_p1: "This site uses browser local storage (localStorage) strictly to remember your preferred language (EN / ES) across visits.",
+        pol4_p1: "This site uses browser local storage (localStorage) to remember your preferred language (EN / ES) and maintain campaign/content attribution parameters across visits.",
         pol4_p2: "We may use aggregated web analytics and outreach pixels (such as GA4, Meta, or TikTok) solely to measure public reach and optimize awareness campaigns—never to sell, rent, or transfer personal records to third parties.",
         pol5_title: "5. Terms of Use & Reference Modules",
         pol5_p1: "This portal is provided for informational, educational, and public transparency purposes. Clinical and operational reference modules are functional tools in evolution and do not constitute binding commercial offers.",
@@ -2085,6 +2132,7 @@
         nav_contact: "Contacto",
         qr_btn_report: "Reportar estado de estación",
         qr_btn_support: "Apoyar esta red",
+        utm_sheet_btn: "📊 Registro de Contenidos",
         hero_title: "Nuestras cuentas son públicas. Impacto real que puedes verificar.",
         hero_desc: "Fundación Data Life transforma datos, registros verificables y acción comunitaria en impacto real para el bienestar animal, las comunidades vulnerables y el medio ambiente.",
         pillar1_title: "¿Quiénes somos?",
@@ -2099,6 +2147,7 @@
         btn_start: "Acceso Rápido y QR (/start) 🔳",
         btn_playlists: "Historias y Playlists 🎬",
         btn_vet_unit: "🩺 Módulo de Triaje Veterinario",
+        btn_open_sheet: "📊 Abrir Sheet Maestro de Contenidos",
         how_title: "¿Cómo funcionamos?",
         how_subtitle: "Nuestro ciclo conecta el scouting previo con datos con ejecución verificable y consulta pública.",
         step1_title: "Scouting previo con datos",
@@ -2181,8 +2230,8 @@
         tp3_desc: "Soportes contables, actas y registros fotográficos antes/después vinculados directamente a cada resultado.",
         tp4_title: "Metodología",
         tp4_desc: "Trazabilidad de extremo a extremo desde el scouting inicial hasta la validación final, protegiendo datos personales.",
-        dash_box_title: "Dashboard público de seguimiento",
-        dash_box_desc: "Panel consolidado para explorar series de tiempo, versiones de tabla (TABLA-2026-V1), bitácora de estaciones y estado de ejecución una vez se publiquen los primeros registros.",
+        dash_box_title: "Dashboard público y Registro Maestro de Contenidos",
+        dash_box_desc: "Panel consolidado para explorar series de tiempo, versiones de tabla (TABLA-2026-V1), bitácora de estaciones y cola continua de publicaciones vinculada por UTM.",
         proj_title: "Proyectos — ¿Qué están haciendo exactamente?",
         proj_subtitle: "Explora las iniciativas sociales y ambientales impulsadas por Fundación Data Life. Cada proyecto incluye objetivos, orden de prelación, evidencias e indicadores públicos.",
         q_active: "Activos",
@@ -2256,7 +2305,7 @@
         pol3_p1: "Los reportes enviados al Observatorio y los diagnósticos de scouting en campo alimentan nuestra analítica territorial cuando cuentan con ubicación, fecha y respaldo verificable antes/después. Las coordenadas exactas de colonias vulnerables se generalizan al público cuando sea necesario para su protección.",
         pol3_p2: "Un reporte digital no activa atención inmediata automática ni sustituye a las autoridades competentes o clínicas veterinarias de urgencia en emergencias críticas.",
         pol4_title: "4. Cookies, Almacenamiento Local y Analítica Web",
-        pol4_p1: "Este sitio utiliza almacenamiento local del navegador (localStorage) únicamente para recordar tu preferencia de idioma (ES / EN) entre visitas.",
+        pol4_p1: "Este sitio utiliza almacenamiento local del navegador (localStorage) para recordar tu preferencia de idioma (ES / EN) y conservar los parámetros de atribución de campaña/pieza entre visitas.",
         pol4_p2: "Podemos emplear herramientas de analítica web agregada y píxeles de difusión (como GA4, Meta o TikTok) exclusivamente para medir el alcance público y optimizar campañas de sensibilización, sin vender, alquilar ni ceder bases de datos a terceros.",
         pol5_title: "5. Términos de Uso y Módulos de Referencia",
         pol5_p1: "Este portal es informativo, educativo y de consulta pública. Los módulos clínicos y operativos de referencia son herramientas funcionales en evolución y no constituyen ofertas comerciales vinculantes.",
@@ -2565,6 +2614,50 @@
       return browserLang.startsWith("es") ? "es" : "en";
     }
 
+    function captureAndPersistUtm() {
+      const params = new URLSearchParams(window.location.search);
+      const keys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
+      let hasNew = false;
+      const incoming = {};
+
+      keys.forEach((k) => {
+        const val = params.get(k);
+        if (val && val.trim() !== "") {
+          incoming[k] = val.trim();
+          hasNew = true;
+        }
+      });
+
+      if (hasNew) {
+        const payload = {
+          ...incoming,
+          captured_at: new Date().toISOString()
+        };
+        try {
+          localStorage.setItem("fdl_last_utm", JSON.stringify(payload));
+        } catch (_) {}
+
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+          event: "fdl_content_attribution",
+          utm_source: payload.utm_source || "",
+          utm_medium: payload.utm_medium || "",
+          utm_campaign: payload.utm_campaign || "",
+          utm_content: payload.utm_content || "",
+          content_id: (payload.utm_content || "").toUpperCase()
+        });
+        return payload;
+      }
+
+      try {
+        const saved = localStorage.getItem("fdl_last_utm");
+        return saved ? JSON.parse(saved) : null;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    let activeUtmContext = captureAndPersistUtm();
     let currentLang = getInitialLang();
     let activeDetailId = null;
 
@@ -2580,12 +2673,15 @@
     const waReportBtn = document.getElementById("btn-wa-report");
     const waContactBtn = document.getElementById("btn-wa-contact");
 
-    // Elementos de aporte dirigido y contexto QR
+    // Elementos de aporte dirigido, contexto QR y contexto UTM
     const toggleDirectedBtn = document.getElementById("toggle-directed-btn");
     const directedControls = document.getElementById("directed-controls");
     const selectDirectedProject = document.getElementById("select-directed-project");
     const btnDonateDefault = document.getElementById("btn-donate-default");
     const btnDonateDirected = document.getElementById("btn-donate-directed");
+    const utmBanner = document.getElementById("utm-content-banner");
+    const utmPieceBadge = document.getElementById("utm-piece-badge");
+    const utmContentDesc = document.getElementById("utm-content-desc");
 
     function t(key) {
       return (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || key;
@@ -2606,6 +2702,34 @@
       const raw = params.get("estacion") || params.get("station");
       if (!raw) return null;
       return raw.replace(/[^a-zA-Z0-9_-]/g, "").toUpperCase();
+    }
+
+    function appendUtmToWaUrl(baseUrl, textMessage) {
+      const tagParts = [];
+      if (activeUtmContext?.utm_content) tagParts.push(`Pieza:${activeUtmContext.utm_content.toUpperCase()}`);
+      if (activeUtmContext?.utm_source) tagParts.push(`Canal:${activeUtmContext.utm_source}`);
+      if (activeUtmContext?.utm_campaign) tagParts.push(`Campaña:${activeUtmContext.utm_campaign}`);
+      const suffix = tagParts.length ? ` [${tagParts.join(" | ")}]` : "";
+      return `${baseUrl}?text=${encodeURIComponent(textMessage + suffix)}`;
+    }
+
+    function updateUtmBanner() {
+      if (!utmBanner || !utmPieceBadge || !utmContentDesc) return;
+      const hasContext = activeUtmContext && (activeUtmContext.utm_content || activeUtmContext.utm_source || activeUtmContext.utm_campaign);
+      if (!hasContext) {
+        utmBanner.hidden = true;
+        return;
+      }
+
+      const code = (activeUtmContext.utm_content || "UTM").toUpperCase();
+      const src = activeUtmContext.utm_source || "canal externo";
+      const cmp = activeUtmContext.utm_campaign || "ecosistema";
+
+      utmPieceBadge.textContent = code;
+      utmContentDesc.textContent = currentLang === "es"
+        ? `Visita vinculada al Registro Maestro (${src} · ${cmp}). Tu referencia se conserva al contactar o aportar.`
+        : `Visit linked to Content Registry (${src} · ${cmp}). Your reference stays attached when contacting or supporting.`;
+      utmBanner.hidden = false;
     }
 
     function updateStationBanner() {
@@ -2652,246 +2776,4 @@
         const msgDefault = currentLang === "es"
           ? `Hola Fundación Data Life, quiero realizar un aporte bajo la tabla vigente (TABLA-2026-V1: 45%/25%/20%/10%) [Origen: ${sourceTag}].`
           : `Hello Data Life Foundation, I want to make a contribution under the active allocation table (TABLA-2026-V1: 45%/25%/20%/10%).`;
-        btnDonateDefault.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msgDefault)}`;
-      }
-
-      if (btnDonateDirected && selectDirectedProject) {
-        const selectedCode = selectDirectedProject.value;
-        const selectedLabel = selectDirectedProject.options[selectDirectedProject.selectedIndex]?.text || selectedCode;
-        const msgDirected = currentLang === "es"
-          ? `Hola Fundación Data Life, deseo dirigir el 100% neto de mi aporte al proyecto: ${selectedLabel} (ID: ${selectedCode}) [Origen: ${sourceTag}].`
-          : `Hello Data Life Foundation, I want to direct 100% net of my contribution to the project: ${selectedLabel} (ID: ${selectedCode}).`;
-        btnDonateDirected.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msgDirected)}`;
-      }
-    }
-
-    window.seleccionarProyectoDirecto = function (projectCode) {
-      const transpSection = document.getElementById("distribucion-fondos");
-      if (directedControls && selectDirectedProject) {
-        directedControls.hidden = false;
-        if (toggleDirectedBtn) toggleDirectedBtn.setAttribute("aria-expanded", "true");
-        selectDirectedProject.value = projectCode;
-        updateDonationLinks();
-      }
-      if (transpSection) {
-        transpSection.scrollIntoView({ behavior: "smooth", block: "center" });
-      }
-    };
-
-    function updateDynamicLinks() {
-      const reportUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t("wa_report_msg"))}`;
-      const contactUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t("wa_contact_msg"))}`;
-      if (waReportBtn) waReportBtn.href = reportUrl;
-      if (waContactBtn) waContactBtn.href = contactUrl;
-
-      updateDonationLinks();
-      updateStationBanner();
-
-      const arcoConocer = document.getElementById("btn-arco-conocer");
-      const arcoActualizar = document.getElementById("btn-arco-actualizar");
-      const arcoRectificar = document.getElementById("btn-arco-rectificar");
-      const arcoSuprimir = document.getElementById("btn-arco-suprimir");
-
-      if (arcoConocer) arcoConocer.href = buildMailtoUrl("arco_subj_conocer", "arco_body_conocer");
-      if (arcoActualizar) arcoActualizar.href = buildMailtoUrl("arco_subj_actualizar", "arco_body_actualizar");
-      if (arcoRectificar) arcoRectificar.href = buildMailtoUrl("arco_subj_rectificar", "arco_body_rectificar");
-      if (arcoSuprimir) arcoSuprimir.href = buildMailtoUrl("arco_subj_suprimir", "arco_body_suprimir");
-    }
-
-    function setImpactField(wrapId, spanId, value) {
-      const wrap = document.getElementById(wrapId);
-      const span = document.getElementById(spanId);
-      if (!value || value === "Por definir" || value === "To be defined") {
-        wrap.hidden = true;
-      } else {
-        wrap.hidden = false;
-        span.textContent = value;
-      }
-    }
-
-    function renderProyectos() {
-      const cat = filtroCategoria.value;
-      const est = filtroEstado.value;
-      const ubi = filtroUbicacion.value;
-      const anio = filtroAnio.value;
-
-      const filtrados = PROYECTOS_DATA.filter((p) => {
-        const okCat = cat === "Todas" || p.categoria === cat;
-        const okEst = est === "Todos" || p.estado === est;
-        const okUbi = ubi === "Todas" || p.ubicacion === ubi;
-        const okAnio = anio === "Todos" || p.anio === anio;
-        return okCat && okEst && okUbi && okAnio;
-      });
-
-      if (!filtrados.length) {
-        listaEl.innerHTML = `<div class="empty-state">${t("empty_projects")}</div>`;
-        return;
-      }
-
-      listaEl.innerHTML = filtrados
-        .map((p) => {
-          const title = pickField(p, "nombre");
-          const statusBadge = pickField(p, "estadoBadge");
-          const category = pickField(p, "categoria");
-          const date = pickField(p, "fecha");
-          const directBtnHtml = p.directCode
-            ? `<button type="button" class="btn btn-subtle btn-sm" onclick="seleccionarProyectoDirecto('${p.directCode}')">${t("card_direct_btn")}</button>`
-            : "";
-
-          return `
-          <article class="project-card">
-            <img src="${p.foto}" alt="${title}" />
-            <div class="project-content">
-              ${p.code ? `<span class="project-code-tag">${p.code}</span>` : ""}
-              <h3 class="project-title">${title}</h3>
-              <ul class="project-meta">
-                <li><strong>${t("card_status")}</strong> ${statusBadge}</li>
-                <li><strong>${t("card_category")}</strong> ${category}</li>
-                <li><strong>${t("card_beneficiaries")}</strong> ${p.beneficiarios}</li>
-                <li><strong>${t("card_evidence")}</strong> ${p.evidencias}</li>
-                <li><strong>${t("card_date")}</strong> ${date}</li>
-              </ul>
-            </div>
-            <div class="project-footer">
-              <button type="button" class="btn btn-primary btn-sm" onclick="abrirDetalle(${p.id}, true)">${t("card_btn")}</button>
-              ${directBtnHtml}
-            </div>
-          </article>
-        `;
-        })
-        .join("");
-    }
-
-    window.abrirDetalle = function (id, shouldScroll = true) {
-      const p = PROYECTOS_DATA.find((item) => item.id === id);
-      if (!p) return;
-      activeDetailId = id;
-
-      document.getElementById("det-nombre").textContent = pickField(p, "nombre");
-      document.getElementById("det-estado").textContent = `${t("card_status")} ${pickField(p, "estadoBadge")}`;
-      document.getElementById("det-fecha").textContent = `${t("card_date")} ${pickField(p, "fecha")}`;
-      document.getElementById("det-responsable").textContent = `${currentLang === "en" ? "Lead:" : "Responsable:"} ${pickField(p, "responsable")}`;
-      document.getElementById("det-categoria").textContent = `${t("card_category")} ${pickField(p, "categoria")}`;
-
-      document.getElementById("det-problema").textContent = pickField(p, "problema");
-      document.getElementById("det-objetivo").textContent = pickField(p, "objetivo");
-      document.getElementById("det-alcance").textContent = pickField(p, "alcance");
-      document.getElementById("det-resultados-esperados").textContent = pickField(p, "resultadosEsperados");
-
-      document.getElementById("det-beneficiarios").textContent = p.beneficiarios;
-      document.getElementById("det-evidencias").textContent = p.evidencias;
-      document.getElementById("det-actividades").textContent = p.actividades;
-      document.getElementById("det-aliados").textContent = p.aliados;
-
-      document.getElementById("det-evidencias-desc").textContent = pickField(p, "evidenciasDesc");
-
-      const sinImpacto =
-        (!p.cambio || p.cambio === "Por definir") &&
-        (!p.generado || p.generado === "Por definir") &&
-        (!p.aprendido || p.aprendido === "Por definir");
-
-      const impactoMsg = document.getElementById("det-impacto-msg");
-      if (sinImpacto) {
-        impactoMsg.hidden = false;
-        impactoMsg.textContent = t("det_imp_pending");
-      } else {
-        impactoMsg.hidden = true;
-      }
-
-      setImpactField("det-cambio-wrap", "det-cambio", p.cambio);
-      setImpactField("det-generado-wrap", "det-generado", p.generado);
-      setImpactField("det-aprendido-wrap", "det-aprendido", p.aprendido);
-
-      document.getElementById("det-metricas-desc").textContent = pickField(p, "metricasDesc");
-      document.getElementById("det-trazabilidad-desc").textContent = pickField(p, "trazabilidadDesc");
-
-      const btnSoportes = document.getElementById("det-btn-soportes");
-      btnSoportes.href = p.urlSoportes || "#contacto";
-
-      const btnExtra = document.getElementById("det-btn-extra");
-      if (btnExtra) {
-        if (p.extraLink) {
-          btnExtra.href = p.extraLink;
-          btnExtra.hidden = false;
-        } else {
-          btnExtra.hidden = true;
-        }
-      }
-
-      detallePanel.hidden = false;
-      if (shouldScroll) {
-        detallePanel.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
-    };
-
-    function applyLanguage(lang) {
-      currentLang = lang;
-      localStorage.setItem("fdl_lang", lang);
-      document.documentElement.lang = lang;
-
-      document.querySelectorAll("[data-i18n]").forEach((el) => {
-        const key = el.getAttribute("data-i18n");
-        if (I18N[lang] && I18N[lang][key]) {
-          el.textContent = I18N[lang][key];
-        }
-      });
-
-      langToggleBtn.textContent = lang === "en" ? "🌐 EN | ES" : "🌐 ES | EN";
-      updateDynamicLinks();
-      renderProyectos();
-
-      if (!detallePanel.hidden && activeDetailId !== null) {
-        abrirDetalle(activeDetailId, false);
-      }
-    }
-
-    if (toggleDirectedBtn && directedControls) {
-      toggleDirectedBtn.addEventListener("click", () => {
-        const willOpen = directedControls.hidden;
-        directedControls.hidden = !willOpen;
-        toggleDirectedBtn.setAttribute("aria-expanded", String(willOpen));
-        if (willOpen) {
-          updateDonationLinks();
-        }
-      });
-    }
-
-    if (selectDirectedProject) {
-      selectDirectedProject.addEventListener("change", updateDonationLinks);
-    }
-
-    langToggleBtn.addEventListener("click", () => {
-      applyLanguage(currentLang === "en" ? "es" : "en");
-    });
-
-    cerrarDetalleBtn.addEventListener("click", () => {
-      detallePanel.hidden = true;
-      activeDetailId = null;
-    });
-
-    quickButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const status = btn.getAttribute("data-quick-status");
-        filtroEstado.value = status;
-        quickButtons.forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        renderProyectos();
-      });
-    });
-
-    [filtroCategoria, filtroEstado, filtroUbicacion, filtroAnio].forEach((select) => {
-      select.addEventListener("change", () => {
-        if (select === filtroEstado) {
-          quickButtons.forEach((b) => {
-            const matches = b.getAttribute("data-quick-status") === filtroEstado.value;
-            b.classList.toggle("active", matches);
-          });
-        }
-        renderProyectos();
-      });
-    });
-
-    applyLanguage(currentLang);
-  </script>
-</body>
-</html>
+        btnDonateDefault
