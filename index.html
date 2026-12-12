@@ -145,6 +145,32 @@
       padding-top: 40px;
     }
 
+    .station-qr-banner {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-left: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 22px;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .station-qr-label {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .station-qr-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
     .hero h1 {
       font-size: clamp(2rem, 4vw, 2.85rem);
       line-height: 1.15;
@@ -1122,6 +1148,18 @@
     <section class="hero" id="quienes-somos">
       <div class="container">
         <div class="card-panel">
+          <div class="station-qr-banner" role="region" aria-label="Station QR Verified">
+            <div class="station-qr-label" data-i18n="qr_banner_label">Station QR Verified</div>
+            <div class="station-qr-actions">
+              <a class="btn btn-primary" id="btn-qr-report-status" href="https://wa.me/573126500728" target="_blank" rel="noopener" data-i18n="qr_report_btn">
+                Reportar estado de estación
+              </a>
+              <button type="button" class="btn btn-secondary" id="btn-qr-support-network" data-i18n="qr_support_btn">
+                Apoyar esta red
+              </button>
+            </div>
+          </div>
+
           <h1 data-i18n="hero_title">Our books are public. Real impact you can verify.</h1>
           <p data-i18n="hero_desc">
             Data Life Foundation turns data, verifiable records, and community action into real
@@ -1853,6 +1891,10 @@
         nav_projects: "Projects",
         nav_policies: "Site Policies",
         nav_contact: "Contact",
+        qr_banner_label: "Station QR Verified",
+        qr_report_btn: "Reportar estado de estación",
+        qr_support_btn: "Apoyar esta red",
+        wa_qr_status_msg: "Hello Data Life Foundation, I want to report the status of a QR station.",
         cutoff_banner: "Data status — Cutoff as of December 12, 2026: initial verified operational records (no public social post or publication analytics).",
         legal1_loc_lbl: "Location:",
         legal2_arco_note: "Law 1581 of 2012 (Colombia): inquiries up to 10 business days and ARCO claims up to 15 business days via datalifefoundation@gmail.com or datafaunalife@gmail.com.",
@@ -2062,6 +2104,10 @@
         nav_projects: "Proyectos",
         nav_policies: "Políticas del Sitio",
         nav_contact: "Contacto",
+        qr_banner_label: "Station QR Verified",
+        qr_report_btn: "Reportar estado de estación",
+        qr_support_btn: "Apoyar esta red",
+        wa_qr_status_msg: "Hola Fundación Data Life, quiero reportar el estado de una estación QR.",
         cutoff_banner: "Estado de datos — Corte al 12 de diciembre de 2026: registros operativos iniciales verificados (sin analítica pública de publicaciones o redes sociales).",
         legal1_loc_lbl: "Ubicación:",
         legal2_arco_note: "Ley 1581 de 2012 (Colombia): consultas hasta en 10 días hábiles y reclamos/ARCO hasta en 15 días hábiles a través de datalifefoundation@gmail.com o datafaunalife@gmail.com.",
@@ -2411,29 +2457,29 @@
         prelacion_es: "PRJ-04 · 4.ª Prelación (10%)",
         nombre_en: "📚🩺 Human Base, Education & Digital Ecosystem",
         nombre_es: "📚🩺 Base Humana, Educación y Ecosistema Digital",
-        foto: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=900&q=80",
+        foto: "https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?auto=format&fit=crop&w=900&q=80",
         estado: "Activo",
-        estadoBadge_en: "🟢 Active",
-        estadoBadge_es: "🟢 Activo",
+        estadoBadge_en: "🟢 Active (Human Base & Edu)",
+        estadoBadge_es: "🟢 Activo (Base Humana y Edu)",
         categoria: "Educación",
-        categoria_en: "Education, Data & Ecosystem",
-        categoria_es: "Educación, Datos y Ecosistema",
+        categoria_en: "Education",
+        categoria_es: "Educación",
         ubicacion: "Barranquilla, Atlántico",
         ubicacion_en: "Barranquilla, Atlántico",
         ubicacion_es: "Barranquilla, Atlántico",
-        anio: "Por definir",
-        fecha_en: "Ongoing / To be defined by cohort",
-        fecha_es: "En curso / Por definir por cohorte",
-        responsable_en: "Data Life Foundation · Operations, Education & Data",
-        responsable_es: "Fundación Data Life · Operación, Educación y Datos",
-        problema_en: "Data and digital tools alone do not sustain real-world animal welfare or community education unless backed by veterinary specialists, caregivers, and operational staff.",
-        problema_es: "Los datos y herramientas digitales por sí solos no sostienen el bienestar animal ni la educación comunitaria si no se respaldan con especialistas veterinarios, cuidadores y equipo operativo.",
-        objetivo_en: "Sustain veterinary specialists, caregivers, and operational staff alongside educational plans in vulnerable communities and digital traceability.",
-        objetivo_es: "Sostener especialistas veterinarios, cuidadores y equipo operativo junto con planes educativos en comunidades vulnerables y trazabilidad digital.",
-        alcance_en: "Dedicated funding for clinical/care specialists, caregivers, vulnerable community education, and digital traceability.",
-        alcance_es: "Asignación dedicada para especialistas veterinarios, cuidadores, educación en comunidades vulnerables y trazabilidad digital.",
-        resultadosEsperados_en: "Continuous care staffing, documented educational sessions, and open indicator tracking.",
-        resultadosEsperados_es: "Cobertura continua de especialistas y cuidadores, jornadas educativas documentadas y métricas abiertas.",
+        anio: "2026",
+        fecha_en: "Active since December 2026 (Human operations, community education and continuous telemetry)",
+        fecha_es: "Activo desde diciembre de 2026 (Operación humana, educación comunitaria y telemetría continua)",
+        responsable_en: "Data Life Foundation · Veterinary Specialists, Caregivers & Community Education",
+        responsable_es: "Fundación Data Life · Especialistas Veterinarios, Cuidadores y Educación Comunitaria",
+        problema_en: "Sustaining field stations, clinical triage, and verifiable traceability requires a dedicated human base (veterinary medical specialists, caregivers, and related operational staff), along with structured education plans in vulnerable communities so residents actively protect animals and leverage the digital ecosystem.",
+        problema_es: "Sostener las estaciones en campo, el triaje clínico y la trazabilidad verificable exige contar con una base humana dedicada (especialistas médico veterinarios, cuidadores y personal operativo relacionado), además de planes estructurados de educación en comunidades vulnerables para que los habitantes protejan activamente a los animales y aprovechen el ecosistema digital.",
+        objetivo_en: "Fund the indispensable operational human base (veterinary medical specialists, caregivers, and related support team) to ensure continuity of services, while running parallel education plans in vulnerable communities whose learning benefits both animal coexistence and the use and backing of the digital ecosystem.",
+        objetivo_es: "Financiar la base humana operativa indispensable (especialistas médico veterinarios, cuidadores y equipo de soporte relacionado) para asegurar la continuidad de los servicios, ejecutando paralelamente planes de educación en comunidades vulnerables cuyo aprendizaje beneficie tanto la convivencia animal como el uso y respaldo del ecosistema digital.",
+        alcance_en: "Coverage in Barranquilla: onboarding and stipends/support for veterinary medical specialists, caregivers, and related operational staff; on-site workshops on animal welfare and digital/QR reporting in vulnerable neighborhoods; and sustaining the open data portal and educational content.",
+        alcance_es: "Cobertura en Barranquilla: vinculación y honorarios/apoyos para especialistas médico veterinarios, cuidadores y personal operativo relacionado; talleres presenciales de educación en bienestar animal y reporte digital/QR en barrios vulnerables; y sostenimiento del portal de datos abiertos y contenido educativo.",
+        resultadosEsperados_en: "Guaranteed continuity of services backed by qualified veterinary medical specialists and caregivers, measurable participation of vulnerable communities, and public tracking of operational indicators.",
+        resultadosEsperados_es: "Continuidad garantizada de los servicios respaldada por especialistas médico veterinarios y cuidadores calificados, participación medible de comunidades vulnerables y seguimiento público de indicadores operativos.",
         beneficiarios: 0,
         evidencias: 0,
         actividades: 0,
@@ -2443,8 +2489,8 @@
         cambio: "Por definir",
         generado: "Por definir",
         aprendido: "Por definir",
-        metricasDesc_en: "Specialists/caregivers funded, vulnerable communities reached, and digital records published.",
-        metricasDesc_es: "Especialistas y cuidadores cubiertos, comunidades vulnerables formadas y registros digitales publicados.",
+        metricasDesc_en: "Veterinary specialists/caregivers funded, vulnerable communities reached, and digital records published.",
+        metricasDesc_es: "Especialistas médico veterinarios y cuidadores cubiertos, comunidades vulnerables formadas y registros digitales publicados.",
         trazabilidadDesc_en: "Allocation records and public dashboard updates.",
         trazabilidadDesc_es: "Soportes de destinación y publicación en el dashboard.",
         urlSoportes: "#distribucion-fondos"
@@ -2567,6 +2613,8 @@
     const langToggleBtn = document.getElementById("lang-toggle");
     const waReportBtn = document.getElementById("btn-wa-report");
     const waContactBtn = document.getElementById("btn-wa-contact");
+    const qrReportStatusBtn = document.getElementById("btn-qr-report-status");
+    const qrSupportNetworkBtn = document.getElementById("btn-qr-support-network");
 
     const toggleDirectedBtn = document.getElementById("toggle-directed-btn");
     const directedControls = document.getElementById("directed-controls");
@@ -2630,6 +2678,12 @@
       }
     }
 
+    if (qrSupportNetworkBtn) {
+      qrSupportNetworkBtn.addEventListener("click", () => {
+        openDirectedDropdown("PRJ-01");
+      });
+    }
+
     if (toggleDirectedBtn && directedControls) {
       toggleDirectedBtn.addEventListener("click", () => {
         const willOpen = directedControls.hidden;
@@ -2646,8 +2700,10 @@
     function updateDynamicLinks() {
       const reportUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t("wa_report_msg"))}`;
       const contactUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t("wa_contact_msg"))}`;
+      const qrStatusUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t("wa_qr_status_msg"))}`;
       if (waReportBtn) waReportBtn.href = reportUrl;
       if (waContactBtn) waContactBtn.href = contactUrl;
+      if (qrReportStatusBtn) qrReportStatusBtn.href = qrStatusUrl;
       updateDonationLinks();
 
       const arcoConocer = document.getElementById("btn-arco-conocer");
