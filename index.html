@@ -227,6 +227,22 @@
       font-weight: 700;
     }
 
+    /* Banner contextual cuando se llega desde un QR de estación */
+    .qr-context-banner {
+      background: #f0fdfa;
+      border: 1px solid var(--primary);
+      border-left: 5px solid var(--primary);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.93rem;
+    }
+
     .pillars-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -392,7 +408,7 @@
 
     .dashboard-kpis {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
       gap: 14px;
       margin-bottom: 24px;
     }
@@ -421,6 +437,138 @@
     .dash-kpi-sub {
       font-size: 0.82rem;
       color: var(--muted);
+    }
+
+    /* Bloque de Asignación Dinámica y Destinación de Aportes (POL-FIN-001) */
+    .allocation-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 24px;
+    }
+
+    .allocation-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .allocation-header h3 {
+      font-size: 1.15rem;
+      color: var(--primary-dark);
+    }
+
+    .version-pill {
+      display: inline-block;
+      background: #ccfbf1;
+      color: var(--primary-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #99f6e4;
+    }
+
+    .allocation-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .alloc-item {
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .alloc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .alloc-pct {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .alloc-prio {
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: #e2e8f0;
+      color: var(--text);
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .alloc-item h4 {
+      font-size: 0.96rem;
+      margin-bottom: 4px;
+    }
+
+    .alloc-item p {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .allocation-bar-visual {
+      display: flex;
+      height: 12px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: #e2e8f0;
+      margin-bottom: 16px;
+    }
+
+    .allocation-bar-visual span:nth-child(1) { width: 45%; background: #0f766e; }
+    .allocation-bar-visual span:nth-child(2) { width: 25%; background: #0284c7; }
+    .allocation-bar-visual span:nth-child(3) { width: 20%; background: #0d9488; }
+    .allocation-bar-visual span:nth-child(4) { width: 10%; background: #64748b; }
+
+    /* Selector interactivo de destinación opcional de aporte */
+    .directed-donation-panel {
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+
+    .directed-toggle-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .directed-controls {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      align-items: end;
+    }
+
+    .directed-controls select {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      color: var(--text);
+      font-size: 0.92rem;
     }
 
     .transparency-pillars {
@@ -553,6 +701,18 @@
       padding: 18px;
     }
 
+    .project-code-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
     .project-title {
       font-size: 1.15rem;
       margin-bottom: 10px;
@@ -573,6 +733,9 @@
 
     .project-footer {
       padding: 0 18px 18px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .empty-state {
@@ -907,6 +1070,18 @@
     <section class="hero" id="quienes-somos">
       <div class="container">
         <div class="card-panel">
+          <!-- Banner dinámico si entra por QR de estación (?estacion=EST-BAQ-XXX) -->
+          <div id="qr-station-banner" class="qr-context-banner" hidden>
+            <div>
+              <strong id="qr-station-title">Station QR Verified</strong><br />
+              <span id="qr-station-desc" style="color: var(--muted);"></span>
+            </div>
+            <div class="actions-row">
+              <a class="btn btn-primary btn-sm" id="qr-station-report-btn" href="#inteligencia-animal" data-i18n="qr_btn_report">Report station status</a>
+              <a class="btn btn-secondary btn-sm" id="qr-station-support-btn" href="#transparencia" data-i18n="qr_btn_support">Support this network</a>
+            </div>
+          </div>
+
           <h1 data-i18n="hero_title">Our books are public. Real impact you can verify.</h1>
           <p data-i18n="hero_desc">
             Data Life Foundation turns data, verifiable records, and community action into real
@@ -927,8 +1102,8 @@
               <div>
                 <h3 data-i18n="pillar2_title">How do we operate?</h3>
                 <p data-i18n="pillar2_desc">
-                  We connect territorial diagnosis, planned execution, evidence collection, and open
-                  publication of results.
+                  We connect evidence-based field diagnosis, planned execution, photographic proof,
+                  and open publication of results.
                 </p>
               </div>
             </article>
@@ -936,8 +1111,8 @@
               <div>
                 <h3 data-i18n="pillar3_title">Why trust us?</h3>
                 <p data-i18n="pillar3_desc">
-                  Every indicator is designed to be backed by verifiable records and document
-                  traceability—without inflated numbers or unsubstantiated promises.
+                  Every indicator is backed by verifiable records, dynamic fund allocation rules, and
+                  document traceability—without inflated numbers or personalism.
                 </p>
               </div>
             </article>
@@ -945,7 +1120,7 @@
 
           <div class="actions-row">
             <a class="btn btn-primary" href="#proyectos" data-i18n="btn_projects">View Projects</a>
-            <a class="btn btn-secondary" href="#transparencia" data-i18n="btn_transp">View Transparency</a>
+            <a class="btn btn-secondary" href="#transparencia" data-i18n="btn_transp">Transparency &amp; Fund Allocation</a>
             <a class="btn btn-secondary" href="#inteligencia-animal" data-i18n="btn_cia">Animal Intelligence Center</a>
             <a class="btn btn-secondary" href="https://datalifefoundation.org/start" target="_blank" rel="noopener" data-i18n="btn_start">Quick Start &amp; QR Hub 🔳</a>
           </div>
@@ -959,7 +1134,7 @@
         <div class="card-panel">
           <h2 class="section-title" data-i18n="how_title">How do we operate?</h2>
           <p class="section-subtitle" data-i18n="how_subtitle">
-            Our cycle connects field work with verifiable evidence and public access.
+            Our cycle connects evidence-backed scouting with verifiable field execution and public access.
           </p>
           <div class="steps-grid">
             <article class="step-card">
@@ -970,8 +1145,8 @@
               />
               <div class="step-body">
                 <div class="step-num">1</div>
-                <h3 data-i18n="step1_title">We identify needs</h3>
-                <p data-i18n="step1_desc">We spot gaps in animal welfare, communities, and the local environment.</p>
+                <h3 data-i18n="step1_title">Data-backed scouting</h3>
+                <p data-i18n="step1_desc">We verify real animal populations, micro-spaces, and community stewards with "before" evidence prior to acting.</p>
               </div>
             </article>
             <article class="step-card">
@@ -982,8 +1157,8 @@
               />
               <div class="step-body">
                 <div class="step-num">2</div>
-                <h3 data-i18n="step2_title">We execute projects</h3>
-                <p data-i18n="step2_desc">We carry out planned, measurable interventions on the ground.</p>
+                <h3 data-i18n="step2_title">Prioritized execution</h3>
+                <p data-i18n="step2_desc">We deploy numbered field stations and targeted interventions strictly where objective criteria are met.</p>
               </div>
             </article>
             <article class="step-card">
@@ -994,8 +1169,8 @@
               />
               <div class="step-body">
                 <div class="step-num">3</div>
-                <h3 data-i18n="step3_title">We collect evidence</h3>
-                <p data-i18n="step3_desc">We log supporting documents, records, photos, and verifiable field data.</p>
+                <h3 data-i18n="step3_title">Before &amp; after evidence</h3>
+                <p data-i18n="step3_desc">We log accounting receipts, QR telemetry, and before/after visual proofs for every peso executed.</p>
               </div>
             </article>
             <article class="step-card">
@@ -1007,7 +1182,7 @@
               <div class="step-body">
                 <div class="step-num">4</div>
                 <h3 data-i18n="step4_title">We analyze &amp; publish</h3>
-                <p data-i18n="step4_desc">We evaluate metrics and open findings for public review.</p>
+                <p data-i18n="step4_desc">We evaluate metrics, update priority tables if needed, and open findings for public review.</p>
               </div>
             </article>
           </div>
@@ -1021,41 +1196,41 @@
         <div class="card-panel">
           <h2 class="section-title" data-i18n="cia_title">Animal Intelligence Center</h2>
           <p class="section-subtitle" data-i18n="cia_subtitle">
-            Monitoring, community participation, and data analysis system for animal welfare in the
-            field, structured to record findings with verifiable evidence.
+            Monitoring, field scouting, station network telemetry, and community participation system
+            structured to record findings with verifiable evidence.
           </p>
 
           <div class="cia-grid">
             <article class="cia-card alert-accent">
               <div>
-                <span class="cia-badge" data-i18n="cia_m1_badge">Module 1 · Alerts</span>
+                <span class="cia-badge" data-i18n="cia_m1_badge">Module 1 · Field Scouting</span>
                 <div class="cia-val">0</div>
-                <h3 data-i18n="cia_m1_title">Alerts</h3>
+                <h3 data-i18n="cia_m1_title">Verified Diagnostics</h3>
               </div>
               <p data-i18n="cia_m1_desc">
-                Early warnings on priority cases of abandonment, vulnerability, or street hazards.
+                Evaluated parks and points (SCT-ID) with "before" photographic proof and criteria scoring.
               </p>
             </article>
 
             <article class="cia-card">
               <div>
-                <span class="cia-badge" data-i18n="cia_m2_badge">Module 2 · Trends</span>
+                <span class="cia-badge" data-i18n="cia_m2_badge">Module 2 · Station Network</span>
                 <div class="cia-val">0</div>
-                <h3 data-i18n="cia_m2_title">Trends</h3>
+                <h3 data-i18n="cia_m2_title">Active Stations</h3>
               </div>
               <p data-i18n="cia_m2_desc">
-                Recurring patterns, higher-incidence zones, and report evolution over time.
+                Numbered weather-shielded park stations (EST-ID) with dynamic QR tracking and community stewards.
               </p>
             </article>
 
             <article class="cia-card crisis-accent">
               <div>
-                <span class="cia-badge" data-i18n="cia_m3_badge">Module 3 · Crisis</span>
+                <span class="cia-badge" data-i18n="cia_m3_badge">Module 3 · Priority Relief</span>
                 <div class="cia-val">0</div>
-                <h3 data-i18n="cia_m3_title">Crisis</h3>
+                <h3 data-i18n="cia_m3_title">Urgent Interventions</h3>
               </div>
               <p data-i18n="cia_m3_desc">
-                Critical situations or collective emergencies requiring urgent coordination and tracking.
+                Critical health, feeding, or emergency cases prioritized at the top of our funding cascade.
               </p>
             </article>
 
@@ -1063,10 +1238,10 @@
               <div>
                 <span class="cia-badge" data-i18n="cia_m4_badge">Module 4 · Observatory</span>
                 <div class="cia-val">0</div>
-                <h3 data-i18n="cia_m4_title">Citizen Reports</h3>
+                <h3 data-i18n="cia_m4_title">Citizen &amp; QR Reports</h3>
               </div>
               <p data-i18n="cia_m4_desc">
-                Community-submitted records with location, date, and visual proof for validation.
+                Community and QR-scan records with location, date, and visual proof for validation.
               </p>
             </article>
 
@@ -1077,17 +1252,16 @@
                 <h3 data-i18n="cia_m5_title">Analytics</h3>
               </div>
               <p data-i18n="cia_m5_desc">
-                Consolidated indicators, location breakdowns, and open dashboards for decision-making.
+                Consolidated indicators, location breakdowns, and open dashboards for objective decision-making.
               </p>
             </article>
           </div>
 
           <div class="cia-observatory-bar">
             <div>
-              <h3 data-i18n="cia_obs_title">Citizen Animal Welfare Observatory</h3>
+              <h3 data-i18n="cia_obs_title">Citizen Animal Welfare Observatory &amp; QR Network</h3>
               <p data-i18n="cia_obs_desc">
-                Open channel to receive verifiable community reports and feed Data Life Foundation's
-                analytical dataset.
+                Open channel to report vulnerable populations, suggest parks for scouting, or log station status via QR.
               </p>
             </div>
             <div class="actions-row">
@@ -1103,10 +1277,10 @@
     <section id="transparencia">
       <div class="container">
         <div class="card-panel">
-          <h2 class="section-title" data-i18n="transp_title">Transparency &amp; Public Dashboard</h2>
+          <h2 class="section-title" data-i18n="transp_title">Transparency, Fund Allocation &amp; Public Dashboard</h2>
           <p class="section-subtitle" data-i18n="transp_subtitle">
-            Open visualization of consolidated indicators, tracking methodology, reports, and
-            verifiable records from Data Life Foundation.
+            Open visualization of consolidated indicators, dynamic fund distribution rules, priority cascade,
+            and verifiable records from Data Life Foundation.
           </p>
 
           <div class="dashboard-kpis">
@@ -1118,17 +1292,17 @@
             <div class="dash-kpi-card">
               <div class="dash-kpi-val">0</div>
               <div class="dash-kpi-label" data-i18n="kpi2_label">Beneficiaries</div>
-              <div class="dash-kpi-sub" data-i18n="kpi2_sub">People and animals reached</div>
+              <div class="dash-kpi-sub" data-i18n="kpi2_sub">Animals &amp; people reached</div>
             </div>
             <div class="dash-kpi-card">
               <div class="dash-kpi-val">0</div>
               <div class="dash-kpi-label" data-i18n="kpi3_label">Evidence items</div>
-              <div class="dash-kpi-sub" data-i18n="kpi3_sub">Published records and proofs</div>
+              <div class="dash-kpi-sub" data-i18n="kpi3_sub">Before/after proofs &amp; receipts</div>
             </div>
             <div class="dash-kpi-card">
               <div class="dash-kpi-val">0</div>
-              <div class="dash-kpi-label" data-i18n="kpi4_label">Initiatives</div>
-              <div class="dash-kpi-sub" data-i18n="kpi4_sub">Planned and seasonal programs</div>
+              <div class="dash-kpi-label" data-i18n="kpi4_label">Field stations</div>
+              <div class="dash-kpi-sub" data-i18n="kpi4_sub">Numbered QR park network</div>
             </div>
             <div class="dash-kpi-card">
               <div class="dash-kpi-val">0</div>
@@ -1139,6 +1313,97 @@
               <div class="dash-kpi-val">0</div>
               <div class="dash-kpi-label" data-i18n="kpi6_label">Social impact</div>
               <div class="dash-kpi-sub" data-i18n="kpi6_sub">Community interventions</div>
+            </div>
+          </div>
+
+          <!-- TABLA DE DISTRIBUCIÓN VIGENTE Y SELECTOR DE APORTE DIRIGIDO (POL-FIN-001) -->
+          <div class="allocation-box" id="distribucion-fondos">
+            <div class="allocation-header">
+              <div>
+                <h3 data-i18n="alloc_title">Dynamic Fund Allocation &amp; Priority Cascade (POL-FIN-001)</h3>
+                <p style="font-size: 0.92rem; color: var(--muted); margin-top: 4px;" data-i18n="alloc_subtitle">
+                  Undesignated contributions follow the active percentage table below. If a project reaches 100% of its cycle budget, surplus funds cascade automatically in priority order.
+                </p>
+              </div>
+              <span class="version-pill" data-i18n="alloc_version">Active Table: TABLA-2026-V1</span>
+            </div>
+
+            <div class="allocation-bar-visual" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+
+            <div class="allocation-grid">
+              <div class="alloc-item">
+                <div class="alloc-top">
+                  <span class="alloc-pct">45%</span>
+                  <span class="alloc-prio" data-i18n="prio_2">2nd Priority · Field</span>
+                </div>
+                <h4 data-i18n="al_prj1_t">PRJ-01 · The Park is My Home</h4>
+                <p data-i18n="al_prj1_d">Weather-shielded stations, QR signage, initial supplies, and park maintenance.</p>
+              </div>
+
+              <div class="alloc-item">
+                <div class="alloc-top">
+                  <span class="alloc-pct">25%</span>
+                  <span class="alloc-prio" data-i18n="prio_1">1st Priority · Vital Relief</span>
+                </div>
+                <h4 data-i18n="al_prj2_t">PRJ-02 · Immediate Relief &amp; Health</h4>
+                <p data-i18n="al_prj2_d">Urgent veterinary triage, targeted sterilizations, and critical street feeding.</p>
+              </div>
+
+              <div class="alloc-item">
+                <div class="alloc-top">
+                  <span class="alloc-pct">20%</span>
+                  <span class="alloc-prio" data-i18n="prio_3">3rd Priority · Scale</span>
+                </div>
+                <h4 data-i18n="al_prj3_t">PRJ-03 · Circular Economy &amp; Scale</h4>
+                <p data-i18n="al_prj3_d">Reserve fund for local pet food production line and self-sustaining capacity.</p>
+              </div>
+
+              <div class="alloc-item">
+                <div class="alloc-top">
+                  <span class="alloc-pct">10%</span>
+                  <span class="alloc-prio" data-i18n="prio_4">4th Priority · Tech &amp; Edu</span>
+                </div>
+                <h4 data-i18n="al_prj4_t">PRJ-04 · Education, Data &amp; Digital</h4>
+                <p data-i18n="al_prj4_d">Open traceability infrastructure, scientific outreach, and educational content.</p>
+              </div>
+            </div>
+
+            <!-- Selector clickeable opcional junto al flujo de donación -->
+            <div class="directed-donation-panel">
+              <div class="directed-toggle-row">
+                <div>
+                  <strong data-i18n="dir_prompt_title">Want to direct 100% of your contribution to a specific project?</strong>
+                  <p style="font-size: 0.88rem; color: var(--muted);" data-i18n="dir_prompt_desc">
+                    By default, general contributions follow the active percentage table above. You can optionally lock 100% of your support to one project.
+                  </p>
+                </div>
+                <div class="actions-row">
+                  <a class="btn btn-primary btn-sm" id="btn-donate-default" href="https://wa.me/573126500728" target="_blank" rel="noopener" data-i18n="btn_donate_default">Support under default table</a>
+                  <button type="button" class="btn btn-secondary btn-sm" id="toggle-directed-btn" data-i18n="btn_toggle_directed">🎯 Choose a specific project</button>
+                </div>
+              </div>
+
+              <div id="directed-controls" class="directed-controls" hidden>
+                <div>
+                  <label for="select-directed-project" style="display:block; font-size:0.82rem; font-weight:700; color:var(--muted); margin-bottom:6px;" data-i18n="lbl_select_project">Select target project (100% net allocation)</label>
+                  <select id="select-directed-project">
+                    <option value="PRJ-01" data-i18n="opt_dir_prj1">PRJ-01 · The Park is My Home (Park Stations)</option>
+                    <option value="PRJ-02" data-i18n="opt_dir_prj2">PRJ-02 · Immediate Relief &amp; Health</option>
+                    <option value="PRJ-03" data-i18n="opt_dir_prj3">PRJ-03 · Circular-Economy Pet Food Engine</option>
+                    <option value="PRJ-04" data-i18n="opt_dir_prj4">PRJ-04 · Education, Data &amp; Digital Ecosystem</option>
+                    <option value="PRJ-VET" data-i18n="opt_dir_vet">Flagship · Veterinary Emergency Center for All</option>
+                    <option value="PRJ-HOL" data-i18n="opt_dir_hol">Seasonal · Happy Holiday (Children in Need)</option>
+                  </select>
+                </div>
+                <div>
+                  <a class="btn btn-primary" id="btn-donate-directed" href="https://wa.me/573126500728" target="_blank" rel="noopener" data-i18n="btn_confirm_directed">Direct 100% to selected project →</a>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -1158,13 +1423,13 @@
             <article class="transp-item">
               <h3 data-i18n="tp3_title">Evidence</h3>
               <p data-i18n="tp3_desc">
-                Supporting documents, records, and photographic logs linked directly to each reported outcome.
+                Supporting accounting receipts, records, and before/after photographic logs linked to each outcome.
               </p>
             </article>
             <article class="transp-item">
               <h3 data-i18n="tp4_title">Methodology</h3>
               <p data-i18n="tp4_desc">
-                End-to-end traceability from initial diagnosis to final impact validation, while protecting personal data.
+                End-to-end traceability from initial scouting to final impact validation, while protecting personal data.
               </p>
             </article>
           </div>
@@ -1179,8 +1444,8 @@
             </div>
             <h3 data-i18n="dash_box_title">Public tracking dashboard</h3>
             <p data-i18n="dash_box_desc">
-              Consolidated view to explore time series, breakdown by category, and execution status
-              once initial operational records are published.
+              Consolidated view to explore time series, allocation versions (TABLA-2026-V1), station logs,
+              and execution status once initial operational records are published.
             </p>
           </div>
         </div>
@@ -1194,7 +1459,7 @@
           <h2 class="section-title" data-i18n="proj_title">Projects — What are we actually doing?</h2>
           <p class="section-subtitle" data-i18n="proj_subtitle">
             Explore social and environmental initiatives driven by Data Life Foundation. Each project
-            includes goals, evidence, indicators, and public tracking.
+            includes goals, priority rank, evidence, indicators, and public tracking.
           </p>
 
           <div class="catalog-controls">
@@ -1289,13 +1554,13 @@
 
             <h4 style="margin-bottom: 10px;" data-i18n="det_timeline_h">Progress &amp; Timeline</h4>
             <div class="timeline-flow">
-              <span class="timeline-step" data-i18n="tl_1">Diagnosis</span>
+              <span class="timeline-step" data-i18n="tl_1">Scouting &amp; "before" proof</span>
               <span class="timeline-arrow">↓</span>
-              <span class="timeline-step" data-i18n="tl_2">Preparation &amp; validation</span>
+              <span class="timeline-step" data-i18n="tl_2">Criteria validation</span>
               <span class="timeline-arrow">↓</span>
               <span class="timeline-step" data-i18n="tl_3">Execution</span>
               <span class="timeline-arrow">↓</span>
-              <span class="timeline-step" data-i18n="tl_4">Monitoring &amp; cycle</span>
+              <span class="timeline-step" data-i18n="tl_4">QR &amp; field monitoring</span>
               <span class="timeline-arrow">↓</span>
               <span class="timeline-step" data-i18n="tl_5">Closure &amp; evaluation</span>
             </div>
@@ -1305,7 +1570,7 @@
                 <h4 data-i18n="det_ev_h">1. Gallery &amp; Evidence</h4>
                 <p id="det-evidencias-desc"></p>
                 <div class="evidence-tags">
-                  <span class="tag" data-i18n="tag_photos">Field photos</span>
+                  <span class="tag" data-i18n="tag_photos">Before/after photos</span>
                   <span class="tag" data-i18n="tag_videos">Videos</span>
                   <span class="tag" data-i18n="tag_visuals">Visual logs</span>
                 </div>
@@ -1315,7 +1580,7 @@
                 <h4 data-i18n="det_docs_h">2. Documents &amp; Records</h4>
                 <p id="det-trazabilidad-desc"></p>
                 <ul class="doc-list">
-                  <li data-i18n="doc_1">Delivery &amp; follow-up records</li>
+                  <li data-i18n="doc_1">Accounting receipts &amp; delivery logs</li>
                   <li data-i18n="doc_2">Technical &amp; progress reports</li>
                   <li data-i18n="doc_3">Verifiable supporting documents</li>
                 </ul>
@@ -1342,7 +1607,7 @@
                   </div>
                   <div class="kpi-box">
                     <div class="kpi-num" id="det-aliados">0</div>
-                    <div class="kpi-txt" data-i18n="m_all">Partners</div>
+                    <div class="kpi-txt" data-i18n="m_all">Stewards/Partners</div>
                   </div>
                 </div>
               </div>
@@ -1394,8 +1659,8 @@
         <div class="card-panel">
           <h2 class="section-title" data-i18n="pol_title">Site Policies &amp; Data Governance</h2>
           <p class="section-subtitle" data-i18n="pol_subtitle">
-            Clear standards on public books, personal data protection (Colombian Law 1581 of 2012),
-            response timelines, citizen report validation, local storage, and web analytics.
+            Clear standards on public books, dynamic fund allocation (POL-FIN-001), personal data protection
+            (Colombian Law 1581 of 2012), response timelines, citizen report validation, and web analytics.
           </p>
 
           <div class="policies-grid">
@@ -1415,13 +1680,33 @@
               </div>
             </article>
 
-            <!-- 2. Citizen Reports -->
+            <!-- 2. Dynamic Allocation Policy POL-FIN-001 -->
             <article class="policy-card">
               <div>
-                <h3 data-i18n="pol3_title">2. Citizen Reports &amp; Evidence Validation</h3>
+                <h3 data-i18n="pol6_title">2. Dynamic Fund Allocation &amp; Priority Cascade (POL-FIN-001)</h3>
+                <p data-i18n="pol6_p1">
+                  When a donor does not select a specific project, Data Life Foundation exercises
+                  exclusive authority to allocate those funds according to the active percentage
+                  table at the time of receipt. Allocation percentages may be updated over time
+                  based on verified field priorities, applying strictly to subsequent contributions
+                  while honoring historical tables.
+                </p>
+                <p data-i18n="pol6_p2">
+                  Contributions directed to a specific project are allocated 100% net to that
+                  project. When any project reaches 100% of its cycle budget, excess general funds
+                  automatically cascade to the next active priority project with full audit trail.
+                </p>
+              </div>
+            </article>
+
+            <!-- 3. Citizen Reports -->
+            <article class="policy-card">
+              <div>
+                <h3 data-i18n="pol3_title">3. Citizen Reports, Field Scouting &amp; Evidence Validation</h3>
                 <p data-i18n="pol3_p1">
-                  Citizen reports feed our territorial diagnosis and analytics once validated with
-                  location, date, and verifiable evidence.
+                  Citizen reports and field scouting diagnostics feed our territorial analytics once
+                  validated with location, date, and verifiable before/after evidence. Sensitive
+                  colony coordinates are generalized publicly when required for animal safety.
                 </p>
                 <p data-i18n="pol3_p2">
                   Submitting a digital report does not trigger automatic immediate dispatch or
@@ -1430,10 +1715,10 @@
               </div>
             </article>
 
-            <!-- 3. Cookies, Local Storage & Web Analytics -->
+            <!-- 4. Cookies, Local Storage & Web Analytics -->
             <article class="policy-card">
               <div>
-                <h3 data-i18n="pol4_title">3. Cookies, Local Storage &amp; Web Analytics</h3>
+                <h3 data-i18n="pol4_title">4. Cookies, Local Storage &amp; Web Analytics</h3>
                 <p data-i18n="pol4_p1">
                   This site uses browser local storage (localStorage) strictly to remember your
                   preferred language (EN / ES) across visits.
@@ -1446,10 +1731,10 @@
               </div>
             </article>
 
-            <!-- 4. Terms & Demos -->
+            <!-- 5. Terms & Demos -->
             <article class="policy-card">
               <div>
-                <h3 data-i18n="pol5_title">4. Terms of Use &amp; Prototypes (Demos)</h3>
+                <h3 data-i18n="pol5_title">5. Terms of Use &amp; Prototypes (Demos)</h3>
                 <p data-i18n="pol5_p1">
                   This portal is provided for informational, educational, and public transparency
                   purposes. Prototypes (Demos) are evolving models and do not constitute binding
@@ -1462,10 +1747,10 @@
               </div>
             </article>
 
-            <!-- 5. Habeas Data, Response Timelines & Direct ARCO Action Buttons -->
+            <!-- 6. Habeas Data, Response Timelines & Direct ARCO Action Buttons -->
             <article class="policy-card policy-wide">
               <div>
-                <h3 data-i18n="pol2_title">5. Privacy, Response Timelines &amp; Personal Data Rights (Colombian Law 1581 of 2012)</h3>
+                <h3 data-i18n="pol2_title">6. Privacy, Response Timelines &amp; Personal Data Rights (Colombian Law 1581 of 2012)</h3>
                 <p data-i18n="pol2_p1">
                   Personal data shared through our channels is processed strictly for inquiries,
                   volunteering, partnerships, and report follow-up, applying data minimization and
@@ -1561,77 +1846,106 @@
         nav_demos: "Demos",
         nav_policies: "Site Policies",
         nav_contact: "Contact",
+        qr_btn_report: "Report station status",
+        qr_btn_support: "Support this network",
         hero_title: "Our books are public. Real impact you can verify.",
         hero_desc: "Data Life Foundation turns data, verifiable records, and community action into real impact for animal welfare, vulnerable communities, and the environment.",
         pillar1_title: "Who are we?",
         pillar1_desc: "An organization focused on measuring and documenting social, environmental, and animal welfare actions with methodological rigor.",
         pillar2_title: "How do we operate?",
-        pillar2_desc: "We connect territorial diagnosis, planned execution, evidence collection, and open publication of results.",
+        pillar2_desc: "We connect evidence-based field diagnosis, planned execution, photographic proof, and open publication of results.",
         pillar3_title: "Why trust us?",
-        pillar3_desc: "Every indicator is designed to be backed by verifiable records and document traceability—without inflated numbers or unsubstantiated promises.",
+        pillar3_desc: "Every indicator is backed by verifiable records, dynamic fund allocation rules, and document traceability—without inflated numbers or personalism.",
         btn_projects: "View Projects",
-        btn_transp: "View Transparency",
+        btn_transp: "Transparency & Fund Allocation",
         btn_cia: "Animal Intelligence Center",
         btn_start: "Quick Start & QR Hub 🔳",
         btn_playlists: "Stories & Playlists 🎬",
         how_title: "How do we operate?",
-        how_subtitle: "Our cycle connects field work with verifiable evidence and public access.",
-        step1_title: "We identify needs",
-        step1_desc: "We spot gaps in animal welfare, communities, and the local environment.",
-        step2_title: "We execute projects",
-        step2_desc: "We carry out planned, measurable interventions on the ground.",
-        step3_title: "We collect evidence",
-        step3_desc: "We log supporting documents, records, photos, and verifiable field data.",
+        how_subtitle: "Our cycle connects evidence-backed scouting with verifiable field execution and public access.",
+        step1_title: "Data-backed scouting",
+        step1_desc: "We verify real animal populations, micro-spaces, and community stewards with \"before\" evidence prior to acting.",
+        step2_title: "Prioritized execution",
+        step2_desc: "We deploy numbered field stations and targeted interventions strictly where objective criteria are met.",
+        step3_title: "Before & after evidence",
+        step3_desc: "We log accounting receipts, QR telemetry, and before/after visual proofs for every peso executed.",
         step4_title: "We analyze & publish",
-        step4_desc: "We evaluate metrics and open findings for public review.",
+        step4_desc: "We evaluate metrics, update priority tables if needed, and open findings for public review.",
         cia_title: "Animal Intelligence Center",
-        cia_subtitle: "Monitoring, community participation, and data analysis system for animal welfare in the field, structured to record findings with verifiable evidence.",
-        cia_m1_badge: "Module 1 · Alerts",
-        cia_m1_title: "Alerts",
-        cia_m1_desc: "Early warnings on priority cases of abandonment, vulnerability, or street hazards.",
-        cia_m2_badge: "Module 2 · Trends",
-        cia_m2_title: "Trends",
-        cia_m2_desc: "Recurring patterns, higher-incidence zones, and report evolution over time.",
-        cia_m3_badge: "Module 3 · Crisis",
-        cia_m3_title: "Crisis",
-        cia_m3_desc: "Critical situations or collective emergencies requiring urgent coordination and tracking.",
+        cia_subtitle: "Monitoring, field scouting, station network telemetry, and community participation system structured to record findings with verifiable evidence.",
+        cia_m1_badge: "Module 1 · Field Scouting",
+        cia_m1_title: "Verified Diagnostics",
+        cia_m1_desc: "Evaluated parks and points (SCT-ID) with \"before\" photographic proof and criteria scoring.",
+        cia_m2_badge: "Module 2 · Station Network",
+        cia_m2_title: "Active Stations",
+        cia_m2_desc: "Numbered weather-shielded park stations (EST-ID) with dynamic QR tracking and community stewards.",
+        cia_m3_badge: "Module 3 · Priority Relief",
+        cia_m3_title: "Urgent Interventions",
+        cia_m3_desc: "Critical health, feeding, or emergency cases prioritized at the top of our funding cascade.",
         cia_m4_badge: "Module 4 · Observatory",
-        cia_m4_title: "Citizen Reports",
-        cia_m4_desc: "Community-submitted records with location, date, and visual proof for validation.",
+        cia_m4_title: "Citizen & QR Reports",
+        cia_m4_desc: "Community and QR-scan records with location, date, and visual proof for validation.",
         cia_m5_badge: "Module 5 · Analytics",
         cia_m5_title: "Analytics",
-        cia_m5_desc: "Consolidated indicators, location breakdowns, and open dashboards for decision-making.",
-        cia_obs_title: "Citizen Animal Welfare Observatory",
-        cia_obs_desc: "Open channel to receive verifiable community reports and feed Data Life Foundation's analytical dataset.",
+        cia_m5_desc: "Consolidated indicators, location breakdowns, and open dashboards for objective decision-making.",
+        cia_obs_title: "Citizen Animal Welfare Observatory & QR Network",
+        cia_obs_desc: "Open channel to report vulnerable populations, suggest parks for scouting, or log station status via QR.",
         cia_obs_btn: "Submit citizen report",
-        wa_report_msg: "Hello Data Life Foundation, I want to share a citizen report or inquiry.",
+        wa_report_msg: "Hello Data Life Foundation, I want to share a citizen report or park observation.",
         wa_contact_msg: "Hello Data Life Foundation, I reached out from datalifefoundation.org.",
-        transp_title: "Transparency & Public Dashboard",
-        transp_subtitle: "Open visualization of consolidated indicators, tracking methodology, reports, and verifiable records from Data Life Foundation.",
+        transp_title: "Transparency, Fund Allocation & Public Dashboard",
+        transp_subtitle: "Open visualization of consolidated indicators, dynamic fund distribution rules, priority cascade, and verifiable records from Data Life Foundation.",
         kpi1_label: "Active projects",
         kpi1_sub: "Under verified execution",
         kpi2_label: "Beneficiaries",
-        kpi2_sub: "People and animals reached",
+        kpi2_sub: "Animals & people reached",
         kpi3_label: "Evidence items",
-        kpi3_sub: "Published records and proofs",
-        kpi4_label: "Initiatives",
-        kpi4_sub: "Planned and seasonal programs",
+        kpi3_sub: "Before/after proofs & receipts",
+        kpi4_label: "Field stations",
+        kpi4_sub: "Numbered QR park network",
         kpi5_label: "Environmental impact",
         kpi5_sub: "Conservation & habitat actions",
         kpi6_label: "Social impact",
         kpi6_sub: "Community interventions",
+        alloc_title: "Dynamic Fund Allocation & Priority Cascade (POL-FIN-001)",
+        alloc_subtitle: "Undesignated contributions follow the active percentage table below. If a project reaches 100% of its cycle budget, surplus funds cascade automatically in priority order.",
+        alloc_version: "Active Table: TABLA-2026-V1",
+        prio_1: "1st Priority · Vital Relief",
+        prio_2: "2nd Priority · Field",
+        prio_3: "3rd Priority · Scale",
+        prio_4: "4th Priority · Tech & Edu",
+        al_prj1_t: "PRJ-01 · The Park is My Home",
+        al_prj1_d: "Weather-shielded stations, QR signage, initial supplies, and park maintenance.",
+        al_prj2_t: "PRJ-02 · Immediate Relief & Health",
+        al_prj2_d: "Urgent veterinary triage, targeted sterilizations, and critical street feeding.",
+        al_prj3_t: "PRJ-03 · Circular Economy & Scale",
+        al_prj3_d: "Reserve fund for local pet food production line and self-sustaining capacity.",
+        al_prj4_t: "PRJ-04 · Education, Data & Digital",
+        al_prj4_d: "Open traceability infrastructure, scientific outreach, and educational content.",
+        dir_prompt_title: "Want to direct 100% of your contribution to a specific project?",
+        dir_prompt_desc: "By default, general contributions follow the active percentage table above. You can optionally lock 100% of your support to one project.",
+        btn_donate_default: "Support under default table",
+        btn_toggle_directed: "🎯 Choose a specific project",
+        lbl_select_project: "Select target project (100% net allocation)",
+        opt_dir_prj1: "PRJ-01 · The Park is My Home (Park Stations)",
+        opt_dir_prj2: "PRJ-02 · Immediate Relief & Health",
+        opt_dir_prj3: "PRJ-03 · Circular-Economy Pet Food Engine",
+        opt_dir_prj4: "PRJ-04 · Education, Data & Digital Ecosystem",
+        opt_dir_vet: "Flagship · Veterinary Emergency Center for All",
+        opt_dir_hol: "Seasonal · Happy Holiday (Children in Need)",
+        btn_confirm_directed: "Direct 100% to selected project →",
         tp1_title: "Indicators",
         tp1_desc: "Standardized metrics by project and track, updated as field records are validated.",
         tp2_title: "Reports",
         tp2_desc: "Periodic progress, execution, and closure reports open to partners and the public.",
         tp3_title: "Evidence",
-        tp3_desc: "Supporting documents, records, and photographic logs linked directly to each reported outcome.",
+        tp3_desc: "Supporting accounting receipts, records, and before/after photographic logs linked to each outcome.",
         tp4_title: "Methodology",
-        tp4_desc: "End-to-end traceability from initial diagnosis to final impact validation, while protecting personal data.",
+        tp4_desc: "End-to-end traceability from initial scouting to final impact validation, while protecting personal data.",
         dash_box_title: "Public tracking dashboard",
-        dash_box_desc: "Consolidated view to explore time series, breakdown by category, and execution status once initial operational records are published.",
+        dash_box_desc: "Consolidated view to explore time series, allocation versions (TABLA-2026-V1), station logs, and execution status once initial operational records are published.",
         proj_title: "Projects — What are we actually doing?",
-        proj_subtitle: "Explore social and environmental initiatives driven by Data Life Foundation. Each project includes goals, evidence, indicators, and public tracking.",
+        proj_subtitle: "Explore social and environmental initiatives driven by Data Life Foundation. Each project includes goals, priority rank, evidence, indicators, and public tracking.",
         q_active: "Active",
         q_finished: "Completed",
         q_all: "All",
@@ -1658,6 +1972,7 @@
         card_evidence: "Evidence:",
         card_date: "Date:",
         card_btn: "View details",
+        card_direct_btn: "🎯 Direct support",
         empty_projects: "No projects match the selected filters.",
         det_close: "Close details",
         det_problem_h: "Detected problem",
@@ -1665,17 +1980,17 @@
         det_scope_h: "Scope",
         det_expected_h: "Expected outcomes",
         det_timeline_h: "Progress & Timeline",
-        tl_1: "Diagnosis",
-        tl_2: "Preparation & validation",
+        tl_1: "Scouting & \"before\" proof",
+        tl_2: "Criteria validation",
         tl_3: "Execution",
-        tl_4: "Monitoring & cycle",
+        tl_4: "QR & field monitoring",
         tl_5: "Closure & evaluation",
         det_ev_h: "1. Gallery & Evidence",
-        tag_photos: "Field photos",
+        tag_photos: "Before/after photos",
         tag_videos: "Videos",
         tag_visuals: "Visual logs",
         det_docs_h: "2. Documents & Records",
-        doc_1: "Delivery & follow-up records",
+        doc_1: "Accounting receipts & delivery logs",
         doc_2: "Technical & progress reports",
         doc_3: "Verifiable supporting documents",
         det_btn_docs: "View records",
@@ -1683,7 +1998,7 @@
         m_ben: "Beneficiaries",
         m_ev: "Evidence",
         m_act: "Activities",
-        m_all: "Partners",
+        m_all: "Stewards/Partners",
         det_imp_h: "Impact & Learnings",
         det_imp_pending: "Impact results and learnings will be published as project phases advance.",
         lbl_change: "What changed?",
@@ -1697,20 +2012,23 @@
         demo2_desc: "Downloadable resources with a community and partner non-profit focus.",
         demo_btn: "Open demo",
         pol_title: "Site Policies & Data Governance",
-        pol_subtitle: "Clear standards on public books, personal data protection (Colombian Law 1581 of 2012), response timelines, citizen report validation, local storage, and web analytics.",
+        pol_subtitle: "Clear standards on public books, dynamic fund allocation (POL-FIN-001), personal data protection (Colombian Law 1581 of 2012), response timelines, citizen report validation, and web analytics.",
         pol1_title: "1. Transparency, Public Books & Traceability",
         pol1_p1: "Our books are public. Every indicator is backed by document traceability and verifiable records—without inflated numbers or unsubstantiated promises.",
         pol1_p2: "Dashboards reflect only validated records as of the last update (showing zero or pending values prior to operational closure) and maintain strict accounting separation between mission funds and circular-economy self-sustaining lines.",
-        pol3_title: "2. Citizen Reports & Evidence Validation",
-        pol3_p1: "Citizen reports feed our territorial diagnosis and analytics once validated with location, date, and verifiable evidence.",
+        pol6_title: "2. Dynamic Fund Allocation & Priority Cascade (POL-FIN-001)",
+        pol6_p1: "When a donor does not select a specific project, Data Life Foundation exercises exclusive authority to allocate those funds according to the active percentage table at the time of receipt. Allocation percentages may be updated over time based on verified field priorities, applying strictly to subsequent contributions while honoring historical tables.",
+        pol6_p2: "Contributions directed to a specific project are allocated 100% net to that project. When any project reaches 100% of its cycle budget, excess general funds automatically cascade to the next active priority project with full audit trail.",
+        pol3_title: "3. Citizen Reports, Field Scouting & Evidence Validation",
+        pol3_p1: "Citizen reports and field scouting diagnostics feed our territorial analytics once validated with location, date, and verifiable before/after evidence. Sensitive colony coordinates are generalized publicly when required for animal safety.",
         pol3_p2: "Submitting a digital report does not trigger automatic immediate dispatch or replace competent authorities or emergency veterinary services during acute crises.",
-        pol4_title: "3. Cookies, Local Storage & Web Analytics",
+        pol4_title: "4. Cookies, Local Storage & Web Analytics",
         pol4_p1: "This site uses browser local storage (localStorage) strictly to remember your preferred language (EN / ES) across visits.",
         pol4_p2: "We may use aggregated web analytics and outreach pixels (such as GA4, Meta, or TikTok) solely to measure public reach and optimize awareness campaigns—never to sell, rent, or transfer personal records to third parties.",
-        pol5_title: "4. Terms of Use & Prototypes (Demos)",
+        pol5_title: "5. Terms of Use & Prototypes (Demos)",
         pol5_p1: "This portal is provided for informational, educational, and public transparency purposes. Prototypes (Demos) are evolving models and do not constitute binding commercial offers or clinical records.",
         pol5_p2: "Unauthorized scraping, content tampering, or misuse of Data Life Foundation's name or identity without express authorization is prohibited.",
-        pol2_title: "5. Privacy, Response Timelines & Personal Data Rights (Colombian Law 1581 of 2012)",
+        pol2_title: "6. Privacy, Response Timelines & Personal Data Rights (Colombian Law 1581 of 2012)",
         pol2_p1: "Personal data shared through our channels is processed strictly for inquiries, volunteering, partnerships, and report follow-up, applying data minimization and anonymization prior to any public release.",
         pol2_p2: "Under Colombian Law 1581 of 2012, access inquiries are addressed within up to 10 business days (extendable by up to 5 business days with prior notice) and update, rectification, or deletion claims within up to 15 business days (extendable by up to 8 business days with notice).",
         pol2_p3: "As a data subject, you can exercise your rights to Access (Know), Update, Rectify (correct), or Delete (Suppress) your records at any time using the direct protocol buttons below (routed to datalifefoundation@gmail.com):",
@@ -1724,7 +2042,7 @@
         arco_body_actualizar: "Hello Data Life Foundation,\n\nUnder personal data protection regulations (Law 1581 of 2012), I request to UPDATE my personal records.\n\n- Full name:\n- Channel where I shared my data:\n- Data to update:\n",
         arco_subj_rectificar: "[HABEAS DATA - RECTIFY DATA] Data Subject Request — Data Life Foundation",
         arco_body_rectificar: "Hello Data Life Foundation,\n\nUnder personal data protection regulations (Law 1581 of 2012), I request to RECTIFY (correct) inaccurate or incomplete personal data.\n\n- Full name:\n- Channel where I shared my data:\n- Correction details:\n",
-        arco_subj_suprimir: "[HABEAS DATA - DELETE DATA] Data Subject Request — Data Life Foundation",
+        arco_subj_suprimir: "[HABEAS DATA - SUPRIMIR DATOS] Data Subject Request — Data Life Foundation",
         arco_body_suprimir: "Hello Data Life Foundation,\n\nUnder personal data protection regulations (Law 1581 of 2012), I request the DELETION (SUPPRESSION) of my personal data from your records.\n\n- Full name:\n- Channel where I shared my data:\n- Observations:\n",
         contact_title: "Contact & institutional backing",
         contact_subtitle: "Formal identification of Data Life Foundation and channels for oversight and inquiries.",
@@ -1744,77 +2062,106 @@
         nav_demos: "Demos",
         nav_policies: "Políticas del Sitio",
         nav_contact: "Contacto",
+        qr_btn_report: "Reportar estado de estación",
+        qr_btn_support: "Apoyar esta red",
         hero_title: "Nuestras cuentas son públicas. Impacto real que puedes verificar.",
         hero_desc: "Fundación Data Life transforma datos, registros verificables y acción comunitaria en impacto real para el bienestar animal, las comunidades vulnerables y el medio ambiente.",
         pillar1_title: "¿Quiénes somos?",
         pillar1_desc: "Organización enfocada en medir y documentar acciones sociales, ambientales y de bienestar animal con rigor metodológico.",
         pillar2_title: "¿Cómo funcionamos?",
-        pillar2_desc: "Articulamos diagnóstico territorial, ejecución planificada, recolección de evidencias y publicación abierta de resultados.",
+        pillar2_desc: "Articulamos diagnóstico previo con evidencia en campo, ejecución planificada, soportes antes/después y publicación abierta.",
         pillar3_title: "¿Por qué confiar?",
-        pillar3_desc: "Cada indicador busca respaldarse con soportes verificables y trazabilidad documental, sin cifras infladas ni promesas sin respaldo.",
+        pillar3_desc: "Cada indicador se respalda con soportes contables, reglas dinámicas de asignación y trazabilidad documental, sin cifras infladas ni personalismos.",
         btn_projects: "Ver Proyectos",
-        btn_transp: "Ver Transparencia",
+        btn_transp: "Transparencia y Asignación",
         btn_cia: "Centro de Inteligencia Animal",
         btn_start: "Acceso Rápido y QR (/start) 🔳",
         btn_playlists: "Historias y Playlists 🎬",
         how_title: "¿Cómo funcionamos?",
-        how_subtitle: "Nuestro ciclo conecta el trabajo en territorio con evidencias y consulta pública.",
-        step1_title: "Identificamos necesidades",
-        step1_desc: "Detectamos brechas en bienestar animal, comunidades y entorno.",
-        step2_title: "Ejecutamos proyectos",
-        step2_desc: "Intervenimos en territorio con acciones planificadas y medibles.",
-        step3_title: "Recolectamos evidencias",
-        step3_desc: "Registramos soportes, actas, fotos y datos verificables en campo.",
-        step4_title: "Analizamos impacto y publicamos",
-        step4_desc: "Evaluamos métricas y abrimos los hallazgos a consulta pública.",
+        how_subtitle: "Nuestro ciclo conecta el scouting previo con datos con ejecución verificable y consulta pública.",
+        step1_title: "Scouting previo con datos",
+        step1_desc: "Verificamos poblaciones reales, micro-espacios y cuidadores comunitarios con pruebas del «antes» antes de intervenir.",
+        step2_title: "Ejecución priorizada",
+        step2_desc: "Instalamos estaciones numeradas en parques y ejecutamos acciones donde los criterios objetivos lo justifican.",
+        step3_title: "Evidencia antes y después",
+        step3_desc: "Registramos soportes contables, telemetría QR y pruebas visuales comparativas de cada peso invertido.",
+        step4_title: "Analizamos y publicamos",
+        step4_desc: "Evaluamos métricas, ajustamos tablas de prioridad según necesidad y abrimos los hallazgos a consulta pública.",
         cia_title: "Centro de Inteligencia Animal",
-        cia_subtitle: "Sistema de monitoreo, participación comunitaria y análisis de datos sobre bienestar animal en territorio, estructurado para registrar hallazgos con evidencia verificable.",
-        cia_m1_badge: "Módulo 1 · Alertas",
-        cia_m1_title: "Alertas",
-        cia_m1_desc: "Avisos tempranos sobre casos prioritarios de abandono, vulnerabilidad o riesgo en vía pública.",
-        cia_m2_badge: "Módulo 2 · Tendencias",
-        cia_m2_title: "Tendencias",
-        cia_m2_desc: "Comportamientos recurrentes, zonas de mayor incidencia y evolución temporal de reportes.",
-        cia_m3_badge: "Módulo 3 · Crisis",
-        cia_m3_title: "Crisis",
-        cia_m3_desc: "Situaciones críticas o de emergencia colectiva que demandan articulación y seguimiento urgente.",
+        cia_subtitle: "Sistema de monitoreo, scouting previo en campo, telemetría de red de estaciones y participación comunitaria con evidencia verificable.",
+        cia_m1_badge: "Módulo 1 · Scouting en Campo",
+        cia_m1_title: "Diagnósticos Verificados",
+        cia_m1_desc: "Parques y puntos evaluados (SCT-ID) con prueba fotográfica del «antes» y puntaje de criterios.",
+        cia_m2_badge: "Módulo 2 · Red de Estaciones",
+        cia_m2_title: "Estaciones Activas",
+        cia_m2_desc: "Estaciones numeradas e impermeabilizadas en parques (EST-ID) con QR dinámico y cuidadores locales.",
+        cia_m3_badge: "Módulo 3 · Alivio Prioritario",
+        cia_m3_title: "Atención Urgente",
+        cia_m3_desc: "Casos críticos de salud, alimentación o emergencia ubicados en el primer nivel de prelación financiera.",
         cia_m4_badge: "Módulo 4 · Observatorio",
-        cia_m4_title: "Reportes Ciudadanos",
-        cia_m4_desc: "Registros enviados por la comunidad con ubicación, fecha y respaldo visual para validación.",
+        cia_m4_title: "Reportes Ciudadanos y QR",
+        cia_m4_desc: "Registros enviados por la comunidad o mediante escaneo QR con ubicación, fecha y respaldo visual.",
         cia_m5_badge: "Módulo 5 · Analítica",
         cia_m5_title: "Analítica",
-        cia_m5_desc: "Indicadores consolidados, cruces territoriales y tableros abiertos para la toma de decisiones.",
-        cia_obs_title: "Observatorio Ciudadano de Bienestar Animal",
-        cia_obs_desc: "Canal abierto para recibir reportes comunitarios verificables y alimentar la base analítica de Fundación Data Life.",
+        cia_m5_desc: "Indicadores consolidados, cruces territoriales y tableros abiertos para decisiones objetivas.",
+        cia_obs_title: "Observatorio Ciudadano de Bienestar Animal y Red QR",
+        cia_obs_desc: "Canal abierto para reportar poblaciones vulnerables, sugerir parques para scouting o reportar el estado de una estación vía QR.",
         cia_obs_btn: "Enviar reporte ciudadano",
-        wa_report_msg: "Hola Fundación Data Life, quiero enviar un reporte ciudadano o consulta.",
+        wa_report_msg: "Hola Fundación Data Life, quiero enviar un reporte ciudadano o sugerencia de parque.",
         wa_contact_msg: "Hola Fundación Data Life, me comunico desde datalifefoundation.org.",
-        transp_title: "Transparencia y Dashboard Público",
-        transp_subtitle: "Visualización abierta de indicadores consolidados, metodología de seguimiento, reportes y soportes verificables de Fundación Data Life.",
+        transp_title: "Transparencia, Asignación de Fondos y Dashboard Público",
+        transp_subtitle: "Visualización abierta de indicadores consolidados, reglas dinámicas de distribución, cascada de prelación y soportes verificables de Fundación Data Life.",
         kpi1_label: "Proyectos activos",
         kpi1_sub: "En ejecución verificada",
         kpi2_label: "Beneficiarios",
-        kpi2_sub: "Personas y animales atendidos",
+        kpi2_sub: "Animales y personas atendidas",
         kpi3_label: "Evidencias",
-        kpi3_sub: "Registros y soportes publicados",
-        kpi4_label: "Iniciativas",
-        kpi4_sub: "Programas formulados y estacionales",
+        kpi3_sub: "Pruebas antes/después y soportes",
+        kpi4_label: "Estaciones en parque",
+        kpi4_sub: "Red numerada con QR dinámico",
         kpi5_label: "Impacto ambiental",
         kpi5_sub: "Acciones de conservación y entorno",
         kpi6_label: "Impacto social",
         kpi6_sub: "Intervenciones comunitarias",
+        alloc_title: "Asignación Dinámica de Fondos y Cascada de Prelación (POL-FIN-001)",
+        alloc_subtitle: "Los aportes generales sin proyecto específico siguen la tabla porcentual vigente. Si un proyecto cubre el 100% de su presupuesto del ciclo, el excedente fluye automáticamente según el orden de prioridad.",
+        alloc_version: "Tabla Vigente: TABLA-2026-V1",
+        prio_1: "1.ª Prelación · Vital",
+        prio_2: "2.ª Prelación · Campo",
+        prio_3: "3.ª Prelación · Escala",
+        prio_4: "4.ª Prelación · Tech y Edu",
+        al_prj1_t: "PRJ-01 · El Parque es mi Hogar",
+        al_prj1_d: "Estaciones impermeabilizadas en parques, placa QR, insumos iniciales y mantenimiento.",
+        al_prj2_t: "PRJ-02 · Alivio Inmediato y Salud",
+        al_prj2_d: "Urgencias veterinarias, esterilizaciones focalizadas y alimentación crítica en calle.",
+        al_prj3_t: "PRJ-03 · Economía Circular y Escala",
+        al_prj3_d: "Fondo de reserva para línea productiva de alimento animal y capacidad autosostenible.",
+        al_prj4_t: "PRJ-04 · Educación, Datos y Ecosistema",
+        al_prj4_d: "Infraestructura abierta de trazabilidad, divulgación científica y contenido educativo.",
+        dir_prompt_title: "¿Quieres dirigir el 100% de tu aporte a un proyecto en específico?",
+        dir_prompt_desc: "Por defecto, los aportes generales se distribuyen según la tabla porcentual vigente. Opcionalmente puedes destinar el 100% neto a un solo proyecto.",
+        btn_donate_default: "Aportar bajo tabla predeterminada",
+        btn_toggle_directed: "🎯 Elegir un proyecto específico",
+        lbl_select_project: "Selecciona el proyecto destino (asignación 100% neta)",
+        opt_dir_prj1: "PRJ-01 · El Parque es mi Hogar (Estaciones en Parques)",
+        opt_dir_prj2: "PRJ-02 · Alivio Inmediato y Salud",
+        opt_dir_prj3: "PRJ-03 · Fábrica de Alimento Animal (Economía Circular)",
+        opt_dir_prj4: "PRJ-04 · Educación, Datos y Ecosistema Digital",
+        opt_dir_vet: "Insignia · Centro de Urgencias Veterinarias para Todos",
+        opt_dir_hol: "Estacional · Navidad Feliz (Niñez Vulnerable)",
+        btn_confirm_directed: "Dirigir 100% al proyecto elegido →",
         tp1_title: "Indicadores",
         tp1_desc: "Métricas estandarizadas por proyecto y línea de acción, actualizadas conforme se validan los registros en campo.",
         tp2_title: "Reportes",
         tp2_desc: "Informes periódicos de avance, ejecución y cierre disponibles para consulta abierta de aliados y ciudadanía.",
         tp3_title: "Evidencias",
-        tp3_desc: "Soportes documentales, actas y registros fotográficos vinculados directamente a cada resultado reportado.",
+        tp3_desc: "Soportes contables, actas y registros fotográficos antes/después vinculados directamente a cada resultado.",
         tp4_title: "Metodología",
-        tp4_desc: "Trazabilidad de extremo a extremo desde el diagnóstico inicial hasta la validación final de impacto, protegiendo datos personales.",
+        tp4_desc: "Trazabilidad de extremo a extremo desde el scouting inicial hasta la validación final, protegiendo datos personales.",
         dash_box_title: "Dashboard público de seguimiento",
-        dash_box_desc: "Panel consolidado para explorar series de tiempo, distribución por categoría y estado de ejecución una vez se publiquen los primeros registros operativos.",
+        dash_box_desc: "Panel consolidado para explorar series de tiempo, versiones de tabla (TABLA-2026-V1), bitácora de estaciones y estado de ejecución una vez se publiquen los primeros registros.",
         proj_title: "Proyectos — ¿Qué están haciendo exactamente?",
-        proj_subtitle: "Explora las iniciativas sociales y ambientales impulsadas por Fundación Data Life. Cada proyecto incluye objetivos, evidencias, indicadores y seguimiento público.",
+        proj_subtitle: "Explora las iniciativas sociales y ambientales impulsadas por Fundación Data Life. Cada proyecto incluye objetivos, orden de prelación, evidencias e indicadores públicos.",
         q_active: "Activos",
         q_finished: "Finalizados",
         q_all: "Todos",
@@ -1841,6 +2188,7 @@
         card_evidence: "Evidencias:",
         card_date: "Fecha:",
         card_btn: "Ver detalles",
+        card_direct_btn: "🎯 Apoyar este proyecto",
         empty_projects: "No hay proyectos que coincidan con los filtros seleccionados.",
         det_close: "Cerrar detalle",
         det_problem_h: "Problema detectado",
@@ -1848,17 +2196,17 @@
         det_scope_h: "Alcance",
         det_expected_h: "Resultados esperados",
         det_timeline_h: "Progreso y Línea de tiempo",
-        tl_1: "Diagnóstico",
-        tl_2: "Preparación y validación",
+        tl_1: "Scouting y prueba «antes»",
+        tl_2: "Validación de criterios",
         tl_3: "Ejecución",
-        tl_4: "Seguimiento y ciclo",
+        tl_4: "Monitoreo QR y campo",
         tl_5: "Cierre y evaluación",
         det_ev_h: "1. Galería y Evidencias",
-        tag_photos: "Fotos de campo",
+        tag_photos: "Fotos antes/después",
         tag_videos: "Videos",
         tag_visuals: "Registros visuales",
         det_docs_h: "2. Documentos y Soportes",
-        doc_1: "Actas de entrega y seguimiento",
+        doc_1: "Soportes contables y actas de entrega",
         doc_2: "Informes técnicos y reportes",
         doc_3: "Soportes documentales verificables",
         det_btn_docs: "Ver soportes",
@@ -1866,7 +2214,7 @@
         m_ben: "Beneficiarios",
         m_ev: "Evidencias",
         m_act: "Actividades",
-        m_all: "Aliados",
+        m_all: "Cuidadores/Aliados",
         det_imp_h: "Impacto y Aprendizajes",
         det_imp_pending: "Los resultados de impacto y aprendizajes se publicarán a medida que avancen las fases del proyecto.",
         lbl_change: "¿Qué cambió?",
@@ -1880,20 +2228,23 @@
         demo2_desc: "Recursos descargables con enfoque comunitario y ESAL aliadas.",
         demo_btn: "Abrir demo",
         pol_title: "Políticas del Sitio y Gobernanza de Datos",
-        pol_subtitle: "Lineamientos claros sobre cuentas públicas, protección de datos personales (Ley 1581 de 2012), tiempos de respuesta, validación de reportes, almacenamiento local y analítica web.",
+        pol_subtitle: "Lineamientos claros sobre cuentas públicas, asignación dinámica de fondos (POL-FIN-001), protección de datos personales (Ley 1581 de 2012), tiempos de respuesta y analítica web.",
         pol1_title: "1. Transparencia, Cuentas Públicas y Trazabilidad",
         pol1_p1: "Nuestras cuentas son públicas. Cada indicador se respalda con trazabilidad documental y registros verificables, sin cifras infladas ni promesas sin sustento.",
         pol1_p2: "Los tableros muestran únicamente datos validados a la fecha de actualización (pudiendo reflejar valores en cero o en preparación antes del cierre operativo) y separan contablemente los recursos misionales de las líneas de autosostenibilidad y economía circular.",
-        pol3_title: "2. Reportes Ciudadanos y Validación de Evidencias",
-        pol3_p1: "Los reportes enviados al Observatorio alimentan nuestro diagnóstico territorial y analítica cuando cuentan con ubicación, fecha y respaldo verificable.",
+        pol6_title: "2. Asignación Dinámica de Fondos y Cascada de Prelación (POL-FIN-001)",
+        pol6_p1: "Cuando un aportante no selecciona un proyecto específico, delega expresamente en Fundación Data Life la facultad exclusiva de distribuir dichos recursos conforme a la tabla porcentual vigente al momento de la transacción. Los porcentajes pueden actualizarse periódicamente según las necesidades detectadas en campo, aplicándose únicamente a ingresos posteriores y respetando las tablas históricas.",
+        pol6_p2: "Los aportes dirigidos a un proyecto específico se destinan 100% netos a dicho proyecto. Cuando un proyecto alcance el 100% de su presupuesto del ciclo, el excedente general se reasigna automáticamente en cascada al siguiente proyecto prioritario con trazabilidad contable.",
+        pol3_title: "3. Reportes Ciudadanos, Scouting y Validación de Evidencias",
+        pol3_p1: "Los reportes enviados al Observatorio y los diagnósticos de scouting en campo alimentan nuestra analítica territorial cuando cuentan con ubicación, fecha y respaldo verificable antes/después. Las coordenadas exactas de colonias vulnerables se generalizan al público cuando sea necesario para su protección.",
         pol3_p2: "Un reporte digital no activa atención inmediata automática ni sustituye a las autoridades competentes o clínicas veterinarias de urgencia en emergencias críticas.",
-        pol4_title: "3. Cookies, Almacenamiento Local y Analítica Web",
+        pol4_title: "4. Cookies, Almacenamiento Local y Analítica Web",
         pol4_p1: "Este sitio utiliza almacenamiento local del navegador (localStorage) únicamente para recordar tu preferencia de idioma (ES / EN) entre visitas.",
         pol4_p2: "Podemos emplear herramientas de analítica web agregada y píxeles de difusión (como GA4, Meta o TikTok) exclusivamente para medir el alcance público y optimizar campañas de sensibilización, sin vender, alquilar ni ceder bases de datos a terceros.",
-        pol5_title: "4. Términos de Uso y Prototipos (Demos)",
+        pol5_title: "5. Términos de Uso y Prototipos (Demos)",
         pol5_p1: "Este portal es informativo, educativo y de consulta pública. Los prototipos (Demos) son modelos funcionales en evolución y no constituyen ofertas comerciales vinculantes ni historias clínicas.",
         pol5_p2: "Queda prohibido el scraping no autorizado, la alteración de contenidos o el uso del nombre o identidad de Fundación Data Life sin autorización expresa.",
-        pol2_title: "5. Privacidad, Tiempos de Respuesta y Derechos del Titular (Ley 1581 de 2012)",
+        pol2_title: "6. Privacidad, Tiempos de Respuesta y Derechos del Titular (Ley 1581 de 2012)",
         pol2_p1: "Tratamos los datos recibidos en nuestros canales únicamente para gestión de contacto, voluntariado, alianzas y seguimiento de reportes, aplicando minimización y anonimización antes de cualquier publicación abierta.",
         pol2_p2: "Conforme a la Ley 1581 de 2012, las consultas se atienden en un máximo de 10 días hábiles (ampliables hasta por 5 días hábiles más con aviso previo) y los reclamos de actualización, rectificación o supresión en un máximo de 15 días hábiles (ampliables hasta por 8 días hábiles más con aviso).",
         pol2_p3: "Como titular de tus datos personales, puedes ejercer en cualquier momento tus derechos de Conocer, Actualizar, Rectificar (corregir) o Suprimir (eliminar) tu información mediante estos botones directos (dirigidos a datalifefoundation@gmail.com):",
@@ -1922,138 +2273,101 @@
     const PROYECTOS_DATA = [
       {
         id: 1,
-        nombre_en: "🏅 Flagship Project · 🚨🐾 Veterinary Emergency Center for All",
-        nombre_es: "🏅 Proyecto Insignia · 🚨🐾 Centro de Urgencias Veterinarias para Todos",
-        foto: "https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=900&q=80",
+        code: "PRJ-01 · 2.ª Prelación (45%)",
+        nombre_en: "🏡🐾 The Park is My Home — Numbered QR Station Network",
+        nombre_es: "🏡🐾 El Parque es mi Hogar — Red de Estaciones Numeradas con QR",
+        foto: "https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=900&q=80",
         estado: "Activo",
-        estadoBadge_en: "🟢 Active",
-        estadoBadge_es: "🟢 Activo",
+        estadoBadge_en: "🟢 Active (Scouting Phase)",
+        estadoBadge_es: "🟢 Activo (Fase Scouting)",
         categoria: "Bienestar Animal",
         categoria_en: "Animal Welfare",
         categoria_es: "Bienestar Animal",
         ubicacion: "Barranquilla, Atlántico",
         ubicacion_en: "Barranquilla, Atlántico",
         ubicacion_es: "Barranquilla, Atlántico",
-        anio: "2027",
-        fecha_en: "January 27, 2027 – April 27, 2027 (Term: 3 months · Initial investment: $400,000,000 COP)",
-        fecha_es: "27 de enero de 2027 – 27 de abril de 2027 (Plazo: 3 meses · Inversión inicial: $400.000.000 COP)",
-        responsable_en: "Data Life Foundation · Animal Welfare Directorate",
-        responsable_es: "Fundación Data Life · Dirección de Bienestar Animal",
-        problema_en: "There is a wide gap in access to urgent veterinary care: public centers are scarce, distant, and do not operate as open emergency clinics for the general public, while private clinics require immediate liquidity that leaves thousands of working families—even those earning above minimum wage—without options when a dog or cat faces a sudden emergency.",
-        problema_es: "En la ciudad existe una profunda brecha en el acceso a atención veterinaria de urgencia: los centros públicos son escasos, están retirados y no operan como urgencias abiertas al público general, mientras las clínicas privadas exigen liquidez inmediata que deja sin salida a miles de familias trabajadoras —incluso quienes ganan más de un salario mínimo— cuando su perro o gato sufre una emergencia inesperada.",
-        objetivo_en: "Structure, equip, and launch within 3 months (starting January 27, 2027) an accessible, free/subsidized veterinary emergency and care system with an initial investment of $400,000,000 COP through a tiered Sisbén-style solidarity pass, preventing any animal from suffering or dying due to a family's lack of immediate liquidity.",
-        objetivo_es: "Estructurar, equipar y poner en marcha en un plazo de 3 meses (iniciando el 27 de enero de 2027) un sistema de urgencias y atención veterinaria accesible y gratuito/subsidiado con una inversión inicial de $400.000.000 COP mediante carnetización solidaria tipo Sisbén, evitando que ningún animal sufra o pierda la vida por falta de liquidez inmediata de su familia.",
-        alcance_en: "Initial 3-month execution starting January 27, 2027 with $400,000,000 COP in initial investment and district-wide coverage in Barranquilla via tiered socioeconomic passes (full fee waivers for vulnerable households and stray animals, and solidarity co-pays or a revolving fund for working families), coordinated with partner veterinary clinics and open monitoring.",
-        alcance_es: "Ejecución inicial de 3 meses a partir del 27 de enero de 2027 con una inversión inicial de $400.000.000 COP y cobertura distrital en Barranquilla mediante carnetización socioeconómica escalonada (gratuidad total para hogares vulnerables y animales en condición de calle, y copagos solidarios o fondo rotatorio para familias trabajadoras), articulado con clínicas veterinarias aliadas y monitoreo abierto.",
-        resultadosEsperados_en: "Launch within 3 months (January 27 to April 27, 2027) of the veterinary triage, stabilization, and emergency network with the $400,000,000 COP initial investment, achieving 100% peso-by-peso financial traceability on Data Life Foundation's public dashboards and a direct reduction in animal mortality from untreated emergencies.",
-        resultadosEsperados_es: "Puesta en operación en 3 meses (27 de enero al 27 de abril de 2027) de la red de triaje, estabilización y urgencias veterinarias con los $400.000.000 COP de inversión inicial, logrando trazabilidad financiera del 100% peso a peso en los tableros públicos de Fundación Data Life y reducción directa de la mortalidad animal por emergencias no atendidas.",
+        anio: "2026",
+        fecha_en: "Starting December 15, 2026 (Scouting SCT-BAQ-001+ → Pilot Stations EST-BAQ-001+)",
+        fecha_es: "Inicio 15 de diciembre de 2026 (Scouting SCT-BAQ-001+ → Estaciones Piloto EST-BAQ-001+)",
+        responsable_en: "Data Life Foundation · Field Operations & Community Stewards",
+        responsable_es: "Fundación Data Life · Operaciones de Campo y Cuidadores Comunitarios",
+        problema_en: "Urban stray dogs and cats in parks lack weather-protected feeding and hydration points, while spontaneous citizen feeding without structure often creates sanitation issues, material deterioration, or lack of data on real population needs.",
+        problema_es: "Los perros y gatos comunitarios en parques urbanos carecen de puntos dignos y protegidos del clima para agua y alimento, mientras que las iniciativas espontáneas sin estructura suelen deteriorarse o carecer de datos sobre las poblaciones reales.",
+        objetivo_en: "Deploy a recognizable, weather-shielded network of numbered park stations (EST-BAQ-XXX) strictly in parks validated beforehand via photographic \"before\" scouting (SCT-BAQ-XXX), integrating dynamic QR tracking and a community recognition wall honoring local stewards and allies rather than personalism.",
+        objetivo_es: "Desplegar una red reconocible e impermeabilizada de estaciones numeradas en parques (EST-BAQ-XXX) únicamente en puntos validados previamente mediante scouting fotográfico del «antes» (SCT-BAQ-XXX), integrando trazabilidad QR dinámica y un muro de reconocimiento dedicado a cuidadores comunitarios y aliados locales, sin personalismos.",
+        alcance_en: "Initial pilot in Barranquilla starting December 15, 2026: 15–20 minute data-backed scouting visits (scoring ≥19/25 on objective criteria), fabrication of weather-proofed stations with dynamic QR codes, non-personalist recognition plaques for park stewards/creators, and open before/after audit logs.",
+        alcance_es: "Piloto inicial en Barranquilla desde el 15 de diciembre de 2026: visitas de scouting dateado de 15–20 minutos (puntaje ≥19/25 bajo criterios objetivos), fabricación de estaciones impermeabilizadas con QR dinámico, placas de reconocimiento no personalistas para cuidadores/creadores y bitácora abierta antes/después.",
+        resultadosEsperados_en: "100% of stations installed only where need is proven with \"before\" visual evidence, measurable QR scan telemetry by park, active local community stewards per station, and transparent cost-per-station tracking.",
+        resultadosEsperados_es: "100% de estaciones instaladas únicamente donde la necesidad esté probada con evidencia visual del «antes», telemetría medible de escaneos QR por parque, cuidadores comunitarios activos por punto y trazabilidad abierta del costo por estación.",
         beneficiarios: 0,
         evidencias: 0,
         actividades: 0,
         aliados: 0,
-        evidenciasDesc_en: "Photographic logs, anonymized clinical records, and triage and stabilization documentation for every emergency treated under the program.",
-        evidenciasDesc_es: "Registro fotográfico, historias clínicas anonimizadas y soportes de triaje y estabilización de cada urgencia atendida bajo el programa.",
+        evidenciasDesc_en: "Comparative \"before vs. after\" photos of each micro-space (SCT-BAQ to EST-BAQ), material receipts, QR scan telemetry, and local steward logs.",
+        evidenciasDesc_es: "Fotografías comparativas «antes vs. después» de cada micro-espacio (SCT-BAQ a EST-BAQ), facturas de materiales, telemetría de escaneos QR y bitácora de cuidadores locales.",
         cambio: "Por definir",
         generado: "Por definir",
         aprendido: "Por definir",
-        metricasDesc_en: "Public tracking of the $400,000,000 COP initial investment, 3-month implementation timeline (from January 27, 2027), emergencies treated, enrolled animals, and partner clinics.",
-        metricasDesc_es: "Seguimiento público de la ejecución de los $400.000.000 COP de inversión inicial, cronograma de implementación a 3 meses (desde el 27 de enero de 2027), urgencias atendidas, animales carnetizados y clínicas aliadas.",
-        trazabilidadDesc_en: "Open audit of the $400,000,000 COP initial investment, budgets, agreements with veterinary clinics, triage logs, and verifiable impact reports on the Public Dashboard.",
-        trazabilidadDesc_es: "Auditoría abierta de la inversión inicial de $400.000.000 COP, presupuestos, convenios con clínicas veterinarias, actas de triaje y reportes de impacto verificables en el Dashboard Público.",
-        urlSoportes: "#transparencia"
+        metricasDesc_en: "Public tracking of scouted parks (SCT-ID), approved vs. discarded points, active stations (EST-ID), QR scans, and fabrication/maintenance costs.",
+        metricasDesc_es: "Seguimiento público de parques explorados (SCT-ID), puntos aprobados vs. descartados, estaciones activas (EST-ID), escaneos QR y costos de fabricación/mantenimiento.",
+        trazabilidadDesc_en: "Linked directly to TABLA-2026-V1 (45% default allocation) and directed contributions, with accounting receipts and non-personalist recognition logs.",
+        trazabilidadDesc_es: "Vinculado directamente a TABLA-2026-V1 (45% de asignación predeterminada) y aportes dirigidos, con soportes contables y registro de reconocimiento comunitario.",
+        urlSoportes: "#transparencia",
+        directCode: "PRJ-01"
       },
       {
         id: 2,
-        nombre_en: "Environment & Community",
-        nombre_es: "Entorno y Comunidad",
-        foto: "https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=900&q=80",
+        code: "PRJ-02 · 1.ª Prelación (25%)",
+        nombre_en: "🩺🍲 Immediate Relief, Street Nutrition & Targeted Health",
+        nombre_es: "🩺🍲 Alivio Inmediato, Nutrición en Calle y Salud Focalizada",
+        foto: "https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=900&q=80",
         estado: "Activo",
-        estadoBadge_en: "🟢 Active",
-        estadoBadge_es: "🟢 Activo",
-        categoria: "Comunidad",
-        categoria_en: "Community",
-        categoria_es: "Comunidad",
-        ubicacion: "Por definir",
-        ubicacion_en: "To be defined",
-        ubicacion_es: "Por definir",
-        anio: "Por definir",
-        fecha_en: "To be defined",
-        fecha_es: "Por definir",
-        responsable_en: "To be defined",
-        responsable_es: "Por definir",
-        problema_en: "To be defined",
-        problema_es: "Por definir",
-        objetivo_en: "To be defined",
-        objetivo_es: "Por definir",
-        alcance_en: "To be defined",
-        alcance_es: "Por definir",
-        resultadosEsperados_en: "To be defined",
-        resultadosEsperados_es: "Por definir",
+        estadoBadge_en: "🟢 Active (1st Priority)",
+        estadoBadge_es: "🟢 Activo (1.ª Prelación)",
+        categoria: "Bienestar Animal",
+        categoria_en: "Animal Welfare",
+        categoria_es: "Bienestar Animal",
+        ubicacion: "Barranquilla, Atlántico",
+        ubicacion_en: "Barranquilla, Atlántico",
+        ubicacion_es: "Barranquilla, Atlántico",
+        anio: "2026",
+        fecha_en: "Active from December 15, 2026 (1st Priority in Cascade POL-FIN-001)",
+        fecha_es: "Activo desde 15 de diciembre de 2026 (1.ª Prelación en Cascada POL-FIN-001)",
+        responsable_en: "Data Life Foundation · Priority Relief & Field Triage",
+        responsable_es: "Fundación Data Life · Alivio Prioritario y Triaje en Campo",
+        problema_en: "During field scouting and daily operations, acute cases of malnutrition, parasites, or urgent primary veterinary care appear immediately and cannot wait for long-term infrastructure cycles.",
+        problema_es: "Durante el scouting en campo y la operación diaria surgen casos agudos de desnutrición, parasitosis o atención veterinaria primaria urgente que no pueden esperar ciclos largos de infraestructura.",
+        objetivo_en: "Guarantee a ring-fenced rapid-response fund (1st priority in our cascade) for critical feeding, deworming, targeted sterilizations, and primary veterinary stabilization backed by receipts and case logs.",
+        objetivo_es: "Garantizar un fondo protegido de respuesta rápida (1.ª prelación en nuestra cascada) para alimentación crítica, desparasitación, esterilizaciones focalizadas y estabilización veterinaria primaria respaldada con facturas y actas.",
+        alcance_en: "Targeted field interventions in Barranquilla prioritized by objective severity, capped per cycle budget, and documented with before/after health logs and veterinary invoices.",
+        alcance_es: "Intervenciones focalizadas en Barranquilla priorizadas por severidad objetiva, acotadas al presupuesto del ciclo y documentadas con bitácora de evolución y facturas veterinarias.",
+        resultadosEsperados_en: "Immediate nutritional and clinical stabilization of priority street cases with 100% invoice traceability and zero unverified cash outlays.",
+        resultadosEsperados_es: "Estabilización nutricional y clínica inmediata de casos prioritarios en calle con 100% de trazabilidad mediante facturas y cero egresos sin soporte.",
         beneficiarios: 0,
         evidencias: 0,
         actividades: 0,
         aliados: 0,
-        evidenciasDesc_en: "Photographic and audiovisual log of community and environmental interventions.",
-        evidenciasDesc_es: "Registro fotográfico y audiovisual de intervenciones comunitarias y ambientales.",
+        evidenciasDesc_en: "Veterinary invoices, clinical discharge notes, anonymized case IDs, and before/after recovery photos.",
+        evidenciasDesc_es: "Facturas veterinarias, notas de atención clínica, IDs anonimizados de caso y fotos de evolución antes/después.",
         cambio: "Por definir",
         generado: "Por definir",
         aprendido: "Por definir",
-        metricasDesc_en: "Operational metrics and quantitative tracking associated with this initiative.",
-        metricasDesc_es: "Métricas operativas y seguimiento cuantitativo asociados a esta iniciativa.",
-        trazabilidadDesc_en: "Formal documentation and verifiable supporting records backing each indicator.",
-        trazabilidadDesc_es: "Documentación formal y soportes verificables que respaldan cada indicador.",
-        urlSoportes: "#contacto"
+        metricasDesc_en: "Animals stabilized, targeted sterilizations, critical rations delivered, and cycle budget execution under POL-FIN-001.",
+        metricasDesc_es: "Animales estabilizados, esterilizaciones focalizadas, raciones críticas entregadas y ejecución presupuestal por ciclo bajo POL-FIN-001.",
+        trazabilidadDesc_en: "Holds 1st priority in POL-FIN-001 (25% default allocation plus cascade overflow when higher-tier targets close).",
+        trazabilidadDesc_es: "Ocupa el 1.er lugar de prelación en POL-FIN-001 (25% de asignación predeterminada más excedentes por rebasamiento).",
+        urlSoportes: "#transparencia",
+        directCode: "PRJ-02"
       },
       {
         id: 3,
-        nombre_en: "Happy Holiday",
-        nombre_es: "Navidad Feliz",
-        foto: "https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=900&q=80",
-        estado: "Activo",
-        estadoBadge_en: "🟢 Active",
-        estadoBadge_es: "🟢 Activo",
-        categoria: "Navidad Feliz",
-        categoria_en: "Happy Holiday",
-        categoria_es: "Navidad Feliz",
-        ubicacion: "Por definir",
-        ubicacion_en: "To be defined",
-        ubicacion_es: "Por definir",
-        anio: "Por definir",
-        fecha_en: "To be defined",
-        fecha_es: "Por definir",
-        responsable_en: "To be defined",
-        responsable_es: "Por definir",
-        problema_en: "To be defined",
-        problema_es: "Por definir",
-        objetivo_en: "Seasonal initiative focused on unhoused children and children in need, prioritizing delivery of toys, clothing, and footwear.",
-        objetivo_es: "Iniciativa estacional enfocada en niños sin hogar y niñez en condición de necesidad, priorizando entrega de juguetes, ropa y calzado.",
-        alcance_en: "To be defined",
-        alcance_es: "Por definir",
-        resultadosEsperados_en: "To be defined",
-        resultadosEsperados_es: "Por definir",
-        beneficiarios: 0,
-        evidencias: 0,
-        actividades: 0,
-        aliados: 0,
-        evidenciasDesc_en: "Photographic and audiovisual log of deliveries and seasonal campaign activities.",
-        evidenciasDesc_es: "Registro fotográfico y audiovisual de entregas y actividades de la jornada estacional.",
-        cambio: "Por definir",
-        generado: "Por definir",
-        aprendido: "Por definir",
-        metricasDesc_en: "Operational metrics and quantitative tracking associated with this initiative.",
-        metricasDesc_es: "Métricas operativas y seguimiento cuantitativo asociados a esta iniciativa.",
-        trazabilidadDesc_en: "Formal documentation and verifiable supporting records backing each indicator.",
-        trazabilidadDesc_es: "Documentación formal y soportes verificables que respaldan cada indicador.",
-        urlSoportes: "#contacto"
-      },
-      {
-        id: 4,
+        code: "PRJ-03 · 3.ª Prelación (20%)",
         nombre_en: "⚙️♻️ Circular-Economy Pet Food Factory & Financial Engine",
         nombre_es: "⚙️♻️ Fábrica de Alimento Animal de Economía Circular y Músculo Financiero",
         foto: "https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&w=900&q=80",
         estado: "Activo",
-        estadoBadge_en: "🟢 Active",
-        estadoBadge_es: "🟢 Activo",
+        estadoBadge_en: "🟢 Active (Reserve & Pilot)",
+        estadoBadge_es: "🟢 Activo (Reserva y Piloto)",
         categoria: "Músculo financiero autosostenible",
         categoria_en: "Self-Sustaining Financial Engine",
         categoria_es: "Músculo financiero autosostenible",
@@ -2086,7 +2400,140 @@
         metricasDesc_es: "Seguimiento público por ciclos de semanas (con alertas tempranas en los primeros días) sobre la ejecución del presupuesto inicial de $10.000.000 COP, volumen producido, costos de materias primas locales, abastecimiento interno y ventas.",
         trazabilidadDesc_en: "Local purchase records, cycle cost and margin tracking, accounting separation from the foundation's mission funds, and open traceability reports.",
         trazabilidadDesc_es: "Soportes de compras locales, control de costos y márgenes por ciclo, separación contable respecto a los fondos misionales de la fundación y reportes abiertos de trazabilidad.",
-        urlSoportes: "#transparencia"
+        urlSoportes: "#transparencia",
+        directCode: "PRJ-03"
+      },
+      {
+        id: 4,
+        code: "PRJ-04 · 4.ª Prelación (10%)",
+        nombre_en: "📊🎬 Environmental Education, Open Data & Digital Ecosystem",
+        nombre_es: "📊🎬 Educación Ambiental, Datos Abiertos y Ecosistema Digital",
+        foto: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80",
+        estado: "Activo",
+        estadoBadge_en: "🟢 Active (Line 1 Engine)",
+        estadoBadge_es: "🟢 Activo (Motor Línea 1)",
+        categoria: "Educación",
+        categoria_en: "Education",
+        categoria_es: "Educación",
+        ubicacion: "Barranquilla, Atlántico",
+        ubicacion_en: "Barranquilla, Atlántico",
+        ubicacion_es: "Barranquilla, Atlántico",
+        anio: "2026",
+        fecha_en: "Active from December 2026 (Continuous educational & telemetry pipeline)",
+        fecha_es: "Activo desde diciembre de 2026 (Producción educativa y telemetría continua)",
+        responsable_en: "Data Life Foundation · Data Analytics & Scientific Outreach",
+        responsable_es: "Fundación Data Life · Analítica de Datos y Divulgación Científica",
+        problema_en: "Lack of accessible scientific education on urban fauna coexistence and opaque reporting in traditional charity models reduce citizen awareness and donor trust.",
+        problema_es: "La falta de educación científica accesible sobre convivencia con fauna urbana y la opacidad en modelos tradicionales de ayuda reducen la conciencia ciudadana y la confianza de los aportantes.",
+        objetivo_en: "Produce verified educational content (animal perspective storytelling, urban coexistence guides, and open data insights) while maintaining the public traceability portal, QR routing, and BigQuery analytics.",
+        objetivo_es: "Producir contenido educativo verificado (narrativa desde la perspectiva animal, guías de convivencia urbana y hallazgos basados en datos) mientras se sostiene el portal público de trazabilidad, enrutamiento QR y analítica.",
+        alcance_en: "Bilingual digital portal, dynamic QR hubs, structured educational series across TikTok/YouTube, and open data schemas linking field scouting with public dashboards.",
+        alcance_es: "Portal digital bilingüe, nodos QR dinámicos, series educativas estructuradas en TikTok/YouTube y esquemas abiertos que conectan el scouting en campo con los tableros públicos.",
+        resultadosEsperados_en: "High-retention educational reach, verifiable UTM/QR attribution, and 100% open governance documentation supporting Special Tax Regime (RTE) compliance.",
+        resultadosEsperados_es: "Alcance educativo de alta retención, atribución verificable por UTM/QR y documentación abierta de gobernanza que respalda la calificación al Régimen Tributario Especial (RTE).",
+        beneficiarios: 0,
+        evidencias: 0,
+        actividades: 0,
+        aliados: 0,
+        evidenciasDesc_en: "Published educational series, verified scientific data sources, open portal changelogs, and aggregated reach metrics.",
+        evidenciasDesc_es: "Series educativas publicadas, fuentes científicas verificadas, bitácoras de cambios del portal abierto y métricas agregadas de alcance.",
+        cambio: "Por definir",
+        generado: "Por definir",
+        aprendido: "Por definir",
+        metricasDesc_en: "Educational pieces published, 3-second retention benchmarks, QR scans converted to reports/support, and 10% default allocation execution.",
+        metricasDesc_es: "Piezas educativas publicadas, métricas de retención, escaneos QR convertidos en reportes/apoyo y ejecución del 10% asignado.",
+        trazabilidadDesc_en: "Receives 10% under TABLA-2026-V1 (4th priority in cascade) with cloud/domain expense receipts logged openly.",
+        trazabilidadDesc_es: "Recibe el 10% bajo TABLA-2026-V1 (4.ª prelación en cascada) con facturas de infraestructura digital registradas abiertamente.",
+        urlSoportes: "#transparencia",
+        directCode: "PRJ-04"
+      },
+      {
+        id: 5,
+        code: "PRJ-VET · Proyecto Insignia 2027",
+        nombre_en: "🏅 Flagship Project · 🚨🐾 Veterinary Emergency Center for All",
+        nombre_es: "🏅 Proyecto Insignia · 🚨🐾 Centro de Urgencias Veterinarias para Todos",
+        foto: "https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=900&q=80",
+        estado: "En preparación",
+        estadoBadge_en: "🟡 In preparation (2027)",
+        estadoBadge_es: "🟡 En preparación (2027)",
+        categoria: "Bienestar Animal",
+        categoria_en: "Animal Welfare",
+        categoria_es: "Bienestar Animal",
+        ubicacion: "Barranquilla, Atlántico",
+        ubicacion_en: "Barranquilla, Atlántico",
+        ubicacion_es: "Barranquilla, Atlántico",
+        anio: "2027",
+        fecha_en: "January 27, 2027 – April 27, 2027 (Term: 3 months · Target investment: $400,000,000 COP)",
+        fecha_es: "27 de enero de 2027 – 27 de abril de 2027 (Plazo: 3 meses · Inversión meta: $400.000.000 COP)",
+        responsable_en: "Data Life Foundation · Animal Welfare Directorate",
+        responsable_es: "Fundación Data Life · Dirección de Bienestar Animal",
+        problema_en: "There is a wide gap in access to urgent veterinary care: public centers are scarce, distant, and do not operate as open emergency clinics for the general public, while private clinics require immediate liquidity that leaves thousands of working families—even those earning above minimum wage—without options when a dog or cat faces a sudden emergency.",
+        problema_es: "En la ciudad existe una profunda brecha en el acceso a atención veterinaria de urgencia: los centros públicos son escasos, están retirados y no operan como urgencias abiertas al público general, mientras las clínicas privadas exigen liquidez inmediata que deja sin salida a miles de familias trabajadoras —incluso quienes ganan más de un salario mínimo— cuando su perro o gato sufre una emergencia inesperada.",
+        objetivo_en: "Structure, equip, and launch within 3 months (starting January 27, 2027) an accessible, free/subsidized veterinary emergency and care system with an initial investment of $400,000,000 COP through a tiered Sisbén-style solidarity pass, preventing any animal from suffering or dying due to a family's lack of immediate liquidity.",
+        objetivo_es: "Estructurar, equipar y poner en marcha en un plazo de 3 meses (iniciando el 27 de enero de 2027) un sistema de urgencias y atención veterinaria accesible y gratuito/subsidiado con una inversión inicial de $400.000.000 COP mediante carnetización solidaria tipo Sisbén, evitando que ningún animal sufra o pierda la vida por falta de liquidez inmediata de su familia.",
+        alcance_en: "Initial 3-month execution starting January 27, 2027 with $400,000,000 COP in target investment and district-wide coverage in Barranquilla via tiered socioeconomic passes (full fee waivers for vulnerable households and stray animals, and solidarity co-pays or a revolving fund for working families), coordinated with partner veterinary clinics and open monitoring.",
+        alcance_es: "Ejecución inicial de 3 meses a partir del 27 de enero de 2027 con una inversión meta de $400.000.000 COP y cobertura distrital en Barranquilla mediante carnetización socioeconómica escalonada (gratuidad total para hogares vulnerables y animales en condición de calle, y copagos solidarios o fondo rotatorio para familias trabajadoras), articulado con clínicas veterinarias aliadas y monitoreo abierto.",
+        resultadosEsperados_en: "Launch within 3 months (January 27 to April 27, 2027) of the veterinary triage, stabilization, and emergency network with the $400,000,000 COP investment, achieving 100% peso-by-peso financial traceability on Data Life Foundation's public dashboards and a direct reduction in animal mortality from untreated emergencies.",
+        resultadosEsperados_es: "Puesta en operación en 3 meses (27 de enero al 27 de abril de 2027) de la red de triaje, estabilización y urgencias veterinarias con los $400.000.000 COP de inversión, logrando trazabilidad financiera del 100% peso a peso en los tableros públicos de Fundación Data Life y reducción directa de la mortalidad animal por emergencias no atendidas.",
+        beneficiarios: 0,
+        evidencias: 0,
+        actividades: 0,
+        aliados: 0,
+        evidenciasDesc_en: "Photographic logs, anonymized clinical records, and triage and stabilization documentation for every emergency treated under the program.",
+        evidenciasDesc_es: "Registro fotográfico, historias clínicas anonimizadas y soportes de triaje y estabilización de cada urgencia atendida bajo el programa.",
+        cambio: "Por definir",
+        generado: "Por definir",
+        aprendido: "Por definir",
+        metricasDesc_en: "Public tracking of the $400,000,000 COP target investment, 3-month implementation timeline (from January 27, 2027), emergencies treated, enrolled animals, and partner clinics.",
+        metricasDesc_es: "Seguimiento público de la ejecución de los $400.000.000 COP de inversión meta, cronograma de implementación a 3 meses (desde el 27 de enero de 2027), urgencias atendidas, animales carnetizados y clínicas aliadas.",
+        trazabilidadDesc_en: "Open audit of directed contributions, grants, budgets, agreements with veterinary clinics, triage logs, and verifiable impact reports on the Public Dashboard.",
+        trazabilidadDesc_es: "Auditoría abierta de aportes dirigidos, subvenciones, presupuestos, convenios con clínicas veterinarias, actas de triaje y reportes de impacto verificables en el Dashboard Público.",
+        urlSoportes: "#transparencia",
+        directCode: "PRJ-VET"
+      },
+      {
+        id: 6,
+        code: "PRJ-HOL · Estacional",
+        nombre_en: "Happy Holiday",
+        nombre_es: "Navidad Feliz",
+        foto: "https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=900&q=80",
+        estado: "En preparación",
+        estadoBadge_en: "🟡 Seasonal Program",
+        estadoBadge_es: "🟡 Programa Estacional",
+        categoria: "Navidad Feliz",
+        categoria_en: "Happy Holiday",
+        categoria_es: "Navidad Feliz",
+        ubicacion: "Barranquilla, Atlántico",
+        ubicacion_en: "Barranquilla, Atlántico",
+        ubicacion_es: "Barranquilla, Atlántico",
+        anio: "Por definir",
+        fecha_en: "Seasonal campaign (Activated via directed contributions & specific drives)",
+        fecha_es: "Campaña estacional (Activada mediante aportes dirigidos y jornadas específicas)",
+        responsable_en: "Data Life Foundation · Community & Social Development",
+        responsable_es: "Fundación Data Life · Desarrollo Social y Comunitario",
+        problema_en: "Unhoused children and children in vulnerable households lack access to toys, clothing, and footwear during holiday seasons.",
+        problema_es: "Niños sin hogar y niñez en hogares vulnerables carecen de acceso a juguetes, ropa y calzado digno en temporada navideña.",
+        objetivo_en: "Seasonal initiative focused on unhoused children and children in need, prioritizing verifiable delivery of toys, clothing, and footwear.",
+        objetivo_es: "Iniciativa estacional enfocada en niños sin hogar y niñez en condición de necesidad, priorizando entrega verificable de juguetes, ropa y calzado.",
+        alcance_en: "Executed strictly when funded via directed contributions or dedicated seasonal campaigns, with delivery records and child-privacy safeguards.",
+        alcance_es: "Ejecutada exclusivamente con recursos dirigidos o campañas estacionales dedicadas, con actas de entrega y protección estricta de identidad de menores.",
+        resultadosEsperados_en: "Direct, documented delivery of kits to vulnerable children with full purchase receipt transparency.",
+        resultadosEsperados_es: "Entrega directa y documentada de kits a niñez vulnerable con trazabilidad total de facturas de compra.",
+        beneficiarios: 0,
+        evidencias: 0,
+        actividades: 0,
+        aliados: 0,
+        evidenciasDesc_en: "Purchase receipts, delivery logs, and privacy-compliant photographic records of seasonal campaign activities.",
+        evidenciasDesc_es: "Facturas de compra, actas de entrega y registros fotográficos (protegiendo identidad de menores) de la jornada estacional.",
+        cambio: "Por definir",
+        generado: "Por definir",
+        aprendido: "Por definir",
+        metricasDesc_en: "Kits delivered, children reached, and 100% accounting reconciliation of directed funds.",
+        metricasDesc_es: "Kits entregados, niños beneficiados y conciliación contable del 100% de aportes dirigidos.",
+        trazabilidadDesc_en: "Funded exclusively via specific directed contributions (PRJ-HOL) without diverting core animal-welfare cascade budgets.",
+        trazabilidadDesc_es: "Financiado exclusivamente mediante aportes dirigidos específicos (PRJ-HOL) sin afectar la cascada base de bienestar animal.",
+        urlSoportes: "#contacto",
+        directCode: "PRJ-HOL"
       }
     ];
 
@@ -2115,6 +2562,13 @@
     const waReportBtn = document.getElementById("btn-wa-report");
     const waContactBtn = document.getElementById("btn-wa-contact");
 
+    // Elementos de aporte dirigido y contexto QR
+    const toggleDirectedBtn = document.getElementById("toggle-directed-btn");
+    const directedControls = document.getElementById("directed-controls");
+    const selectDirectedProject = document.getElementById("select-directed-project");
+    const btnDonateDefault = document.getElementById("btn-donate-default");
+    const btnDonateDirected = document.getElementById("btn-donate-directed");
+
     function t(key) {
       return (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || key;
     }
@@ -2129,11 +2583,89 @@
       return `mailto:${PUBLIC_EMAIL}?subject=${subject}&body=${body}`;
     }
 
+    function getStationParam() {
+      const params = new URLSearchParams(window.location.search);
+      const raw = params.get("estacion") || params.get("station");
+      if (!raw) return null;
+      return raw.replace(/[^a-zA-Z0-9_-]/g, "").toUpperCase();
+    }
+
+    function updateStationBanner() {
+      const stationId = getStationParam();
+      const banner = document.getElementById("qr-station-banner");
+      if (!stationId || !banner) return;
+
+      const titleEl = document.getElementById("qr-station-title");
+      const descEl = document.getElementById("qr-station-desc");
+      const reportBtn = document.getElementById("qr-station-report-btn");
+      const supportBtn = document.getElementById("qr-station-support-btn");
+
+      if (currentLang === "es") {
+        titleEl.textContent = `🔳 Estación Verificada: ${stationId} · Red "El Parque es mi Hogar"`;
+        descEl.textContent = `Escaneaste el código QR oficial de la estación ${stationId}. Puedes reportar si requiere agua, alimento o mantenimiento, o dirigir tu apoyo con trazabilidad a esta red.`;
+        const waMsg = `Hola Fundación Data Life, escanee el QR de la estación ${stationId} y quiero reportar su estado o apoyar este punto.`;
+        reportBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waMsg)}`;
+        reportBtn.target = "_blank";
+      } else {
+        titleEl.textContent = `🔳 Verified Station: ${stationId} · "The Park is My Home" Network`;
+        descEl.textContent = `You scanned the official QR code for station ${stationId}. You can report if it needs water, food, or maintenance, or direct traceable support to this network.`;
+        const waMsg = `Hello Data Life Foundation, I scanned the QR code for station ${stationId} and want to report its status or support this point.`;
+        reportBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waMsg)}`;
+        reportBtn.target = "_blank";
+      }
+
+      supportBtn.addEventListener("click", () => {
+        if (directedControls && selectDirectedProject) {
+          directedControls.hidden = false;
+          selectDirectedProject.value = "PRJ-01";
+          updateDonationLinks();
+        }
+      });
+
+      banner.hidden = false;
+    }
+
+    function updateDonationLinks() {
+      const stationId = getStationParam();
+      const sourceTag = stationId ? `QR_${stationId}` : "Web_Directo";
+
+      if (btnDonateDefault) {
+        const msgDefault = currentLang === "es"
+          ? `Hola Fundación Data Life, quiero realizar un aporte bajo la tabla vigente (TABLA-2026-V1: 45%/25%/20%/10%) [Origen: ${sourceTag}].`
+          : `Hello Data Life Foundation, I want to make a contribution under the active allocation table (TABLA-2026-V1: 45%/25%/20%/10%).`;
+        btnDonateDefault.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msgDefault)}`;
+      }
+
+      if (btnDonateDirected && selectDirectedProject) {
+        const selectedCode = selectDirectedProject.value;
+        const selectedLabel = selectDirectedProject.options[selectDirectedProject.selectedIndex]?.text || selectedCode;
+        const msgDirected = currentLang === "es"
+          ? `Hola Fundación Data Life, deseo dirigir el 100% neto de mi aporte al proyecto: ${selectedLabel} (ID: ${selectedCode}) [Origen: ${sourceTag}].`
+          : `Hello Data Life Foundation, I want to direct 100% net of my contribution to the project: ${selectedLabel} (ID: ${selectedCode}).`;
+        btnDonateDirected.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msgDirected)}`;
+      }
+    }
+
+    window.seleccionarProyectoDirecto = function (projectCode) {
+      const transpSection = document.getElementById("distribucion-fondos");
+      if (directedControls && selectDirectedProject) {
+        directedControls.hidden = false;
+        selectDirectedProject.value = projectCode;
+        updateDonationLinks();
+      }
+      if (transpSection) {
+        transpSection.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    };
+
     function updateDynamicLinks() {
       const reportUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t("wa_report_msg"))}`;
       const contactUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t("wa_contact_msg"))}`;
       if (waReportBtn) waReportBtn.href = reportUrl;
       if (waContactBtn) waContactBtn.href = contactUrl;
+
+      updateDonationLinks();
+      updateStationBanner();
 
       const arcoConocer = document.getElementById("btn-arco-conocer");
       const arcoActualizar = document.getElementById("btn-arco-actualizar");
@@ -2182,10 +2714,15 @@
           const statusBadge = pickField(p, "estadoBadge");
           const category = pickField(p, "categoria");
           const date = pickField(p, "fecha");
+          const directBtnHtml = p.directCode
+            ? `<button type="button" class="btn btn-secondary btn-sm" onclick="seleccionarProyectoDirecto('${p.directCode}')">${t("card_direct_btn")}</button>`
+            : "";
+
           return `
           <article class="project-card">
             <img src="${p.foto}" alt="${title}" />
             <div class="project-content">
+              ${p.code ? `<span class="project-code-tag">${p.code}</span>` : ""}
               <h3 class="project-title">${title}</h3>
               <ul class="project-meta">
                 <li><strong>${t("card_status")}</strong> ${statusBadge}</li>
@@ -2196,7 +2733,8 @@
               </ul>
             </div>
             <div class="project-footer">
-              <button type="button" class="btn btn-primary" onclick="abrirDetalle(${p.id}, false)">${t("card_btn")}</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="abrirDetalle(${p.id}, true)">${t("card_btn")}</button>
+              ${directBtnHtml}
             </div>
           </article>
         `;
@@ -2275,6 +2813,19 @@
       if (!detallePanel.hidden && activeDetailId !== null) {
         abrirDetalle(activeDetailId, false);
       }
+    }
+
+    if (toggleDirectedBtn && directedControls) {
+      toggleDirectedBtn.addEventListener("click", () => {
+        directedControls.hidden = !directedControls.hidden;
+        if (!directedControls.hidden) {
+          updateDonationLinks();
+        }
+      });
+    }
+
+    if (selectDirectedProject) {
+      selectDirectedProject.addEventListener("change", updateDonationLinks);
     }
 
     langToggleBtn.addEventListener("click", () => {
