@@ -1099,16 +1099,22 @@
     }
 
     @media print {
+      .page-bg-image,
+      .page-bg-overlay,
       header,
       .catalog-controls,
       .project-footer,
       #cerrar-detalle,
       #lang-toggle {
-        display: none;
+        display: none !important;
       }
 
       body {
         background: #ffffff;
+      }
+
+      section {
+        padding: 18px 0;
       }
 
       .card-panel,
@@ -1118,10 +1124,17 @@
       .step-card,
       .dash-kpi-card,
       .cia-card,
-      .policy-card {
+      .policy-card,
+      .allocation-card,
+      .legal-box,
+      .cascade-panel,
+      .donation-box,
+      .directed-toggle-box {
         box-shadow: none;
         break-inside: avoid;
+        page-break-inside: avoid;
         background: #ffffff;
+        backdrop-filter: none;
       }
     }
   </style>
