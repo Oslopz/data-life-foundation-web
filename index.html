@@ -619,6 +619,61 @@
       margin-bottom: 0;
     }
 
+    /* VISOR QR COMPACTO Y DINÁMICO */
+    .qr-compact-panel {
+      margin-top: 16px;
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .qr-compact-info {
+      flex: 1 1 260px;
+    }
+
+    .qr-compact-info h4 {
+      font-size: 0.98rem;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+
+    .qr-compact-info p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .qr-compact-visual {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+    }
+
+    .qr-compact-visual img {
+      display: block;
+      width: 148px;
+      height: 148px;
+      border-radius: 8px;
+      background: #ffffff;
+    }
+
+    .qr-compact-badge {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
     .transparency-pillars {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -1129,7 +1184,8 @@
       .legal-box,
       .cascade-panel,
       .donation-box,
-      .directed-toggle-box {
+      .directed-toggle-box,
+      .qr-compact-panel {
         box-shadow: none;
         break-inside: avoid;
         page-break-inside: avoid;
@@ -1218,6 +1274,8 @@
             <a class="btn btn-primary" href="#proyectos" data-i18n="btn_projects">View Projects</a>
             <a class="btn btn-secondary" href="#transparencia" data-i18n="btn_transp">View Transparency</a>
             <a class="btn btn-secondary" href="#inteligencia-animal" data-i18n="btn_cia">Animal Intelligence Center</a>
+            <a class="btn btn-secondary" href="https://www.youtube.com/@DataLifeFoundation" target="_blank" rel="noopener" data-i18n="btn_youtube_channel">YouTube Channel ▶️</a>
+            <a class="btn btn-secondary" href="https://www.tiktok.com/@datalifefoundation.org" target="_blank" rel="noopener" data-i18n="btn_tiktok_channel">TikTok 🎵</a>
             <a class="btn btn-secondary" href="https://datalifefoundation.org/start" target="_blank" rel="noopener" data-i18n="btn_start">Quick Start &amp; QR Hub 🔳</a>
           </div>
         </div>
@@ -1286,7 +1344,7 @@
       </div>
     </section>
 
-    <!-- ANIMAL INTELLIGENCE CENTER (TERMINA AQUÍ EN OBSERVATORIO CIUDADANO Y RED QR) -->
+    <!-- ANIMAL INTELLIGENCE CENTER -->
     <section id="inteligencia-animal">
       <div class="container">
         <div class="card-panel">
@@ -1418,7 +1476,7 @@
             </div>
           </div>
 
-          <!-- ASIGNACIÓN DINÁMICA DE FONDOS Y CASCADA DE PRELACIÓN (DESPUÉS DE IMPACTO SOCIAL) -->
+          <!-- RECAUDO VERIFICADO EN TIEMPO REAL -->
           <div class="cascade-panel" id="recaudo-tiempo-real">
             <div class="cascade-header">
               <h3>Recaudo Verificado en Tiempo Real (COP)</h3>
@@ -1465,6 +1523,8 @@
               <button type="button" class="btn btn-secondary btn-sm" id="btn-refresh-ledger">🔄 Actualizar saldo ahora</button>
             </div>
           </div>
+
+          <!-- ASIGNACIÓN DINÁMICA DE FONDOS Y CASCADA DE PRELACIÓN -->
           <div class="cascade-panel" id="distribucion-fondos">
             <div class="cascade-header">
               <h3 data-i18n="alloc_title">Dynamic Fund Allocation &amp; Priority Cascade (POL-FIN-001)</h3>
@@ -1528,9 +1588,14 @@
                     Our main flow distributes general contributions across priority fronts with automatic cascade if a cap is reached.
                   </p>
                 </div>
-                <a class="btn btn-primary" id="btn-donate-default" href="https://wa.me/573126500728" target="_blank" rel="noopener" data-i18n="btn_donate_default">
-                  💚 Contribute via default table
-                </a>
+                <div class="actions-row">
+                  <a class="btn btn-primary" id="btn-donate-default" href="https://wa.me/573126500728" target="_blank" rel="noopener" data-i18n="btn_donate_default">
+                    💚 Contribute via default table
+                  </a>
+                  <button type="button" class="btn btn-secondary btn-sm" id="btn-show-default-qr" data-i18n="btn_qr_default">
+                    🔳 Ver QR
+                  </button>
+                </div>
               </div>
             </div>
 
@@ -1560,6 +1625,29 @@
                   <a class="btn btn-primary btn-sm" id="btn-donate-directed" href="https://wa.me/573126500728" target="_blank" rel="noopener" data-i18n="btn_donate_directed">
                     Direct 100% to selected project
                   </a>
+                </div>
+              </div>
+
+              <!-- VISOR QR ÚNICO SINCRONIZADO CON EL PROYECTO ELEGIDO -->
+              <div class="qr-compact-panel" id="fdl-qr-panel">
+                <div class="qr-compact-info">
+                  <h4 data-i18n="qr_box_title">Official Wompi Payment QR</h4>
+                  <p id="fdl-qr-desc">
+                    Scan from your phone or use the button above. Switching projects updates this QR automatically.
+                  </p>
+                  <div class="actions-row">
+                    <a class="btn btn-secondary btn-sm" id="fdl-qr-direct-link" href="https://checkout.wompi.co/l/VPOS_9M48Jb" target="_blank" rel="noopener" data-i18n="qr_open_link">
+                      Open Wompi link ↗
+                    </a>
+                  </div>
+                </div>
+                <div class="qr-compact-visual">
+                  <img
+                    id="fdl-qr-img"
+                    src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=6&data=https%3A%2F%2Fcheckout.wompi.co%2Fl%2FVPOS_9M48Jb"
+                    alt="Official Wompi QR Code - Data Life Foundation"
+                  />
+                  <span class="qr-compact-badge" id="fdl-qr-code-badge">DEFAULT_TABLE</span>
                 </div>
               </div>
             </div>
@@ -1906,9 +1994,9 @@
               </p>
               <div class="channel-links">
                 <a class="btn btn-secondary" id="btn-wa-contact" href="https://wa.me/573126500728" target="_blank" rel="noopener">WhatsApp Business 💬</a>
-                <a class="btn btn-secondary" href="https://www.youtube.com/@DataLifeFoundation" target="_blank" rel="noopener">YouTube ▶️</a>
+                <a class="btn btn-secondary" href="https://www.youtube.com/@DataLifeFoundation" target="_blank" rel="noopener">YouTube (@DataLifeFoundation) ▶️</a>
                 <a class="btn btn-secondary" href="https://www.youtube.com/@DataLifeFoundation/playlists" target="_blank" rel="noopener" data-i18n="btn_playlists">Stories &amp; Playlists 🎬</a>
-                <a class="btn btn-secondary" href="https://www.tiktok.com/@datalifefoundation.org" target="_blank" rel="noopener">TikTok 🎵</a>
+                <a class="btn btn-secondary" href="https://www.tiktok.com/@datalifefoundation.org" target="_blank" rel="noopener">TikTok (@datalifefoundation.org) 🎵</a>
                 <a class="btn btn-secondary" href="https://datalifefoundation.org/start" target="_blank" rel="noopener" data-i18n="btn_start">/start Hub 🔳</a>
               </div>
             </div>
@@ -1934,6 +2022,7 @@
       <div class="footer-links">
         <a href="https://www.datalifefoundation.org">datalifefoundation.org</a>
         <a href="https://datalifefoundation.org/start" target="_blank" rel="noopener">/start 🔳</a>
+        <a href="https://www.youtube.com/@DataLifeFoundation" target="_blank" rel="noopener">YouTube ▶️</a>
         <a href="https://www.youtube.com/@DataLifeFoundation/playlists" target="_blank" rel="noopener">YouTube Playlists 🎬</a>
         <a href="https://www.tiktok.com/@datalifefoundation.org" target="_blank" rel="noopener">TikTok 🎵</a>
         <a href="#politicas" data-i18n="nav_policies">Site Policies</a>
@@ -1949,7 +2038,7 @@
     const PUBLIC_EMAIL = "datalifefoundation@gmail.com";
 
     // Enlaces de pago de Wompi (cuando estén vacíos, los botones usan WhatsApp como respaldo)
-  const WOMPI_LINKS = {
+    const WOMPI_LINKS = {
       DEFAULT_TABLE: "https://checkout.wompi.co/l/VPOS_9M48Jb", // Enlace Wompi para Tabla Predeterminada (POL-FIN-001 / TABLA-2026-V1)
       "PRJ-01": "https://checkout.wompi.co/l/QBwfyI",        // Enlace Wompi para PRJ-01 · El Parque es mi Hogar
       "PRJ-02": "https://checkout.wompi.co/l/IU9pfy",        // Enlace Wompi para PRJ-02 · Alivio Inmediato y Salud
@@ -1958,7 +2047,7 @@
       "URG-VET-2027": "https://checkout.wompi.co/l/eRXnpm",  // Enlace Wompi para Urgencias Veterinarias
       "NAVIDAD-FELIZ": "https://checkout.wompi.co/l/keUTya"  // Enlace Wompi para Navidad Feliz
     };
-const LIVE_LEDGER_URL = "https://script.google.com/macros/s/AKfycby3N-4hBYiK8a0hFVpOuO1zdLl0FC7TGdtNg2HoIR8HvkDbyOQ8quecIKL8OEbrL2879Q/exec"; // Pega aquí tu URL .../exec de Google Apps Script cuando esté publicada
+    const LIVE_LEDGER_URL = "https://script.google.com/macros/s/AKfycby3N-4hBYiK8a0hFVpOuO1zdLl0FC7TGdtNg2HoIR8HvkDbyOQ8quecIKL8OEbrL2879Q/exec"; // Pega aquí tu URL .../exec de Google Apps Script cuando esté publicada
 
     let lastRenderedTotalCop = 0;
 
@@ -2039,6 +2128,7 @@ const LIVE_LEDGER_URL = "https://script.google.com/macros/s/AKfycby3N-4hBYiK8a0h
 
     fetchLiveLedger();
     setInterval(fetchLiveLedger, 30000);
+
     const I18N = {
       en: {
         brand: "DATA LIFE FOUNDATION",
@@ -2075,6 +2165,7 @@ const LIVE_LEDGER_URL = "https://script.google.com/macros/s/AKfycby3N-4hBYiK8a0h
         don_default_title: "Support the entire mission through the default table (45% / 25% / 20% / 10%)",
         don_default_desc: "Our main flow distributes general contributions across priority fronts with automatic cascade if a cap is reached.",
         btn_donate_default: "💚 Contribute via default table",
+        btn_qr_default: "🔳 View QR",
         directed_prompt: "Prefer to allocate 100% net of your contribution to a single project?",
         btn_toggle_directed: "Choose a specific project ▾",
         lbl_select_directed: "Select target project (100% net allocation)",
@@ -2085,7 +2176,9 @@ const LIVE_LEDGER_URL = "https://script.google.com/macros/s/AKfycby3N-4hBYiK8a0h
         opt_dir_vet: "Veterinary Emergency Center for All (URG-VET-2027)",
         opt_dir_xmas: "Happy Holiday Seasonal Initiative (NAVIDAD-FELIZ)",
         btn_donate_directed: "Direct 100% to selected project",
-        support_proj_link: "Support this project",
+        qr_box_title: "Official Wompi Payment QR",
+        qr_open_link: "Open Wompi link ↗",
+        support_proj_link: "Support this project (Link & QR)",
         hero_title: "Our books are public. Real impact you can verify.",
         hero_desc: "Data Life Foundation turns data, verifiable records, and community action into real impact for animal welfare, vulnerable communities, and the environment.",
         pillar1_title: "Who are we?",
@@ -2097,6 +2190,8 @@ const LIVE_LEDGER_URL = "https://script.google.com/macros/s/AKfycby3N-4hBYiK8a0h
         btn_projects: "View Projects",
         btn_transp: "View Transparency",
         btn_cia: "Animal Intelligence Center",
+        btn_youtube_channel: "YouTube Channel ▶️",
+        btn_tiktok_channel: "TikTok 🎵",
         btn_start: "Quick Start & QR Hub 🔳",
         btn_vet_triage: "🩺 Veterinary Triage Module",
         btn_playlists: "Stories & Playlists 🎬",
@@ -2288,6 +2383,7 @@ const LIVE_LEDGER_URL = "https://script.google.com/macros/s/AKfycby3N-4hBYiK8a0h
         don_default_title: "Apoya toda la misión a través de la tabla predeterminada (45% / 25% / 20% / 10%)",
         don_default_desc: "Nuestro flujo principal distribuye los aportes generales entre los frentes prioritarios con cascada automática si se completa un tope.",
         btn_donate_default: "💚 Aportar bajo tabla predeterminada",
+        btn_qr_default: "🔳 Ver QR",
         directed_prompt: "¿Prefieres destinar el 100% neto de tu aporte a un solo proyecto?",
         btn_toggle_directed: "Elegir un proyecto específico ▾",
         lbl_select_directed: "Selecciona el proyecto destino (asignación 100% neta)",
@@ -2298,7 +2394,9 @@ const LIVE_LEDGER_URL = "https://script.google.com/macros/s/AKfycby3N-4hBYiK8a0h
         opt_dir_vet: "Centro de Urgencias Veterinarias para Todos (URG-VET-2027)",
         opt_dir_xmas: "Navidad Feliz — Iniciativa Estacional (NAVIDAD-FELIZ)",
         btn_donate_directed: "Dirigir 100% al proyecto elegido",
-        support_proj_link: "Apoyar este proyecto",
+        qr_box_title: "Código QR Oficial de Pago (Wompi)",
+        qr_open_link: "Abrir link de Wompi ↗",
+        support_proj_link: "Apoyar este proyecto (Link y QR)",
         hero_title: "Nuestras cuentas son públicas. Impacto real que puedes verificar.",
         hero_desc: "Fundación Data Life transforma datos, registros verificables y acción comunitaria en impacto real para el bienestar animal, las comunidades vulnerables y el medio ambiente.",
         pillar1_title: "¿Quiénes somos?",
@@ -2310,6 +2408,8 @@ const LIVE_LEDGER_URL = "https://script.google.com/macros/s/AKfycby3N-4hBYiK8a0h
         btn_projects: "Ver Proyectos",
         btn_transp: "Ver Transparencia",
         btn_cia: "Centro de Inteligencia Animal",
+        btn_youtube_channel: "Canal de YouTube ▶️",
+        btn_tiktok_channel: "TikTok 🎵",
         btn_start: "Acceso Rápido y QR (/start) 🔳",
         btn_vet_triage: "🩺 Módulo de Triaje Veterinario",
         btn_playlists: "Historias y Playlists 🎬",
@@ -2759,6 +2859,7 @@ const LIVE_LEDGER_URL = "https://script.google.com/macros/s/AKfycby3N-4hBYiK8a0h
 
     let currentLang = getInitialLang();
     let activeDetailId = null;
+    let activeQrKey = "DEFAULT_TABLE";
 
     const listaEl = document.getElementById("lista-proyectos");
     const filtroCategoria = document.getElementById("filtro-categoria");
@@ -2779,6 +2880,11 @@ const LIVE_LEDGER_URL = "https://script.google.com/macros/s/AKfycby3N-4hBYiK8a0h
     const selectDirectedProject = document.getElementById("select-directed-project");
     const btnDonateDefault = document.getElementById("btn-donate-default");
     const btnDonateDirected = document.getElementById("btn-donate-directed");
+    const btnShowDefaultQr = document.getElementById("btn-show-default-qr");
+    const qrImgEl = document.getElementById("fdl-qr-img");
+    const qrDirectLinkEl = document.getElementById("fdl-qr-direct-link");
+    const qrBadgeEl = document.getElementById("fdl-qr-code-badge");
+    const qrDescEl = document.getElementById("fdl-qr-desc");
 
     function t(key) {
       return (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || key;
@@ -2792,6 +2898,34 @@ const LIVE_LEDGER_URL = "https://script.google.com/macros/s/AKfycby3N-4hBYiK8a0h
       const subject = encodeURIComponent(t(subjectKey));
       const body = encodeURIComponent(t(bodyKey));
       return `mailto:${PUBLIC_EMAIL}?subject=${subject}&body=${body}`;
+    }
+
+    function updateWompiQr(projectKey) {
+      const key = WOMPI_LINKS[projectKey] ? projectKey : "DEFAULT_TABLE";
+      activeQrKey = key;
+      const targetUrl = WOMPI_LINKS[key];
+
+      if (qrImgEl) {
+        qrImgEl.src = "https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=6&data=" + encodeURIComponent(targetUrl);
+      }
+      if (qrDirectLinkEl) {
+        qrDirectLinkEl.href = targetUrl;
+      }
+      if (qrBadgeEl) {
+        qrBadgeEl.textContent = key === "DEFAULT_TABLE" ? "TABLA-2026-V1 (45/25/20/10)" : `${key} · 100%`;
+      }
+      if (qrDescEl) {
+        if (key === "DEFAULT_TABLE") {
+          qrDescEl.textContent = currentLang === "es"
+            ? "QR activo para aporte general bajo TABLA-2026-V1 (45% PRJ-01 / 25% PRJ-02 / 20% PRJ-03 / 10% PRJ-04)."
+            : "Active QR for general contribution under TABLA-2026-V1 (45% PRJ-01 / 25% PRJ-02 / 20% PRJ-03 / 10% PRJ-04).";
+        } else {
+          const selectedText = selectDirectedProject?.options[selectDirectedProject.selectedIndex]?.text || key;
+          qrDescEl.textContent = currentLang === "es"
+            ? `QR activo para aporte 100% directo a: ${selectedText}.`
+            : `Active QR for 100% direct contribution to: ${selectedText}.`;
+        }
+      }
     }
 
     function updateDonationLinks() {
@@ -2825,6 +2959,8 @@ const LIVE_LEDGER_URL = "https://script.google.com/macros/s/AKfycby3N-4hBYiK8a0h
           btnDonateDirected.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msgDirected)}`;
         }
       }
+
+      updateWompiQr(activeQrKey);
     }
 
     function openDirectedDropdown(projectCode) {
@@ -2837,11 +2973,20 @@ const LIVE_LEDGER_URL = "https://script.google.com/macros/s/AKfycby3N-4hBYiK8a0h
           selectDirectedProject.value = projectCode;
         }
       }
+      activeQrKey = selectDirectedProject ? selectDirectedProject.value : (projectCode || "DEFAULT_TABLE");
       updateDonationLinks();
       const box = document.getElementById("distribucion-fondos");
       if (box) {
         box.scrollIntoView({ behavior: "smooth", block: "center" });
       }
+    }
+
+    if (btnShowDefaultQr) {
+      btnShowDefaultQr.addEventListener("click", () => {
+        updateWompiQr("DEFAULT_TABLE");
+        const qrPanel = document.getElementById("fdl-qr-panel");
+        if (qrPanel) qrPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
     }
 
     if (qrSupportNetworkBtn) {
@@ -2855,12 +3000,20 @@ const LIVE_LEDGER_URL = "https://script.google.com/macros/s/AKfycby3N-4hBYiK8a0h
         const willOpen = directedControls.hidden;
         directedControls.hidden = !willOpen;
         toggleDirectedBtn.setAttribute("aria-expanded", String(willOpen));
-        if (willOpen) updateDonationLinks();
+        if (willOpen && selectDirectedProject) {
+          activeQrKey = selectDirectedProject.value;
+          updateDonationLinks();
+        } else {
+          updateWompiQr("DEFAULT_TABLE");
+        }
       });
     }
 
     if (selectDirectedProject) {
-      selectDirectedProject.addEventListener("change", updateDonationLinks);
+      selectDirectedProject.addEventListener("change", () => {
+        activeQrKey = selectDirectedProject.value;
+        updateDonationLinks();
+      });
     }
 
     function updateDynamicLinks() {
