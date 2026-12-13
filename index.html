@@ -1419,6 +1419,52 @@
           </div>
 
           <!-- ASIGNACIÓN DINÁMICA DE FONDOS Y CASCADA DE PRELACIÓN (DESPUÉS DE IMPACTO SOCIAL) -->
+          <div class="cascade-panel" id="recaudo-tiempo-real">
+            <div class="cascade-header">
+              <h3>Recaudo Verificado en Tiempo Real (COP)</h3>
+              <p>
+                Acumulado calculado a partir de transacciones aprobadas y conciliadas. Cada aporte suma al total general y se asigna al proyecto elegido (100% neto) o según la tabla vigente <code>TABLA-2026-V1</code> (45% PRJ-01 / 25% PRJ-02 / 20% PRJ-03 / 10% PRJ-04).
+              </p>
+              <span class="table-tag" id="ledger-sync-status">Estado: Esperando sincronización inicial ($ 0 COP)</span>
+            </div>
+
+            <div class="dashboard-kpis" style="margin-bottom: 18px;">
+              <div class="dash-kpi-card">
+                <div class="dash-kpi-val" id="kpi-total-general">$ 0</div>
+                <div class="dash-kpi-label">Total general verificado</div>
+                <div class="dash-kpi-sub">Suma de aportes aprobados (COP)</div>
+              </div>
+              <div class="dash-kpi-card">
+                <div class="dash-kpi-val" id="kpi-prj-01">$ 0</div>
+                <div class="dash-kpi-label">PRJ-01 · El Parque es mi Hogar</div>
+                <div class="dash-kpi-sub">100% directo + 45% tabla</div>
+              </div>
+              <div class="dash-kpi-card">
+                <div class="dash-kpi-val" id="kpi-prj-02">$ 0</div>
+                <div class="dash-kpi-label">PRJ-02 · Alivio Inmediato</div>
+                <div class="dash-kpi-sub">100% directo + 25% tabla</div>
+              </div>
+              <div class="dash-kpi-card">
+                <div class="dash-kpi-val" id="kpi-prj-03">$ 0</div>
+                <div class="dash-kpi-label">PRJ-03 · Economía Circular</div>
+                <div class="dash-kpi-sub">100% directo + 20% tabla</div>
+              </div>
+              <div class="dash-kpi-card">
+                <div class="dash-kpi-val" id="kpi-prj-04">$ 0</div>
+                <div class="dash-kpi-label">PRJ-04 · Base Humana y Edu</div>
+                <div class="dash-kpi-sub">100% directo + 10% tabla</div>
+              </div>
+              <div class="dash-kpi-card">
+                <div class="dash-kpi-val" id="kpi-otros-proyectos">$ 0</div>
+                <div class="dash-kpi-label">URG-VET-2027 y NAVIDAD-FELIZ</div>
+                <div class="dash-kpi-sub">Aportes directos a iniciativas</div>
+              </div>
+            </div>
+
+            <div class="actions-row">
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-refresh-ledger">🔄 Actualizar saldo ahora</button>
+            </div>
+          </div>
           <div class="cascade-panel" id="distribucion-fondos">
             <div class="cascade-header">
               <h3 data-i18n="alloc_title">Dynamic Fund Allocation &amp; Priority Cascade (POL-FIN-001)</h3>
