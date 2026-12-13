@@ -1958,7 +1958,87 @@
       "URG-VET-2027": "https://checkout.wompi.co/l/eRXnpm",  // Enlace Wompi para Urgencias Veterinarias
       "NAVIDAD-FELIZ": "https://checkout.wompi.co/l/keUTya"  // Enlace Wompi para Navidad Feliz
     };
+const LIVE_LEDGER_URL = ""; // Pega aquí tu URL .../exec de Google Apps Script cuando esté publicada
 
+    let lastRenderedTotalCop = 0;
+
+    function formatCop(amount) {
+      const safeNum = Math.max(0, Math.round(Number(amount) || 0));
+      return "$ " + safeNum.toLocaleString("es-CO");
+    }
+
+    function applyLedgerData(data) {
+      if (!data || typeof data !== "object") return;
+
+      const byProj = data.by_project_cop || {};
+      const prj01 = Number(byProj["PRJ-01"] || 0);
+      const prj02 = Number(byProj["PRJ-02"] || 0);
+      const prj03 = Number(byProj["PRJ-03"] || 0);
+      const prj04 = Number(byProj["PRJ-04"] || 0);
+      const urgVet = Number(byProj["URG-VET-2027"] || 0);
+      const navFeliz = Number(byProj["NAVIDAD-FELIZ"] || 0);
+      const otrosSum = urgVet + navFeliz;
+
+      const computedTotal = Number(
+        data.total_general_cop !== undefined
+          ? data.total_general_cop
+          : prj01 + prj02 + prj03 + prj04 + otrosSum
+      );
+
+      // Regla de monotonía: no bajar el acumulado visible si llega un dato menor o incompleto
+      const finalTotal = Math.max(lastRenderedTotalCop, Math.round(computedTotal));
+      lastRenderedTotalCop = finalTotal;
+
+      const elTotal = document.getElementById("kpi-total-general");
+      const elP1 = document.getElementById("kpi-prj-01");
+      const elP2 = document.getElementById("kpi-prj-02");
+      const elP3 = document.getElementById("kpi-prj-03");
+      const elP4 = document.getElementById("kpi-prj-04");
+      const elOtros = document.getElementById("kpi-otros-proyectos");
+      const elStatus = document.getElementById("ledger-sync-status");
+
+      if (elTotal) elTotal.textContent = formatCop(finalTotal);
+      if (elP1) elP1.textContent = formatCop(prj01);
+      if (elP2) elP2.textContent = formatCop(prj02);
+      if (elP3) elP3.textContent = formatCop(prj03);
+      if (elP4) elP4.textContent = formatCop(prj04);
+      if (elOtros) elOtros.textContent = formatCop(otrosSum);
+
+      if (elStatus) {
+        const stamp = data.cutoff_updated_at ? new Date(data.cutoff_updated_at).toLocaleString("es-CO") : "actualizado";
+        elStatus.textContent = `Verificado · Corte: ${stamp}`;
+      }
+    }
+
+    async function fetchLiveLedger() {
+      const elStatus = document.getElementById("ledger-sync-status");
+      if (!LIVE_LEDGER_URL) {
+        if (elStatus) {
+          elStatus.textContent = "Pendiente vincular feed en vivo · Corte base: $ 0 COP";
+        }
+        return;
+      }
+
+      try {
+        if (elStatus) elStatus.textContent = "Sincronizando saldo verificado...";
+        const res = await fetch(LIVE_LEDGER_URL, { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const json = await res.json();
+        applyLedgerData(json);
+      } catch (err) {
+        if (elStatus) {
+          elStatus.textContent = "Sin conexión al feed en este momento · Se conserva último saldo verificado";
+        }
+      }
+    }
+
+    const btnRefreshLedger = document.getElementById("btn-refresh-ledger");
+    if (btnRefreshLedger) {
+      btnRefreshLedger.addEventListener("click", fetchLiveLedger);
+    }
+
+    fetchLiveLedger();
+    setInterval(fetchLiveLedger, 30000);
     const I18N = {
       en: {
         brand: "DATA LIFE FOUNDATION",
