@@ -102,18 +102,18 @@
     }
 
     .lang-btn {
-      background: rgba(255, 255, 255, 0.12);
+      background: #0d9488;
       color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.35);
       border-radius: 8px;
-      padding: 6px 11px;
-      font-size: 0.84rem;
+      padding: 7px 13px;
+      font-size: 0.86rem;
       font-weight: 700;
       cursor: pointer;
     }
 
     .lang-btn:hover {
-      background: rgba(255, 255, 255, 0.22);
+      background: #0f766e;
     }
 
     .hero {
@@ -162,6 +162,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
+      align-items: center;
     }
 
     .btn {
@@ -199,8 +200,8 @@
       background: #f1f5f9;
       color: var(--navy);
       border: 1px solid #cbd5e1;
-      padding: 10px 16px;
-      font-size: 0.88rem;
+      padding: 11px 16px;
+      font-size: 0.9rem;
     }
 
     .hero-panel {
@@ -408,11 +409,15 @@
       border: 1px solid var(--border);
       border-left: 4px solid var(--teal);
       border-radius: 10px;
-      padding: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
     }
 
     .policy-card h3 {
-      font-size: 1.05rem;
+      font-size: 1.08rem;
       color: var(--navy);
       margin-bottom: 8px;
     }
@@ -420,6 +425,13 @@
     .policy-card p {
       font-size: 0.9rem;
       color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .policy-meta {
+      font-size: 0.84rem;
+      color: var(--teal-dark);
+      font-weight: 600;
     }
 
     footer {
@@ -478,7 +490,7 @@
           <a href="#formularios" data-i18n="nav_forms">Formularios</a>
           <a href="#politicas" data-i18n="nav_policies">Políticas</a>
         </nav>
-        <button type="button" id="lang-toggle" class="lang-btn" aria-label="Switch language">🌐 ES | EN</button>
+        <button type="button" id="lang-toggle" class="lang-btn" aria-label="Switch language">🌐 EN</button>
       </div>
     </div>
   </header>
@@ -683,5 +695,341 @@
 
       <div class="policies-grid">
         <article class="policy-card">
-          <h3 data-i18n="pol1_title">Políticas de Inscripciones</h3>
-          <p data-i18n="pol1_
+          <div>
+            <h3 data-i18n="pol1_title">Políticas de Inscripciones</h3>
+            <p data-i18n="pol1_desc">Los cupos por jornada se asignan según disponibilidad operativa, ubicación, condición del animal y criterios de bienestar. El registro previo no garantiza cupo automático hasta confirmación del equipo.</p>
+          </div>
+          <div class="policy-meta">
+            <a href="../../index.html#politicas" data-i18n="pol_more">Ver políticas completas →</a>
+          </div>
+        </article>
+
+        <article class="policy-card">
+          <div>
+            <h3 data-i18n="pol2_title">Políticas de Protección Animal</h3>
+            <p data-i18n="pol2_desc">Priorizamos el trato ético, bienestar previo y posterior al procedimiento, confidencialidad responsable y resguardo de fauna vulnerable. Fines educativos y de divulgación (no sustituye urgencias veterinarias).</p>
+          </div>
+          <div class="policy-meta">
+            <a href="../../legal.html#privacidad" data-i18n="pol_legal_link">Privacidad y términos →</a>
+          </div>
+        </article>
+
+        <article class="policy-card">
+          <div>
+            <h3 data-i18n="pol3_title">Políticas de Solicitud de Procedimientos</h3>
+            <p data-i18n="pol3_desc">Cada solicitud pasa por revisión de prioridad y trazabilidad de insumos. Consultas de datos hasta en 10 días hábiles y reclamos hasta en 15 días hábiles (Ley 1581 de 2012).</p>
+          </div>
+          <div class="policy-meta">
+            <a href="mailto:datalifefoundation@gmail.com">datalifefoundation@gmail.com</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>
+      Fundación Data Life · NIT 902127537-1 · <span data-i18n="brand_sub">Veterinaria</span> ·
+      <a href="mailto:datalifefoundation@gmail.com">datalifefoundation@gmail.com</a> ·
+      <a href="mailto:datafaunalife@gmail.com">datafaunalife@gmail.com</a>
+    </p>
+    <p class="footer-meta" data-i18n="footer_note">
+      Barranquilla, Atlántico, Colombia · Consultas de datos hasta en 10 días hábiles y reclamos hasta en 15 días hábiles (Ley 1581 de 2012).
+    </p>
+  </footer>
+
+  <script>
+    (function () {
+      const WA_NUMBER = "573126500728";
+      const I18N_VET = {
+        es: {
+          demo_banner: "Módulo operativo y de campaña — Fundación Data Life (registros verificados en actualización continua y alineados con PRJ-02 / URG-VET-2027)",
+          brand_sub: "Veterinaria",
+          nav_main: "Portal Principal",
+          nav_pillars: "Ejes",
+          nav_kpis: "KPIs e Impacto",
+          nav_forms: "Formularios",
+          nav_policies: "Políticas",
+          lang_btn: "🌐 EN",
+          hero_pill: "Campañas Veterinarias · Esterilización y Bienestar",
+          hero_title: "Castraciones gratuitas, emergencias y red veterinaria con impacto medible",
+          hero_desc: "Centralizamos jornadas de castración gratuitas, atención de emergencias, red de aliados, banco de medicamentos y registros transparentes para perros, gatos y fauna diversa.",
+          btn_go_forms: "Ir a inscripciones y solicitudes",
+          btn_support_vet: "Apoyar PRJ-02 / URG-VET-2027",
+          quick_title: "Acceso rápido del centro",
+          quick_1: "✓ Castración: fechas, inscripciones y fauna diversa",
+          quick_2: "✓ Emergencias: contacto directo y reportes",
+          quick_3: "✓ Aliados: voluntarios y centros de emergencia",
+          quick_4: "✓ Banco de medicamentos: sedes, disponibilidad y contacto",
+          pillars_title: "Ejes del Centro Veterinario",
+          pillars_sub: "Cuatro frentes operativos organizados para atención, trazabilidad y articulación comunitaria.",
+          eje1_tag: "Eje 01",
+          eje1_title: "Castración",
+          eje1_1: "• Fechas de operaciones e inscripciones",
+          eje1_2: "• Jornadas para gatos y perros",
+          eje1_3: "• Fauna diversa y casos especiales",
+          eje1_4: "• Solicitud de procedimientos",
+          eje1_link: "Ir a inscripción / solicitud →",
+          eje2_tag: "Eje 02",
+          eje2_title: "Emergencias",
+          eje2_1: "• Contacto de emergencia prioritario",
+          eje2_2: "• Registro de reportes urgentes",
+          eje2_3: "• Protocolo de primera respuesta",
+          eje2_4: "• Seguimiento de casos críticos",
+          eje2_link: "Reportar o pedir apoyo →",
+          eje3_tag: "Eje 03",
+          eje3_title: "Aliados",
+          eje3_1: "• Registro y coordinación de voluntarios",
+          eje3_2: "• Red de centros de emergencia",
+          eje3_3: "• Veterinarios y brigadas colaboradoras",
+          eje3_4: "• Convenios y puntos de apoyo",
+          eje3_link: "Sumarme como aliado →",
+          eje4_tag: "Eje 04",
+          eje4_title: "Banco de Medicamentos",
+          eje4_1: "• Sedes y puntos habilitados",
+          eje4_2: "• Disponibilidad y necesidades actuales",
+          eje4_3: "• Donación e insumos médicos",
+          eje4_4: "• Canal de contacto directo",
+          eje4_link: "Consultar o aportar insumos →",
+          kpi_title: "KPIs e Impacto",
+          kpi_sub: "Indicadores clave por beneficiarios, especies, cantidades y tipos de atención.",
+          kpi1_label: "Beneficiarios Totales",
+          kpi1_sub: "Animales atendidos por jornada y programa",
+          kpi2_val: "Perros / Gatos",
+          kpi2_label: "Especies y Fauna Diversa",
+          kpi2_sub: "Clasificación por especie y tipo de caso",
+          kpi3_label: "Tipos de Procedimientos",
+          kpi3_sub: "Castraciones, emergencias y controles",
+          kpi4_label: "Trazabilidad y Transparencia",
+          kpi4_sub: "Registro claro de recursos e impacto",
+          forms_title: "Formularios: Inscripciones y Solicitudes",
+          forms_sub: "Separa el registro a jornadas programadas de las solicitudes puntuales de procedimientos o apoyos.",
+          f1_title: "Formulario de Inscripción (Jornadas / Cupos)",
+          f1_desc: "Para postular animales a fechas de castración programadas o sumarte como voluntario/aliado.",
+          f1_name_lbl: "Nombre del responsable o aliado",
+          f1_type_lbl: "Tipo de inscripción",
+          f1_opt1: "Jornada de castración — Perro",
+          f1_opt2: "Jornada de castración — Gato",
+          f1_opt3: "Fauna diversa",
+          f1_opt4: "Voluntariado / Centro aliado",
+          f1_note_lbl: "Fecha preferida / sector / observación",
+          f1_btn: "Preparar inscripción",
+          f2_title: "Formulario por Solicitud (Procedimientos / Apoyo)",
+          f2_desc: "Para solicitar procedimientos específicos, reportar emergencias o consultar el banco de medicamentos.",
+          f2_area_lbl: "Área de solicitud",
+          f2_opt1: "Solicitud de procedimiento veterinario",
+          f2_opt2: "Reporte de emergencia",
+          f2_opt3: "Banco de medicamentos (disponibilidad / necesidad / sede)",
+          f2_opt4: "Contacto con aliados",
+          f2_detail_lbl: "Detalle del caso o requerimiento",
+          f2_btn: "Preparar solicitud",
+          btn_wa: "Enviar por WhatsApp",
+          pol_title: "Políticas del Programa",
+          pol_sub: "Lineamientos claros para mantener orden, seguridad, bienestar animal y protección de datos (Ley 1581 de 2012).",
+          pol1_title: "Políticas de Inscripciones",
+          pol1_desc: "Los cupos por jornada se asignan según disponibilidad operativa, ubicación, condición del animal y criterios de bienestar. El registro previo no garantiza cupo automático hasta confirmación del equipo.",
+          pol2_title: "Políticas de Protección Animal",
+          pol2_desc: "Priorizamos el trato ético, bienestar previo y posterior al procedimiento, confidencialidad responsable y resguardo de fauna vulnerable. Fines educativos y de divulgación (no sustituye urgencias veterinarias).",
+          pol3_title: "Políticas de Solicitud de Procedimientos",
+          pol3_desc: "Cada solicitud pasa por revisión de prioridad y trazabilidad de insumos. Consultas de datos hasta en 10 días hábiles y reclamos hasta en 15 días hábiles (Ley 1581 de 2012).",
+          pol_more: "Ver políticas completas →",
+          pol_legal_link: "Privacidad y términos →",
+          footer_note: "Barranquilla, Atlántico, Colombia · Consultas de datos hasta en 10 días hábiles y reclamos hasta en 15 días hábiles (Ley 1581 de 2012)."
+        },
+        en: {
+          demo_banner: "Operational & Campaign Module — Data Life Foundation (continuously updated records aligned with PRJ-02 / URG-VET-2027)",
+          brand_sub: "Veterinary",
+          nav_main: "Main Portal",
+          nav_pillars: "Pillars",
+          nav_kpis: "KPIs & Impact",
+          nav_forms: "Forms",
+          nav_policies: "Policies",
+          lang_btn: "🌐 ES",
+          hero_pill: "Veterinary Campaigns · Sterilization & Welfare",
+          hero_title: "Free spay/neuter, emergencies, and veterinary network with measurable impact",
+          hero_desc: "We coordinate spay/neuter campaigns, emergency care, partner network, medicine bank, and transparent records for dogs, cats, and diverse wildlife.",
+          btn_go_forms: "Go to registrations & requests",
+          btn_support_vet: "Support PRJ-02 / URG-VET-2027",
+          quick_title: "Quick center access",
+          quick_1: "✓ Spay/Neuter: dates, registrations & diverse species",
+          quick_2: "✓ Emergencies: direct contact & reports",
+          quick_3: "✓ Partners: volunteers & emergency clinics",
+          quick_4: "✓ Medicine Bank: locations, stock & contact",
+          pillars_title: "Veterinary Center Pillars",
+          pillars_sub: "Four operational fronts structured for care, traceability, and community coordination.",
+          eje1_tag: "Pillar 01",
+          eje1_title: "Spay & Neuter",
+          eje1_1: "• Surgery dates & registrations",
+          eje1_2: "• Campaigns for cats and dogs",
+          eje1_3: "• Diverse fauna & special cases",
+          eje1_4: "• Procedure requests",
+          eje1_link: "Go to registration / request →",
+          eje2_tag: "Pillar 02",
+          eje2_title: "Emergencies",
+          eje2_1: "• Priority emergency contact",
+          eje2_2: "• Urgent report logging",
+          eje2_3: "• First-response protocol",
+          eje2_4: "• Critical case follow-up",
+          eje2_link: "Report or request support →",
+          eje3_tag: "Pillar 03",
+          eje3_title: "Partners",
+          eje3_1: "• Volunteer registration & coordination",
+          eje3_2: "• Emergency clinic network",
+          eje3_3: "• Veterinarians & field brigades",
+          eje3_4: "• Agreements & support points",
+          eje3_link: "Join as a partner →",
+          eje4_tag: "Pillar 04",
+          eje4_title: "Medicine Bank",
+          eje4_1: "• Active sites & drop-off points",
+          eje4_2: "• Availability & current needs",
+          eje4_3: "• Medical supplies & donations",
+          eje4_4: "• Direct contact channel",
+          eje4_link: "Check or donate supplies →",
+          kpi_title: "KPIs & Impact",
+          kpi_sub: "Key indicators by beneficiaries, species, quantities, and care types.",
+          kpi1_label: "Total Beneficiaries",
+          kpi1_sub: "Animals reached by campaign and program",
+          kpi2_val: "Dogs / Cats",
+          kpi2_label: "Species & Diverse Fauna",
+          kpi2_sub: "Breakdown by species and case type",
+          kpi3_label: "Procedure Types",
+          kpi3_sub: "Spay/neuter, emergencies & checkups",
+          kpi4_label: "Traceability & Transparency",
+          kpi4_sub: "Clear record of resources and impact",
+          forms_title: "Forms: Registrations & Requests",
+          forms_sub: "Separate scheduled campaign sign-ups from specific procedure or support requests.",
+          f1_title: "Registration Form (Campaigns / Slots)",
+          f1_desc: "To submit animals for scheduled spay/neuter dates or join as a volunteer/partner.",
+          f1_name_lbl: "Responsible person or partner name",
+          f1_type_lbl: "Registration type",
+          f1_opt1: "Spay/Neuter campaign — Dog",
+          f1_opt2: "Spay/Neuter campaign — Cat",
+          f1_opt3: "Diverse fauna",
+          f1_opt4: "Volunteer / Partner clinic",
+          f1_note_lbl: "Preferred date / neighborhood / notes",
+          f1_btn: "Prepare registration",
+          f2_title: "Request Form (Procedures / Support)",
+          f2_desc: "To request specific procedures, report emergencies, or check the medicine bank.",
+          f2_area_lbl: "Request area",
+          f2_opt1: "Veterinary procedure request",
+          f2_opt2: "Emergency report",
+          f2_opt3: "Medicine bank (availability / need / site)",
+          f2_opt4: "Partner outreach",
+          f2_detail_lbl: "Case details or requirement",
+          f2_btn: "Prepare request",
+          btn_wa: "Send via WhatsApp",
+          pol_title: "Program Policies",
+          pol_sub: "Clear standards for order, safety, animal welfare, and data protection (Law 1581 of 2012).",
+          pol1_title: "Registration Policies",
+          pol1_desc: "Campaign slots are assigned based on operational availability, location, animal condition, and welfare criteria. Prior registration does not guarantee automatic slot allocation until team confirmation.",
+          pol2_title: "Animal Protection Policies",
+          pol2_desc: "We prioritize ethical care, pre- and post-procedure welfare, responsible confidentiality, and protection of vulnerable fauna. Educational and outreach purposes only (does not replace emergency veterinary care).",
+          pol3_title: "Procedure Request Policies",
+          pol3_desc: "Every request undergoes priority review and supply traceability. Data inquiries up to 10 business days and claims up to 15 business days (Law 1581 of 2012).",
+          pol_more: "View full policies →",
+          pol_legal_link: "Privacy & terms →",
+          footer_note: "Barranquilla, Atlántico, Colombia · Data inquiries up to 10 business days and claims up to 15 business days (Law 1581 of 2012)."
+        }
+      };
+
+      let currentLang = localStorage.getItem("fdl_lang") === "en" ? "en" : "es";
+      const langToggle = document.getElementById("lang-toggle");
+
+      function updateWhatsAppLinks() {
+        const nameEl = document.getElementById("nombre-insc");
+        const typeEl = document.getElementById("tipo-insc");
+        const noteEl = document.getElementById("nota-insc");
+        const areaEl = document.getElementById("area-sol");
+        const detailEl = document.getElementById("detalle-sol");
+        const waInsc = document.getElementById("wa-insc-link");
+        const waSol = document.getElementById("wa-sol-link");
+
+        if (waInsc && nameEl && typeEl && noteEl) {
+          const name = nameEl.value.trim() || "—";
+          const type = typeEl.options[typeEl.selectedIndex]?.text || typeEl.value;
+          const note = noteEl.value.trim() || "—";
+          const inscMsg = currentLang === "es"
+            ? `Hola Fundación Data Life (Veterinaria), inscripción: ${type} | Responsable: ${name} | Detalle: ${note}`
+            : `Hello Data Life Foundation (Veterinary), registration: ${type} | Contact: ${name} | Notes: ${note}`;
+          waInsc.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(inscMsg)}`;
+        }
+
+        if (waSol && areaEl && detailEl) {
+          const area = areaEl.options[areaEl.selectedIndex]?.text || areaEl.value;
+          const detail = detailEl.value.trim() || "—";
+          const solMsg = currentLang === "es"
+            ? `Hola Fundación Data Life (Veterinaria), solicitud en ${area}: ${detail}`
+            : `Hello Data Life Foundation (Veterinary), request in ${area}: ${detail}`;
+          waSol.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(solMsg)}`;
+        }
+      }
+
+      function applyVetLang(lang) {
+        currentLang = lang === "en" ? "en" : "es";
+        try {
+          localStorage.setItem("fdl_lang", currentLang);
+        } catch (_) {}
+        document.documentElement.lang = currentLang;
+
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.getAttribute("data-i18n");
+          if (I18N_VET[currentLang] && Object.prototype.hasOwnProperty.call(I18N_VET[currentLang], key)) {
+            el.textContent = I18N_VET[currentLang][key];
+          }
+        });
+
+        if (langToggle) {
+          langToggle.textContent = I18N_VET[currentLang].lang_btn;
+        }
+        updateWhatsAppLinks();
+      }
+
+      if (langToggle) {
+        langToggle.addEventListener("click", function () {
+          applyVetLang(currentLang === "es" ? "en" : "es");
+        });
+      }
+
+      ["nombre-insc", "tipo-insc", "nota-insc", "area-sol", "detalle-sol"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener("input", updateWhatsAppLinks);
+          el.addEventListener("change", updateWhatsAppLinks);
+        }
+      });
+
+      const formInsc = document.getElementById("form-inscripcion");
+      if (formInsc) {
+        formInsc.addEventListener("submit", function (e) {
+          e.preventDefault();
+          updateWhatsAppLinks();
+          const box = document.getElementById("status-insc");
+          if (box) {
+            box.hidden = false;
+            box.textContent = currentLang === "es"
+              ? "Inscripción preparada. Puedes enviarla ahora con el botón 'Enviar por WhatsApp' o escribir a datalifefoundation@gmail.com."
+              : "Registration prepared. Send it now via 'Send via WhatsApp' or email datalifefoundation@gmail.com.";
+          }
+        });
+      }
+
+      const formSol = document.getElementById("form-solicitud");
+      if (formSol) {
+        formSol.addEventListener("submit", function (e) {
+          e.preventDefault();
+          updateWhatsAppLinks();
+          const box = document.getElementById("status-sol");
+          if (box) {
+            box.hidden = false;
+            box.textContent = currentLang === "es"
+              ? "Solicitud preparada. Puedes enviarla ahora con el botón 'Enviar por WhatsApp' o escribir a datalifefoundation@gmail.com."
+              : "Request prepared. Send it now via 'Send via WhatsApp' or email datalifefoundation@gmail.com.";
+          }
+        });
+      }
+
+      applyVetLang(currentLang);
+    })();
+  </script>
+</body>
+</html>
