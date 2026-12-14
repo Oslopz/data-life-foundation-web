@@ -77,10 +77,17 @@
       color: #5eead4;
     }
 
+    .nav-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+
     nav.nav-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 16px;
+      gap: 14px;
       font-size: 0.9rem;
     }
 
@@ -92,6 +99,21 @@
 
     nav.nav-links a:hover {
       color: #5eead4;
+    }
+
+    .lang-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .lang-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
     }
 
     .hero {
@@ -150,6 +172,8 @@
       text-decoration: none;
       font-size: 0.95rem;
       transition: 0.2s ease;
+      border: none;
+      cursor: pointer;
     }
 
     .btn-primary {
@@ -169,6 +193,14 @@
 
     .btn-outline:hover {
       background: rgba(255, 255, 255, 0.16);
+    }
+
+    .btn-secondary-light {
+      background: #f1f5f9;
+      color: var(--navy);
+      border: 1px solid #cbd5e1;
+      padding: 10px 16px;
+      font-size: 0.88rem;
     }
 
     .hero-panel {
@@ -354,6 +386,17 @@
       background: #ffffff;
     }
 
+    .form-status {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      color: #115e59;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
     .policies-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -392,6 +435,12 @@
       text-decoration: none;
     }
 
+    .footer-meta {
+      margin-top: 8px;
+      font-size: 0.82rem;
+      color: #94a3b8;
+    }
+
     @media (max-width: 980px) {
       .pillars-grid,
       .kpi-grid {
@@ -414,44 +463,48 @@
   </style>
 </head>
 <body>
-  <div class="demo-banner">
-    Ejemplo demostrativo y estructura base de campaña — Fundación Data Life (datos y cupos de referencia)
+  <div class="demo-banner" data-i18n="demo_banner">
+    Módulo operativo y de campaña — Fundación Data Life (registros verificados en actualización continua y alineados con PRJ-02 / URG-VET-2027)
   </div>
 
   <header class="topbar">
     <div class="topbar-inner">
-      <a href="#" class="brand">Fundación <span>Data Life</span> · Veterinaria</a>
-      <nav class="nav-links">
-        <a href="#pilares">Ejes</a>
-        <a href="#kpi-impacto">KPIs e Impacto</a>
-        <a href="#formularios">Formularios</a>
-        <a href="#politicas">Políticas</a>
-      </nav>
+      <a href="../../index.html" class="brand">Fundación <span>Data Life</span> · <span data-i18n="brand_sub">Veterinaria</span></a>
+      <div class="nav-wrap">
+        <nav class="nav-links">
+          <a href="../../index.html" data-i18n="nav_main">Portal Principal</a>
+          <a href="#pilares" data-i18n="nav_pillars">Ejes</a>
+          <a href="#kpi-impacto" data-i18n="nav_kpis">KPIs e Impacto</a>
+          <a href="#formularios" data-i18n="nav_forms">Formularios</a>
+          <a href="#politicas" data-i18n="nav_policies">Políticas</a>
+        </nav>
+        <button type="button" id="lang-toggle" class="lang-btn" aria-label="Switch language">🌐 ES | EN</button>
+      </div>
     </div>
   </header>
 
   <section class="hero">
     <div class="container hero-grid">
       <div>
-        <span class="pill">Campañas Veterinarias · Esterilización y Bienestar</span>
-        <h1>Castraciones gratuitas, emergencias y red veterinaria con impacto medible</h1>
-        <p>
-          Centralizamos jornadas de castración 100% gratuitas, atención de emergencias, red de
-          aliados, banco de medicamentos y registros transparentes para perros, gatos y fauna diversa.
+        <span class="pill" data-i18n="hero_pill">Campañas Veterinarias · Esterilización y Bienestar</span>
+        <h1 data-i18n="hero_title">Castraciones gratuitas, emergencias y red veterinaria con impacto medible</h1>
+        <p data-i18n="hero_desc">
+          Centralizamos jornadas de castración gratuitas, atención de emergencias, red de aliados,
+          banco de medicamentos y registros transparentes para perros, gatos y fauna diversa.
         </p>
         <div class="btn-row">
-          <a href="#formularios" class="btn btn-primary">Ir a inscripciones y solicitudes</a>
-          <a href="#pilares" class="btn btn-outline">Explorar ejes operativos</a>
+          <a href="#formularios" class="btn btn-primary" data-i18n="btn_go_forms">Ir a inscripciones y solicitudes</a>
+          <a href="../../index.html#distribucion-fondos" class="btn btn-outline" data-i18n="btn_support_vet">Apoyar PRJ-02 / URG-VET-2027</a>
         </div>
       </div>
 
       <aside class="hero-panel">
-        <h2>Acceso rápido del centro</h2>
+        <h2 data-i18n="quick_title">Acceso rápido del centro</h2>
         <ul>
-          <li>✓ Castración: fechas, inscripciones y fauna diversa</li>
-          <li>✓ Emergencias: contacto directo y reportes</li>
-          <li>✓ Aliados: voluntarios y centros de emergencia</li>
-          <li>✓ Banco de medicamentos: sedes, disponibilidad y contacto</li>
+          <li data-i18n="quick_1">✓ Castración: fechas, inscripciones y fauna diversa</li>
+          <li data-i18n="quick_2">✓ Emergencias: contacto directo y reportes</li>
+          <li data-i18n="quick_3">✓ Aliados: voluntarios y centros de emergencia</li>
+          <li data-i18n="quick_4">✓ Banco de medicamentos: sedes, disponibilidad y contacto</li>
         </ul>
       </aside>
     </div>
@@ -460,65 +513,65 @@
   <section id="pilares" class="block">
     <div class="container">
       <div class="section-head">
-        <h2>Ejes del Centro Veterinario</h2>
-        <p>Todo lo que dibujaste organizado en cuatro frentes operativos claros.</p>
+        <h2 data-i18n="pillars_title">Ejes del Centro Veterinario</h2>
+        <p data-i18n="pillars_sub">Cuatro frentes operativos organizados para atención, trazabilidad y articulación comunitaria.</p>
       </div>
 
       <div class="pillars-grid">
         <article class="card">
           <div>
-            <span class="card-tag">Eje 01</span>
-            <h3>Castración</h3>
+            <span class="card-tag" data-i18n="eje1_tag">Eje 01</span>
+            <h3 data-i18n="eje1_title">Castración</h3>
             <ul>
-              <li>• Fechas de operaciones e inscripciones</li>
-              <li>• Jornadas para gatos y perros</li>
-              <li>• Fauna diversa y casos especiales</li>
-              <li>• Solicitud de procedimientos</li>
+              <li data-i18n="eje1_1">• Fechas de operaciones e inscripciones</li>
+              <li data-i18n="eje1_2">• Jornadas para gatos y perros</li>
+              <li data-i18n="eje1_3">• Fauna diversa y casos especiales</li>
+              <li data-i18n="eje1_4">• Solicitud de procedimientos</li>
             </ul>
           </div>
-          <a href="#formularios" class="card-link">Ir a inscripción / solicitud →</a>
+          <a href="#formularios" class="card-link" data-i18n="eje1_link">Ir a inscripción / solicitud →</a>
         </article>
 
         <article class="card">
           <div>
-            <span class="card-tag">Eje 02</span>
-            <h3>Emergencias</h3>
+            <span class="card-tag" data-i18n="eje2_tag">Eje 02</span>
+            <h3 data-i18n="eje2_title">Emergencias</h3>
             <ul>
-              <li>• Contacto de emergencia prioritario</li>
-              <li>• Registro de reportes urgentes</li>
-              <li>• Protocolo de primera respuesta</li>
-              <li>• Seguimiento de casos críticos</li>
+              <li data-i18n="eje2_1">• Contacto de emergencia prioritario</li>
+              <li data-i18n="eje2_2">• Registro de reportes urgentes</li>
+              <li data-i18n="eje2_3">• Protocolo de primera respuesta</li>
+              <li data-i18n="eje2_4">• Seguimiento de casos críticos</li>
             </ul>
           </div>
-          <a href="#formularios" class="card-link">Reportar o pedir apoyo →</a>
+          <a href="#formularios" class="card-link" data-i18n="eje2_link">Reportar o pedir apoyo →</a>
         </article>
 
         <article class="card">
           <div>
-            <span class="card-tag">Eje 03</span>
-            <h3>Aliados</h3>
+            <span class="card-tag" data-i18n="eje3_tag">Eje 03</span>
+            <h3 data-i18n="eje3_title">Aliados</h3>
             <ul>
-              <li>• Registro y coordinación de voluntarios</li>
-              <li>• Red de centros de emergencia</li>
-              <li>• Veterinarios y brigadas colaboradoras</li>
-              <li>• Convenios y puntos de apoyo</li>
+              <li data-i18n="eje3_1">• Registro y coordinación de voluntarios</li>
+              <li data-i18n="eje3_2">• Red de centros de emergencia</li>
+              <li data-i18n="eje3_3">• Veterinarios y brigadas colaboradoras</li>
+              <li data-i18n="eje3_4">• Convenios y puntos de apoyo</li>
             </ul>
           </div>
-          <a href="#formularios" class="card-link">Sumarme como aliado →</a>
+          <a href="#formularios" class="card-link" data-i18n="eje3_link">Sumarme como aliado →</a>
         </article>
 
         <article class="card">
           <div>
-            <span class="card-tag">Eje 04</span>
-            <h3>Banco de Medicamentos</h3>
+            <span class="card-tag" data-i18n="eje4_tag">Eje 04</span>
+            <h3 data-i18n="eje4_title">Banco de Medicamentos</h3>
             <ul>
-              <li>• Sedes y puntos habilitados</li>
-              <li>• Disponibilidad y necesidades actuales</li>
-              <li>• Donación e insumos médicos</li>
-              <li>• Canal de contacto directo</li>
+              <li data-i18n="eje4_1">• Sedes y puntos habilitados</li>
+              <li data-i18n="eje4_2">• Disponibilidad y necesidades actuales</li>
+              <li data-i18n="eje4_3">• Donación e insumos médicos</li>
+              <li data-i18n="eje4_4">• Canal de contacto directo</li>
             </ul>
           </div>
-          <a href="#formularios" class="card-link">Consultar o aportar insumos →</a>
+          <a href="#formularios" class="card-link" data-i18n="eje4_link">Consultar o aportar insumos →</a>
         </article>
       </div>
     </div>
@@ -527,30 +580,30 @@
   <section id="kpi-impacto" class="kpi-band">
     <div class="container">
       <div class="section-head">
-        <h2 style="color: #ffffff;">KPIs e Impacto</h2>
-        <p style="color: #cbd5e1;">Indicadores clave por beneficiarios, especies, cantidades y tipos de atención.</p>
+        <h2 style="color: #ffffff;" data-i18n="kpi_title">KPIs e Impacto</h2>
+        <p style="color: #cbd5e1;" data-i18n="kpi_sub">Indicadores clave por beneficiarios, especies, cantidades y tipos de atención.</p>
       </div>
 
       <div class="kpi-grid">
         <div class="kpi-box">
-          <div class="kpi-num">000</div>
-          <div class="kpi-label">Beneficiarios Totales</div>
-          <div class="kpi-sub">Animales atendidos por jornada y programa</div>
+          <div class="kpi-num">0</div>
+          <div class="kpi-label" data-i18n="kpi1_label">Beneficiarios Totales</div>
+          <div class="kpi-sub" data-i18n="kpi1_sub">Animales atendidos por jornada y programa</div>
         </div>
         <div class="kpi-box">
-          <div class="kpi-num">Perros / Gatos</div>
-          <div class="kpi-label">Especies y Fauna Diversa</div>
-          <div class="kpi-sub">Clasificación por especie y tipo de caso</div>
+          <div class="kpi-num" data-i18n="kpi2_val">Perros / Gatos</div>
+          <div class="kpi-label" data-i18n="kpi2_label">Especies y Fauna Diversa</div>
+          <div class="kpi-sub" data-i18n="kpi2_sub">Clasificación por especie y tipo de caso</div>
         </div>
         <div class="kpi-box">
-          <div class="kpi-num">00</div>
-          <div class="kpi-label">Tipos de Procedimientos</div>
-          <div class="kpi-sub">Castraciones, emergencias y controles</div>
+          <div class="kpi-num">0</div>
+          <div class="kpi-label" data-i18n="kpi3_label">Tipos de Procedimientos</div>
+          <div class="kpi-sub" data-i18n="kpi3_sub">Castraciones, emergencias y controles</div>
         </div>
         <div class="kpi-box">
           <div class="kpi-num">100%</div>
-          <div class="kpi-label">Trazabilidad y Transparencia</div>
-          <div class="kpi-sub">Registro claro de recursos e impacto</div>
+          <div class="kpi-label" data-i18n="kpi4_label">Trazabilidad y Transparencia</div>
+          <div class="kpi-sub" data-i18n="kpi4_sub">Registro claro de recursos e impacto</div>
         </div>
       </div>
     </div>
@@ -559,54 +612,62 @@
   <section id="formularios" class="block">
     <div class="container">
       <div class="section-head">
-        <h2>Formularios: Inscripciones y Solicitudes</h2>
-        <p>Separa el registro a jornadas programadas de las solicitudes puntuales de procedimientos o apoyos.</p>
+        <h2 data-i18n="forms_title">Formularios: Inscripciones y Solicitudes</h2>
+        <p data-i18n="forms_sub">Separa el registro a jornadas programadas de las solicitudes puntuales de procedimientos o apoyos.</p>
       </div>
 
       <div class="two-col">
         <div class="form-box">
-          <h3>Formulario de Inscripción (Jornadas / Cupos)</h3>
-          <p>Para postular animales a fechas de castración programadas o sumarte como voluntario/aliado.</p>
-          <form onsubmit="event.preventDefault(); alert('Ejemplo demostrativo: inscripción registrada en vista previa.');">
+          <h3 data-i18n="f1_title">Formulario de Inscripción (Jornadas / Cupos)</h3>
+          <p data-i18n="f1_desc">Para postular animales a fechas de castración programadas o sumarte como voluntario/aliado.</p>
+          <form id="form-inscripcion">
             <div class="field">
-              <label for="nombre-insc">Nombre del responsable o aliado</label>
+              <label for="nombre-insc" data-i18n="f1_name_lbl">Nombre del responsable o aliado</label>
               <input id="nombre-insc" type="text" placeholder="Ej. Camila Gómez" required />
             </div>
             <div class="field">
-              <label for="tipo-insc">Tipo de inscripción</label>
+              <label for="tipo-insc" data-i18n="f1_type_lbl">Tipo de inscripción</label>
               <select id="tipo-insc">
-                <option>Jornada de castración — Perro</option>
-                <option>Jornada de castración — Gato</option>
-                <option>Fauna diversa</option>
-                <option>Voluntariado / Centro aliado</option>
+                <option value="Jornada de castración — Perro" data-i18n="f1_opt1">Jornada de castración — Perro</option>
+                <option value="Jornada de castración — Gato" data-i18n="f1_opt2">Jornada de castración — Gato</option>
+                <option value="Fauna diversa" data-i18n="f1_opt3">Fauna diversa</option>
+                <option value="Voluntariado / Centro aliado" data-i18n="f1_opt4">Voluntariado / Centro aliado</option>
               </select>
             </div>
             <div class="field">
-              <label for="nota-insc">Fecha preferida / sector / observación</label>
+              <label for="nota-insc" data-i18n="f1_note_lbl">Fecha preferida / sector / observación</label>
               <textarea id="nota-insc" rows="3" placeholder="Indica zona, edad aproximada o disponibilidad..."></textarea>
             </div>
-            <button type="submit" class="btn btn-primary">Enviar inscripción</button>
+            <div class="btn-row">
+              <button type="submit" class="btn btn-primary" data-i18n="f1_btn">Preparar inscripción</button>
+              <a id="wa-insc-link" href="https://wa.me/573126500728" target="_blank" rel="noopener" class="btn btn-secondary-light" data-i18n="btn_wa">Enviar por WhatsApp</a>
+            </div>
+            <div id="status-insc" class="form-status" hidden></div>
           </form>
         </div>
 
         <div class="form-box">
-          <h3>Formulario por Solicitud (Procedimientos / Apoyo)</h3>
-          <p>Para solicitar procedimientos específicos, reportar emergencias o consultar el banco de medicamentos.</p>
-          <form onsubmit="event.preventDefault(); alert('Ejemplo demostrativo: solicitud enviada en vista previa.');">
+          <h3 data-i18n="f2_title">Formulario por Solicitud (Procedimientos / Apoyo)</h3>
+          <p data-i18n="f2_desc">Para solicitar procedimientos específicos, reportar emergencias o consultar el banco de medicamentos.</p>
+          <form id="form-solicitud">
             <div class="field">
-              <label for="area-sol">Área de solicitud</label>
+              <label for="area-sol" data-i18n="f2_area_lbl">Área de solicitud</label>
               <select id="area-sol">
-                <option>Solicitud de procedimiento veterinario</option>
-                <option>Reporte de emergencia</option>
-                <option>Banco de medicamentos (disponibilidad / necesidad / sede)</option>
-                <option>Contacto con aliados</option>
+                <option value="Solicitud de procedimiento veterinario" data-i18n="f2_opt1">Solicitud de procedimiento veterinario</option>
+                <option value="Reporte de emergencia" data-i18n="f2_opt2">Reporte de emergencia</option>
+                <option value="Banco de medicamentos (disponibilidad / necesidad / sede)" data-i18n="f2_opt3">Banco de medicamentos (disponibilidad / necesidad / sede)</option>
+                <option value="Contacto con aliados" data-i18n="f2_opt4">Contacto con aliados</option>
               </select>
             </div>
             <div class="field">
-              <label for="detalle-sol">Detalle del caso o requerimiento</label>
+              <label for="detalle-sol" data-i18n="f2_detail_lbl">Detalle del caso o requerimiento</label>
               <textarea id="detalle-sol" rows="4" placeholder="Describe especie, urgencia, medicamento o sede..."></textarea>
             </div>
-            <button type="submit" class="btn btn-primary">Enviar solicitud</button>
+            <div class="btn-row">
+              <button type="submit" class="btn btn-primary" data-i18n="f2_btn">Preparar solicitud</button>
+              <a id="wa-sol-link" href="https://wa.me/573126500728" target="_blank" rel="noopener" class="btn btn-secondary-light" data-i18n="btn_wa">Enviar por WhatsApp</a>
+            </div>
+            <div id="status-sol" class="form-status" hidden></div>
           </form>
         </div>
       </div>
@@ -616,29 +677,11 @@
   <section id="politicas" class="block" style="padding-top: 0;">
     <div class="container">
       <div class="section-head">
-        <h2>Políticas del Programa</h2>
-        <p>Lineamientos claros para mantener orden, seguridad y bienestar animal.</p>
+        <h2 data-i18n="pol_title">Políticas del Programa</h2>
+        <p data-i18n="pol_sub">Lineamientos claros para mantener orden, seguridad, bienestar animal y protección de datos (Ley 1581 de 2012).</p>
       </div>
 
       <div class="policies-grid">
         <article class="policy-card">
-          <h3>Políticas de Inscripciones</h3>
-          <p>Condiciones de cupos, tiempos de respuesta, requisitos básicos y criterios de asignación por jornada.</p>
-        </article>
-        <article class="policy-card">
-          <h3>Políticas de Protección Animal</h3>
-          <p>Trato ético, bienestar previo y posterior, confidencialidad responsable y resguardo de fauna vulnerable.</p>
-        </article>
-        <article class="policy-card">
-          <h3>Políticas de Solicitud de Procedimientos</h3>
-          <p>Evaluación clínica, priorización de casos, manejo de insumos y protocolos de seguimiento.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <p>Fundación Data Life · Centro Veterinario y Campañas · <a href="mailto:Easywebnnow@gmail.com">Easywebnnow@gmail.com</a></p>
-  </footer>
-</body>
-</html>
+          <h3 data-i18n="pol1_title">Políticas de Inscripciones</h3>
+          <p data-i18n="pol1_
