@@ -1193,6 +1193,35 @@
         backdrop-filter: none;
       }
     }
+    backdrop-filter: none;
+      }
+    }
+
+    .legal-notice-stack {
+      display: grid;
+      gap: 14px;
+      margin-top: 16px;
+      margin-bottom: 18px;
+      text-align: left;
+    }
+
+    .legal-notice-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .legal-notice-box strong {
+      color: var(--text);
+    }
+
+    .legal-notice-box.vet-disclaimer {
+      border-left-color: #d97706;
+    }
   </style>
 </head>
 <body>
@@ -2029,6 +2058,18 @@
         <a href="legal.html#privacidad">Privacidad (Ley 1581)</a>
         <a href="legal.html#terminos">Términos</a>
         <a href="legal.html#reembolsos">Reembolsos y POL-FIN-001</a>
+      </div>
+    </div>
+
+    <div class="container legal-notice-stack">
+      <div class="legal-notice-box" role="note" aria-label="Copyright, Creative Commons and AI Provenance Notice">
+        <strong>Aviso de Propiedad Intelectual, Licencia e IA (C2PA):</strong>
+        © 2026 Fundación Data Life. Todos los derechos reservados sobre la metodología, arquitectura de datos y marca institucional. El contenido educativo y audiovisual se comparte bajo Licencia Creative Commons Atribución-NoComercial-SinDerivadas 4.0 (CC BY-NC-ND 4.0), permitiendo su difusión educativa con crédito explícito y prohibiendo su uso comercial. Las narrativas sintéticas son producidas con IA bajo supervisión humana (Human-in-the-Loop) y estándar de procedencia C2PA.
+      </div>
+
+      <div class="legal-notice-box vet-disclaimer" role="note" aria-label="Veterinary and Educational Disclaimer LEG-021">
+        <strong>Disclaimer Veterinario y Educativo (LEG-021):</strong>
+        El contenido presentado por Fundación Data Life tiene fines exclusivamente educativos, científicos y de divulgación. No sustituye el diagnóstico, consulta ni tratamiento de un médico veterinario profesional.
       </div>
     </div>
   </footer>
