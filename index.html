@@ -454,7 +454,6 @@
       color: var(--muted);
     }
 
-    /* BLOQUE DE ASIGNACIÓN DINÁMICA Y CASCADA (POL-FIN-001) */
     .cascade-panel {
       background: var(--surface-solid);
       border: 1px solid var(--border);
@@ -619,7 +618,6 @@
       margin-bottom: 0;
     }
 
-    /* VISOR QR COMPACTO Y DINÁMICO */
     .qr-compact-panel {
       margin-top: 16px;
       background: var(--surface-solid);
@@ -672,6 +670,152 @@
       font-size: 0.76rem;
       font-weight: 700;
       color: var(--primary-dark);
+    }
+
+    /* FLUJO DE AGRADECIMIENTO POST-APORTE (PRIVACIDAD PRIMERO, SIN MURO PÚBLICO) */
+    .post-donate-bar {
+      margin-top: 16px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .post-donate-bar p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      max-width: 64ch;
+    }
+
+    .thank-you-modal[hidden] {
+      display: none !important;
+    }
+
+    .thank-you-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .thank-you-dialog {
+      width: 100%;
+      max-width: 540px;
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .thank-you-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .thank-you-head h3 {
+      font-size: 1.3rem;
+      color: var(--primary-dark);
+    }
+
+    .close-icon-btn {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .thank-you-message-card {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .thank-you-message-card strong {
+      display: block;
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .thank-you-message-card p {
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    .sound-controls-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .optional-form-grid {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .field-group input {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+
+    .privacy-micro-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: #f8fafc;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+    }
+
+    .status-feedback {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+      margin-bottom: 12px;
     }
 
     .transparency-pillars {
@@ -1160,7 +1304,8 @@
       .catalog-controls,
       .project-footer,
       #cerrar-detalle,
-      #lang-toggle {
+      #lang-toggle,
+      .thank-you-modal {
         display: none !important;
       }
 
@@ -1191,9 +1336,6 @@
         page-break-inside: avoid;
         background: #ffffff;
         backdrop-filter: none;
-      }
-    }
-    backdrop-filter: none;
       }
     }
 
@@ -1679,6 +1821,21 @@
                   <span class="qr-compact-badge" id="fdl-qr-code-badge">DEFAULT_TABLE</span>
                 </div>
               </div>
+
+              <!-- FLUJO POST-APORTE: MENSAJE DE AGRADECIMIENTO + DATOS OPCIONALES TRAS LA TRANSACCIÓN -->
+              <div class="post-donate-bar" id="post-donate-bar">
+                <p data-i18n="post_donate_hint">
+                  ¿Ya completaste tu aporte o quieres ver tu mensaje de agradecimiento con sonido opcional y aviso de cierre con fotos?
+                </p>
+                <div class="actions-row">
+                  <button type="button" class="btn btn-secondary btn-sm" id="btn-open-thank-you" data-i18n="btn_open_thank_you">
+                    🐾 Ver agradecimiento y aviso opcional
+                  </button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="btn-toggle-mute" aria-pressed="false" data-i18n="btn_sound_on">
+                    🔊 Sonido activo
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -2045,6 +2202,64 @@
     </section>
   </main>
 
+  <!-- MODAL DE AGRADECIMIENTO POST-APORTE (SOLO TRAS LA TRANSACCIÓN, SIN MURO PÚBLICO) -->
+  <div id="fdl-thank-you-modal" class="thank-you-modal" role="dialog" aria-modal="true" aria-labelledby="ty-modal-title" hidden>
+    <div class="thank-you-dialog">
+      <div class="thank-you-head">
+        <div>
+          <h3 id="ty-modal-title" data-i18n="ty_title">¡Gracias por apoyar la misión!</h3>
+          <p style="font-size: 0.86rem; color: var(--muted);" id="ty-context-label"></p>
+        </div>
+        <button type="button" class="close-icon-btn" id="btn-close-thank-you" aria-label="Cerrar">✕</button>
+      </div>
+
+      <div class="thank-you-message-card">
+        <strong id="ty-greeting">Gracias por tu aporte</strong>
+        <p id="ty-body" data-i18n="ty_body">
+          Tu respaldo impulsa acciones trazables con soportes verificables. Los datos que decidas dejar aquí son opcionales y nunca se publican en un muro público.
+        </p>
+      </div>
+
+      <div class="sound-controls-box">
+        <div class="actions-row">
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-play-meow">🐱 Miau</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-play-bark">🐶 Ladrido</button>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-modal-mute" aria-pressed="false" data-i18n="btn_sound_on">
+          🔊 Sonido activo
+        </button>
+      </div>
+
+      <form id="fdl-optional-post-form">
+        <div class="optional-form-grid">
+          <div class="field-group">
+            <label for="ty-donor-name" data-i18n="lbl_opt_name">Nombre o apodo (opcional, solo para personalizar tu saludo aquí)</label>
+            <input type="text" id="ty-donor-name" maxlength="60" placeholder="Ej. Camila / Anónimo" />
+          </div>
+          <div class="field-group">
+            <label for="ty-donor-email" data-i18n="lbl_opt_email">Correo (opcional, solo para avisarte al cerrar el proyecto con enlace de fotos)</label>
+            <input type="email" id="ty-donor-email" maxlength="120" placeholder="correo@ejemplo.com" />
+          </div>
+        </div>
+
+        <div class="privacy-micro-note" data-i18n="ty_privacy_note">
+          Privacidad: no hay muro público de donantes; los datos de tarjeta nunca pasan por este sitio y el correo opcional se usa solo para el aviso de cierre con fotos del proyecto.
+        </div>
+
+        <div id="ty-feedback" class="status-feedback" role="status" aria-live="polite" hidden></div>
+
+        <div class="actions-row">
+          <button type="submit" class="btn btn-primary btn-sm" id="btn-confirm-thank-you" data-i18n="btn_confirm_ty">
+            Confirmar agradecimiento
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-continue-anon" data-i18n="btn_continue_anon">
+            Omitir / Continuar como anónimo
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <footer>
     <div class="container footer-wrap">
       <span>Fundación Data Life · NIT 902127537-1</span>
@@ -2078,6 +2293,15 @@
     const WHATSAPP_NUMBER = "573126500728";
     const PUBLIC_EMAIL = "datalifefoundation@gmail.com";
 
+    // Audios locales confirmados en la raíz del repositorio (sin usar ladrido.mpeg.mp3)
+    const AUDIO_ASSETS = {
+      meow: "./meow.mp3",
+      bark: "./ladrido.mp3"
+    };
+
+    // Destino privado opcional para aviso de cierre con fotos (se mantiene separado del feed público de saldos)
+    const CLOSURE_NOTIFY_ENDPOINT = ""; // Opcional: URL de Apps Script privado para guardar { project, name, email, lang, timestamp }
+
     // Enlaces de pago de Wompi (cuando estén vacíos, los botones usan WhatsApp como respaldo)
     const WOMPI_LINKS = {
       DEFAULT_TABLE: "https://checkout.wompi.co/l/VPOS_9M48Jb", // Enlace Wompi para Tabla Predeterminada (POL-FIN-001 / TABLA-2026-V1)
@@ -2088,9 +2312,36 @@
       "URG-VET-2027": "https://checkout.wompi.co/l/eRXnpm",  // Enlace Wompi para Urgencias Veterinarias
       "NAVIDAD-FELIZ": "https://checkout.wompi.co/l/keUTya"  // Enlace Wompi para Navidad Feliz
     };
-    const LIVE_LEDGER_URL = "https://script.google.com/macros/s/AKfycby3N-4hBYiK8a0hFVpOuO1zdLl0FC7TGdtNg2HoIR8HvkDbyOQ8quecIKL8OEbrL2879Q/exec"; // Pega aquí tu URL .../exec de Google Apps Script cuando esté publicada
+    const LIVE_LEDGER_URL = "https://script.google.com/macros/s/AKfycby3N-4hBYiK8a0hFVpOuO1zdLl0FC7TGdtNg2HoIR8HvkDbyOQ8quecIKL8OEbrL2879Q/exec";
 
     let lastRenderedTotalCop = 0;
+    let isSoundMuted = localStorage.getItem("fdl_sound_muted") === "true";
+    let alternateSoundIndex = 0;
+    const audioPlayers = {
+      meow: new Audio(AUDIO_ASSETS.meow),
+      bark: new Audio(AUDIO_ASSETS.bark)
+    };
+    audioPlayers.meow.preload = "none";
+    audioPlayers.bark.preload = "none";
+    audioPlayers.meow.volume = 0.45;
+    audioPlayers.bark.volume = 0.45;
+
+    function playAnimalSound(kind) {
+      if (isSoundMuted) return;
+      const chosenKey = kind === "meow" || kind === "bark"
+        ? kind
+        : (alternateSoundIndex++ % 2 === 0 ? "meow" : "bark");
+      const player = audioPlayers[chosenKey];
+      if (!player) return;
+      try {
+        player.pause();
+        player.currentTime = 0;
+        const playPromise = player.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+          playPromise.catch(() => {});
+        }
+      } catch (_) {}
+    }
 
     function formatCop(amount) {
       const safeNum = Math.max(0, Math.round(Number(amount) || 0));
@@ -2220,6 +2471,17 @@
         qr_box_title: "Official Wompi Payment QR",
         qr_open_link: "Open Wompi link ↗",
         support_proj_link: "Support this project (Link & QR)",
+        post_donate_hint: "Already completed your contribution or want to view your thank-you message with optional sound and photo closure notice?",
+        btn_open_thank_you: "🐾 Thank-you & optional notice",
+        btn_sound_on: "🔊 Sound on",
+        btn_sound_off: "🔇 Sound muted",
+        ty_title: "Thank you for supporting the mission!",
+        ty_body: "Your contribution supports verifiable, traceable action. Any details you share here are optional and never displayed on a public wall.",
+        lbl_opt_name: "Name or nickname (optional, only to personalize your greeting here)",
+        lbl_opt_email: "Email (optional, only to notify you when the project closes with a photo link)",
+        ty_privacy_note: "Privacy: there is no public donor wall; card details never pass through this page and optional email is used only for the project closure photo notice.",
+        btn_confirm_ty: "Confirm thank-you",
+        btn_continue_anon: "Skip / Continue anonymously",
         hero_title: "Our books are public. Real impact you can verify.",
         hero_desc: "Data Life Foundation turns data, verifiable records, and community action into real impact for animal welfare, vulnerable communities, and the environment.",
         pillar1_title: "Who are we?",
@@ -2438,6 +2700,17 @@
         qr_box_title: "Código QR Oficial de Pago (Wompi)",
         qr_open_link: "Abrir link de Wompi ↗",
         support_proj_link: "Apoyar este proyecto (Link y QR)",
+        post_donate_hint: "¿Ya completaste tu aporte o quieres ver tu mensaje de agradecimiento con sonido opcional y aviso de cierre con fotos?",
+        btn_open_thank_you: "🐾 Ver agradecimiento y aviso opcional",
+        btn_sound_on: "🔊 Sonido activo",
+        btn_sound_off: "🔇 Sonido silenciado",
+        ty_title: "¡Gracias por apoyar la misión!",
+        ty_body: "Tu aporte impulsa acciones trazables con soportes verificables. Los datos que decidas dejar aquí son opcionales y nunca se publican en un muro público.",
+        lbl_opt_name: "Nombre o apodo (opcional, solo para personalizar tu saludo aquí)",
+        lbl_opt_email: "Correo (opcional, solo para avisarte al cerrar el proyecto con enlace de fotos)",
+        ty_privacy_note: "Privacidad: no existe muro público de nombres; los datos de tarjeta nunca pasan por este sitio y el correo opcional se usa solo para el aviso de cierre con fotos del proyecto.",
+        btn_confirm_ty: "Confirmar agradecimiento",
+        btn_continue_anon: "Omitir / Continuar como anónimo",
         hero_title: "Nuestras cuentas son públicas. Impacto real que puedes verificar.",
         hero_desc: "Fundación Data Life transforma datos, registros verificables y acción comunitaria en impacto real para el bienestar animal, las comunidades vulnerables y el medio ambiente.",
         pillar1_title: "¿Quiénes somos?",
@@ -2927,6 +3200,166 @@
     const qrBadgeEl = document.getElementById("fdl-qr-code-badge");
     const qrDescEl = document.getElementById("fdl-qr-desc");
 
+    const thankYouModal = document.getElementById("fdl-thank-you-modal");
+    const btnOpenThankYou = document.getElementById("btn-open-thank-you");
+    const btnCloseThankYou = document.getElementById("btn-close-thank-you");
+    const btnContinueAnon = document.getElementById("btn-continue-anon");
+    const optionalPostForm = document.getElementById("fdl-optional-post-form");
+    const tyDonorNameInput = document.getElementById("ty-donor-name");
+    const tyDonorEmailInput = document.getElementById("ty-donor-email");
+    const tyGreetingEl = document.getElementById("ty-greeting");
+    const tyContextEl = document.getElementById("ty-context-label");
+    const tyFeedbackEl = document.getElementById("ty-feedback");
+    const btnPlayMeow = document.getElementById("btn-play-meow");
+    const btnPlayBark = document.getElementById("btn-play-bark");
+    const btnToggleMute = document.getElementById("btn-toggle-mute");
+    const btnModalMute = document.getElementById("btn-modal-mute");
+
+    function syncMuteButtons() {
+      const labelKey = isSoundMuted ? "btn_sound_off" : "btn_sound_on";
+      const labelText = t(labelKey);
+      if (btnToggleMute) {
+        btnToggleMute.textContent = labelText;
+        btnToggleMute.setAttribute("aria-pressed", String(isSoundMuted));
+      }
+      if (btnModalMute) {
+        btnModalMute.textContent = labelText;
+        btnModalMute.setAttribute("aria-pressed", String(isSoundMuted));
+      }
+    }
+
+    function toggleSoundMute() {
+      isSoundMuted = !isSoundMuted;
+      localStorage.setItem("fdl_sound_muted", String(isSoundMuted));
+      syncMuteButtons();
+      if (!isSoundMuted) {
+        playAnimalSound("meow");
+      }
+    }
+
+    function refreshThankYouGreeting() {
+      const cleanName = (tyDonorNameInput?.value || "").trim();
+      if (tyGreetingEl) {
+        if (cleanName) {
+          tyGreetingEl.textContent = currentLang === "es"
+            ? `¡Gracias, ${cleanName}! Tu aporte suma.`
+            : `Thank you, ${cleanName}! Your contribution counts.`;
+        } else {
+          tyGreetingEl.textContent = currentLang === "es"
+            ? "¡Gracias por tu aporte anónimo o general!"
+            : "Thank you for your contribution!";
+        }
+      }
+      if (tyContextEl) {
+        const targetLabel = activeQrKey === "DEFAULT_TABLE"
+          ? "TABLA-2026-V1 (45% / 25% / 20% / 10%)"
+          : activeQrKey;
+        tyContextEl.textContent = currentLang === "es"
+          ? `Destino seleccionado: ${targetLabel}`
+          : `Selected destination: ${targetLabel}`;
+      }
+    }
+
+    function openThankYouModal(shouldPlaySound = false) {
+      if (!thankYouModal) return;
+      if (tyFeedbackEl) {
+        tyFeedbackEl.hidden = true;
+        tyFeedbackEl.textContent = "";
+      }
+      refreshThankYouGreeting();
+      thankYouModal.hidden = false;
+      if (shouldPlaySound) {
+        playAnimalSound("alternate");
+      }
+    }
+
+    function closeThankYouModal() {
+      if (!thankYouModal) return;
+      thankYouModal.hidden = true;
+    }
+
+    if (btnOpenThankYou) {
+      btnOpenThankYou.addEventListener("click", () => openThankYouModal(true));
+    }
+    if (btnCloseThankYou) {
+      btnCloseThankYou.addEventListener("click", closeThankYouModal);
+    }
+    if (btnContinueAnon) {
+      btnContinueAnon.addEventListener("click", () => {
+        if (tyDonorNameInput) tyDonorNameInput.value = "";
+        if (tyDonorEmailInput) tyDonorEmailInput.value = "";
+        refreshThankYouGreeting();
+        playAnimalSound("bark");
+        if (tyFeedbackEl) {
+          tyFeedbackEl.hidden = false;
+          tyFeedbackEl.textContent = currentLang === "es"
+            ? "Continuando de forma anónima. ¡Gracias por apoyar!"
+            : "Continuing anonymously. Thank you for your support!";
+        }
+      });
+    }
+    if (thankYouModal) {
+      thankYouModal.addEventListener("click", (e) => {
+        if (e.target === thankYouModal) closeThankYouModal();
+      });
+    }
+    if (tyDonorNameInput) {
+      tyDonorNameInput.addEventListener("input", refreshThankYouGreeting);
+    }
+    if (btnPlayMeow) {
+      btnPlayMeow.addEventListener("click", () => playAnimalSound("meow"));
+    }
+    if (btnPlayBark) {
+      btnPlayBark.addEventListener("click", () => playAnimalSound("bark"));
+    }
+    if (btnToggleMute) {
+      btnToggleMute.addEventListener("click", toggleSoundMute);
+    }
+    if (btnModalMute) {
+      btnModalMute.addEventListener("click", toggleSoundMute);
+    }
+
+    if (optionalPostForm) {
+      optionalPostForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const nameVal = (tyDonorNameInput?.value || "").trim();
+        const emailVal = (tyDonorEmailInput?.value || "").trim();
+        refreshThankYouGreeting();
+        playAnimalSound("alternate");
+
+        if (emailVal && CLOSURE_NOTIFY_ENDPOINT) {
+          try {
+            await fetch(CLOSURE_NOTIFY_ENDPOINT, {
+              method: "POST",
+              mode: "no-cors",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                type: "project_closure_photo_notice",
+                project: activeQrKey,
+                name: nameVal || null,
+                email: emailVal,
+                lang: currentLang,
+                submitted_at: new Date().toISOString()
+              })
+            });
+          } catch (_) {}
+        }
+
+        if (tyFeedbackEl) {
+          tyFeedbackEl.hidden = false;
+          if (emailVal) {
+            tyFeedbackEl.textContent = currentLang === "es"
+              ? "Agradecimiento confirmado. Guardamos tu correo de forma privada solo para avisarte al cerrar el proyecto con enlace de fotos."
+              : "Thank-you confirmed. Your email is noted privately only for the project closure photo link notice.";
+          } else {
+            tyFeedbackEl.textContent = currentLang === "es"
+              ? "Agradecimiento confirmado. No se registró correo adicional."
+              : "Thank-you confirmed. No extra email was stored.";
+          }
+        }
+      });
+    }
+
     function t(key) {
       return (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || key;
     }
@@ -3205,6 +3638,8 @@
       });
 
       langToggleBtn.textContent = lang === "en" ? "🌐 EN | ES" : "🌐 ES | EN";
+      syncMuteButtons();
+      refreshThankYouGreeting();
       updateDynamicLinks();
       renderProyectos();
 
