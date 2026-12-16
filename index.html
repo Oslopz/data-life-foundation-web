@@ -212,13 +212,18 @@
       color: var(--text);
     }
 
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
     .btn-primary {
       background-color: var(--primary);
       color: #ffffff;
       border-color: var(--primary);
     }
 
-    .btn-primary:hover {
+    .btn-primary:hover:not(:disabled) {
       background-color: var(--primary-dark);
     }
 
@@ -228,7 +233,7 @@
       border-color: var(--border);
     }
 
-    .btn-secondary:hover,
+    .btn-secondary:hover:not(:disabled),
     .btn-secondary.active {
       border-color: var(--primary);
       background-color: #f0fdfa;
@@ -801,6 +806,10 @@
       font-size: 0.92rem;
     }
 
+    .field-group input:invalid:not(:placeholder-shown) {
+      border-color: #dc2626;
+    }
+
     .privacy-micro-note {
       font-size: 0.8rem;
       color: var(--muted);
@@ -816,6 +825,10 @@
       font-weight: 600;
       color: var(--primary-dark);
       margin-bottom: 12px;
+    }
+
+    .status-feedback.error-msg {
+      color: #b91c1c;
     }
 
     .transparency-pillars {
@@ -1883,6 +1896,7 @@
         </div>
       </div>
     </section>
+
     <!-- PROJECTS CATALOG & DETAIL -->
     <section id="proyectos">
       <div class="container">
@@ -2200,6 +2214,7 @@
       </div>
     </section>
   </main>
+
   <!-- MODAL DE AGRADECIMIENTO POST-APORTE (SOLO TRAS LA TRANSACCIÓN, SIN MURO PÚBLICO) -->
   <div id="fdl-thank-you-modal" class="thank-you-modal" role="dialog" aria-modal="true" aria-labelledby="ty-modal-title" hidden>
     <div class="thank-you-dialog">
@@ -2228,15 +2243,15 @@
         </button>
       </div>
 
-      <form id="fdl-optional-post-form">
+      <form id="fdl-optional-post-form" novalidate>
         <div class="optional-form-grid">
           <div class="field-group">
             <label for="ty-donor-name" data-i18n="lbl_opt_name">Nombre o apodo (opcional, solo para personalizar tu saludo aquí)</label>
-            <input type="text" id="ty-donor-name" maxlength="60" placeholder="Ej. Camila / Anónimo" />
+            <input type="text" id="ty-donor-name" maxlength="60" autocomplete="off" placeholder="Ej. Camila / Anónimo" />
           </div>
           <div class="field-group">
             <label for="ty-donor-email" data-i18n="lbl_opt_email">Correo (opcional, solo para avisarte al cerrar el proyecto con enlace de fotos)</label>
-            <input type="email" id="ty-donor-email" maxlength="120" placeholder="correo@ejemplo.com" />
+            <input type="email" id="ty-donor-email" maxlength="120" autocomplete="off" placeholder="correo@ejemplo.com" />
           </div>
         </div>
 
@@ -2299,8 +2314,9 @@
       bark: "./ladrido.mp3"
     };
 
-    // Destino privado opcional para aviso de cierre con fotos (se mantiene separado del feed público de saldos)
-    const CLOSURE_NOTIFY_ENDPOINT = "https://script.google.com/macros/s/AKfycby3N-4hBYiK8a0hFVpOuO1zdLl0FC7TGdtNg2HoIR8HvkDbyOQ8quecIKL8OEbrL2879Q/exec"; // Opcional: URL de Apps Script privado para guardar { project, name, email, lang, timestamp }
+    // Endpoint de Google Apps Script (FDL_Ledger_Webhook) que enruta eventos anónimos vs. privados con PII
+    const CLOSURE_NOTIFY_ENDPOINT = "https://script.google.com/macros/s/AKfycby3N-4hBYiK8a0hFVpOuO1zdLl0FC7TGdtNg2HoIR8HvkDbyOQ8quecIKL8OEbrL2879Q/exec";
+    const LIVE_LEDGER_URL = "https://script.google.com/macros/s/AKfycby3N-4hBYiK8a0hFVpOuO1zdLl0FC7TGdtNg2HoIR8HvkDbyOQ8quecIKL8OEbrL2879Q/exec";
 
     // Enlaces de pago de Wompi (cuando estén vacíos, los botones usan WhatsApp como respaldo)
     const WOMPI_LINKS = {
@@ -2312,11 +2328,13 @@
       "URG-VET-2027": "https://checkout.wompi.co/l/eRXnpm",  // Enlace Wompi para Urgencias Veterinarias
       "NAVIDAD-FELIZ": "https://checkout.wompi.co/l/keUTya"  // Enlace Wompi para Navidad Feliz
     };
-    const LIVE_LEDGER_URL = "https://script.google.com/macros/s/AKfycby3N-4hBYiK8a0hFVpOuO1zdLl0FC7TGdtNg2HoIR8HvkDbyOQ8quecIKL8OEbrL2879Q/exec";
 
     let lastRenderedTotalCop = 0;
     let isSoundMuted = localStorage.getItem("fdl_sound_muted") === "true";
     let alternateSoundIndex = 0;
+    let currentThankYouEventId = "";
+    let isSubmittingThankYou = false;
+
     const audioPlayers = {
       meow: new Audio(AUDIO_ASSETS.meow),
       bark: new Audio(AUDIO_ASSETS.bark)
@@ -2325,6 +2343,26 @@
     audioPlayers.bark.preload = "none";
     audioPlayers.meow.volume = 0.45;
     audioPlayers.bark.volume = 0.45;
+
+    function generateEventUuid() {
+      if (window.crypto && typeof window.crypto.randomUUID === "function") {
+        return window.crypto.randomUUID();
+      }
+      return "evt-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
+    }
+
+    function isValidEmailFormat(email) {
+      if (!email) return false;
+      return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim());
+    }
+
+    function getNormalizedTelemetryContext() {
+      const isDefault = activeQrKey === "DEFAULT_TABLE" || !WOMPI_LINKS[activeQrKey];
+      return {
+        allocation_mode: isDefault ? "default_table" : "directed_100",
+        project_code: isDefault ? "ALL_TABLE" : activeQrKey
+      };
+    }
 
     function playAnimalSound(kind) {
       if (isSoundMuted) return;
@@ -3212,6 +3250,7 @@
     const btnOpenThankYou = document.getElementById("btn-open-thank-you");
     const btnCloseThankYou = document.getElementById("btn-close-thank-you");
     const btnContinueAnon = document.getElementById("btn-continue-anon");
+    const btnConfirmThankYou = document.getElementById("btn-confirm-thank-you");
     const optionalPostForm = document.getElementById("fdl-optional-post-form");
     const tyDonorNameInput = document.getElementById("ty-donor-name");
     const tyDonorEmailInput = document.getElementById("ty-donor-email");
@@ -3270,8 +3309,12 @@
 
     function openThankYouModal(shouldPlaySound = false) {
       if (!thankYouModal) return;
+      currentThankYouEventId = generateEventUuid();
+      isSubmittingThankYou = false;
+      if (btnConfirmThankYou) btnConfirmThankYou.disabled = false;
       if (tyFeedbackEl) {
         tyFeedbackEl.hidden = true;
+        tyFeedbackEl.classList.remove("error-msg");
         tyFeedbackEl.textContent = "";
       }
       refreshThankYouGreeting();
@@ -3286,6 +3329,35 @@
       thankYouModal.hidden = true;
     }
 
+    async function sendPostThankYouTelemetry({ nameVal, emailVal }) {
+      if (!CLOSURE_NOTIFY_ENDPOINT) return;
+      const ctx = getNormalizedTelemetryContext();
+      const eventId = currentThankYouEventId || generateEventUuid();
+      const hasEmail = Boolean(emailVal);
+
+      const payload = {
+        type: "project_closure_photo_notice",
+        event_id: eventId,
+        allocation_mode: ctx.allocation_mode,
+        project_code: ctx.project_code,
+        project: ctx.project_code,
+        opted_in_closure: hasEmail,
+        name: nameVal || null,
+        email: hasEmail ? emailVal : null,
+        lang: currentLang,
+        submitted_at: new Date().toISOString()
+      };
+
+      try {
+        await fetch(CLOSURE_NOTIFY_ENDPOINT, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+      } catch (_) {}
+    }
+
     if (btnOpenThankYou) {
       btnOpenThankYou.addEventListener("click", () => openThankYouModal(true));
     }
@@ -3293,16 +3365,24 @@
       btnCloseThankYou.addEventListener("click", closeThankYouModal);
     }
     if (btnContinueAnon) {
-      btnContinueAnon.addEventListener("click", () => {
+      btnContinueAnon.addEventListener("click", async () => {
+        if (isSubmittingThankYou) return;
+        isSubmittingThankYou = true;
         if (tyDonorNameInput) tyDonorNameInput.value = "";
         if (tyDonorEmailInput) tyDonorEmailInput.value = "";
         refreshThankYouGreeting();
         playAnimalSound("bark");
+
+        await sendPostThankYouTelemetry({ nameVal: "", emailVal: "" });
+        currentThankYouEventId = generateEventUuid();
+        isSubmittingThankYou = false;
+
         if (tyFeedbackEl) {
           tyFeedbackEl.hidden = false;
+          tyFeedbackEl.classList.remove("error-msg");
           tyFeedbackEl.textContent = currentLang === "es"
-            ? "Continuando de forma anónima. ¡Gracias por apoyar!"
-            : "Continuing anonymously. Thank you for your support!";
+            ? "Continuando de forma anónima (sin registrar datos personales). ¡Gracias por apoyar!"
+            : "Continuing anonymously (no personal data recorded). Thank you for your support!";
         }
       });
     }
@@ -3330,39 +3410,49 @@
     if (optionalPostForm) {
       optionalPostForm.addEventListener("submit", async (e) => {
         e.preventDefault();
+        if (isSubmittingThankYou) return;
+
         const nameVal = (tyDonorNameInput?.value || "").trim();
-        const emailVal = (tyDonorEmailInput?.value || "").trim();
+        const emailVal = (tyDonorEmailInput?.value || "").trim().toLowerCase();
+
+        if (emailVal && !isValidEmailFormat(emailVal)) {
+          if (tyFeedbackEl) {
+            tyFeedbackEl.hidden = false;
+            tyFeedbackEl.classList.add("error-msg");
+            tyFeedbackEl.textContent = currentLang === "es"
+              ? "Por favor verifica el formato del correo electrónico o déjalo vacío para continuar como anónimo."
+              : "Please check the email format or leave it blank to continue anonymously.";
+          }
+          if (tyDonorEmailInput) tyDonorEmailInput.focus();
+          return;
+        }
+
+        isSubmittingThankYou = true;
+        if (btnConfirmThankYou) btnConfirmThankYou.disabled = true;
+
         refreshThankYouGreeting();
         playAnimalSound("alternate");
 
-        if (emailVal && CLOSURE_NOTIFY_ENDPOINT) {
-          try {
-            await fetch(CLOSURE_NOTIFY_ENDPOINT, {
-              method: "POST",
-              mode: "no-cors",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                type: "project_closure_photo_notice",
-                project: activeQrKey,
-                name: nameVal || null,
-                email: emailVal,
-                lang: currentLang,
-                submitted_at: new Date().toISOString()
-              })
-            });
-          } catch (_) {}
-        }
+        await sendPostThankYouTelemetry({ nameVal, emailVal });
+
+        // Limpia inmediatamente PII de los inputs del DOM y renueva event_id para evitar duplicados
+        if (tyDonorNameInput) tyDonorNameInput.value = "";
+        if (tyDonorEmailInput) tyDonorEmailInput.value = "";
+        currentThankYouEventId = generateEventUuid();
+        isSubmittingThankYou = false;
+        if (btnConfirmThankYou) btnConfirmThankYou.disabled = false;
 
         if (tyFeedbackEl) {
           tyFeedbackEl.hidden = false;
+          tyFeedbackEl.classList.remove("error-msg");
           if (emailVal) {
             tyFeedbackEl.textContent = currentLang === "es"
-              ? "Agradecimiento confirmado. Guardamos tu correo de forma privada solo para avisarte al cerrar el proyecto con enlace de fotos."
-              : "Thank-you confirmed. Your email is noted privately only for the project closure photo link notice.";
+              ? "Agradecimiento confirmado. Enviamos tu correo al registro privado exclusivo para avisarte al cerrar el proyecto con enlace de fotos."
+              : "Thank-you confirmed. Your email was sent to our private registry solely for the project closure photo link notice.";
           } else {
             tyFeedbackEl.textContent = currentLang === "es"
-              ? "Agradecimiento confirmado. No se registró correo adicional."
-              : "Thank-you confirmed. No extra email was stored.";
+              ? "Agradecimiento confirmado de forma anónima. No se registró correo adicional."
+              : "Thank-you confirmed anonymously. No extra email was stored.";
           }
         }
       });
