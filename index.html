@@ -1663,48 +1663,48 @@
           <!-- RECAUDO VERIFICADO EN TIEMPO REAL -->
           <div class="cascade-panel" id="recaudo-tiempo-real">
             <div class="cascade-header">
-              <h3>Recaudo Verificado en Tiempo Real (COP)</h3>
-              <p>
-                Acumulado calculado a partir de transacciones aprobadas y conciliadas. Cada aporte suma al total general y se asigna al proyecto elegido (100% neto) o según la tabla vigente <code>TABLA-2026-V1</code> (45% PRJ-01 / 25% PRJ-02 / 20% PRJ-03 / 10% PRJ-04).
+              <h3 data-i18n="live_title">Verified Real-Time Fundraising (COP)</h3>
+              <p data-i18n="live_desc">
+                Cumulative total calculated from approved and reconciled transactions. Each contribution adds to the general total and is allocated to the chosen project (100% net) or according to the active table TABLA-2026-V1 (45% PRJ-01 / 25% PRJ-02 / 20% PRJ-03 / 10% PRJ-04).
               </p>
-              <span class="table-tag" id="ledger-sync-status">Estado: Esperando sincronización inicial ($ 0 COP)</span>
+              <span class="table-tag" id="ledger-sync-status">Status: Waiting for initial sync ($ 0 COP)</span>
             </div>
 
             <div class="dashboard-kpis" style="margin-bottom: 18px;">
               <div class="dash-kpi-card">
                 <div class="dash-kpi-val" id="kpi-total-general">$ 0</div>
-                <div class="dash-kpi-label">Total general verificado</div>
-                <div class="dash-kpi-sub">Suma de aportes aprobados (COP)</div>
+                <div class="dash-kpi-label" data-i18n="live_total_label">Total general verificado</div>
+                <div class="dash-kpi-sub" data-i18n="live_total_sub">Suma de aportes aprobados (COP)</div>
               </div>
               <div class="dash-kpi-card">
                 <div class="dash-kpi-val" id="kpi-prj-01">$ 0</div>
-                <div class="dash-kpi-label">PRJ-01 · El Parque es mi Hogar</div>
-                <div class="dash-kpi-sub">100% directo + 45% tabla</div>
+                <div class="dash-kpi-label" data-i18n="live_p1_label">PRJ-01 · El Parque es mi Hogar</div>
+                <div class="dash-kpi-sub" data-i18n="live_p1_sub">100% directo + 45% tabla</div>
               </div>
               <div class="dash-kpi-card">
                 <div class="dash-kpi-val" id="kpi-prj-02">$ 0</div>
-                <div class="dash-kpi-label">PRJ-02 · Alivio Inmediato</div>
-                <div class="dash-kpi-sub">100% directo + 25% tabla</div>
+                <div class="dash-kpi-label" data-i18n="live_p2_label">PRJ-02 · Alivio Inmediato</div>
+                <div class="dash-kpi-sub" data-i18n="live_p2_sub">100% directo + 25% tabla</div>
               </div>
               <div class="dash-kpi-card">
                 <div class="dash-kpi-val" id="kpi-prj-03">$ 0</div>
-                <div class="dash-kpi-label">PRJ-03 · Economía Circular</div>
-                <div class="dash-kpi-sub">100% directo + 20% tabla</div>
+                <div class="dash-kpi-label" data-i18n="live_p3_label">PRJ-03 · Economía Circular</div>
+                <div class="dash-kpi-sub" data-i18n="live_p3_sub">100% directo + 20% tabla</div>
               </div>
               <div class="dash-kpi-card">
                 <div class="dash-kpi-val" id="kpi-prj-04">$ 0</div>
-                <div class="dash-kpi-label">PRJ-04 · Base Humana y Edu</div>
-                <div class="dash-kpi-sub">100% directo + 10% tabla</div>
+                <div class="dash-kpi-label" data-i18n="live_p4_label">PRJ-04 · Base Humana y Edu</div>
+                <div class="dash-kpi-sub" data-i18n="live_p4_sub">100% directo + 10% tabla</div>
               </div>
               <div class="dash-kpi-card">
                 <div class="dash-kpi-val" id="kpi-otros-proyectos">$ 0</div>
-                <div class="dash-kpi-label">URG-VET-2027 y NAVIDAD-FELIZ</div>
-                <div class="dash-kpi-sub">Aportes directos a iniciativas</div>
+                <div class="dash-kpi-label" data-i18n="live_other_label">URG-VET-2027 y NAVIDAD-FELIZ</div>
+                <div class="dash-kpi-sub" data-i18n="live_other_sub">Aportes directos a iniciativas</div>
               </div>
             </div>
 
             <div class="actions-row">
-              <button type="button" class="btn btn-secondary btn-sm" id="btn-refresh-ledger">🔄 Actualizar saldo ahora</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-refresh-ledger" data-i18n="btn_refresh_ledger">🔄 Actualizar saldo ahora</button>
             </div>
           </div>
 
@@ -1911,7 +1911,7 @@
             <div class="actions-row" role="group" aria-label="Quick status filter">
               <button type="button" class="btn btn-secondary" data-quick-status="Activo" data-i18n="q_active">Active</button>
               <button type="button" class="btn btn-secondary" data-quick-status="Finalizado" data-i18n="q_finished">Completed</button>
-              <button type="button" class="btn btn-secondary active" data-quick-status="Todos" data-i18n="q_all">All</button>
+              <button type="button" class="btn btn-secondary" data-quick-status="Todos" data-i18n="q_all">All</button>
             </div>
 
             <div class="filters-grid">
@@ -2235,8 +2235,8 @@
 
       <div class="sound-controls-box">
         <div class="actions-row">
-          <button type="button" class="btn btn-secondary btn-sm" id="btn-play-meow">🐱 Miau</button>
-          <button type="button" class="btn btn-secondary btn-sm" id="btn-play-bark">🐶 Ladrido</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-play-meow" data-i18n="btn_play_meow">🐱 Miau</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-play-bark" data-i18n="btn_play_bark">🐶 Ladrido</button>
         </div>
         <button type="button" class="btn btn-secondary btn-sm" id="btn-modal-mute" aria-pressed="false" data-i18n="btn_sound_on">
           🔊 Sonido activo
@@ -2247,11 +2247,11 @@
         <div class="optional-form-grid">
           <div class="field-group">
             <label for="ty-donor-name" data-i18n="lbl_opt_name">Nombre o apodo (opcional, solo para personalizar tu saludo aquí)</label>
-            <input type="text" id="ty-donor-name" maxlength="60" autocomplete="off" placeholder="Ej. Camila / Anónimo" />
+            <input type="text" id="ty-donor-name" maxlength="60" autocomplete="off" placeholder="Ej. Camila / Anónimo" data-i18n-placeholder="ph_opt_name" />
           </div>
           <div class="field-group">
             <label for="ty-donor-email" data-i18n="lbl_opt_email">Correo (opcional, solo para avisarte al cerrar el proyecto con enlace de fotos)</label>
-            <input type="email" id="ty-donor-email" maxlength="120" autocomplete="off" placeholder="correo@ejemplo.com" />
+            <input type="email" id="ty-donor-email" maxlength="120" autocomplete="off" placeholder="correo@ejemplo.com" data-i18n-placeholder="ph_opt_email" />
           </div>
         </div>
 
@@ -2283,9 +2283,9 @@
         <a href="https://www.youtube.com/@DataLifeFoundation/playlists" target="_blank" rel="noopener">YouTube Playlists 🎬</a>
         <a href="https://www.tiktok.com/@datalifefoundation.org" target="_blank" rel="noopener">TikTok 🎵</a>
         <a href="#politicas" data-i18n="nav_policies">Site Policies</a>
-        <a href="legal.html#privacidad">Privacidad (Ley 1581)</a>
-        <a href="legal.html#terminos">Términos</a>
-        <a href="legal.html#reembolsos">Reembolsos y POL-FIN-001</a>
+        <a href="legal.html#privacidad" data-i18n="foot_privacy">Privacidad (Ley 1581)</a>
+        <a href="legal.html#terminos" data-i18n="foot_terms">Términos</a>
+        <a href="legal.html#reembolsos" data-i18n="foot_refunds">Reembolsos y POL-FIN-001</a>
         <a href="./Dossier Público de Transparencia e Impacto v3.0 - Animal Perspectives.pdf" target="_blank" rel="noopener noreferrer">Dossier ES (PDF)</a>
         <a href="./Public Transparency &amp; Impact Dossier v3.0 - Animal Perspectives (English).pdf" target="_blank" rel="noopener noreferrer">Dossier EN (PDF)</a>
       </div>
@@ -2293,13 +2293,13 @@
 
     <div class="container legal-notice-stack">
       <div class="legal-notice-box" role="note" aria-label="Copyright, Creative Commons and AI Provenance Notice">
-        <strong>Aviso de Propiedad Intelectual, Licencia e IA (C2PA):</strong>
-        © 2026 Fundación Data Life. Todos los derechos reservados sobre la metodología, arquitectura de datos y marca institucional. El contenido educativo y audiovisual se comparte bajo Licencia Creative Commons Atribución-NoComercial-SinDerivadas 4.0 (CC BY-NC-ND 4.0), permitiendo su difusión educativa con crédito explícito y prohibiendo su uso comercial. Las narrativas sintéticas son producidas con IA bajo supervisión humana (Human-in-the-Loop) y estándar de procedencia C2PA.
+        <strong data-i18n="ip_notice_title">Aviso de Propiedad Intelectual, Licencia e IA (C2PA):</strong>
+        <span data-i18n="ip_notice_body">© 2026 Fundación Data Life. Todos los derechos reservados sobre la metodología, arquitectura de datos y marca institucional. El contenido educativo y audiovisual se comparte bajo Licencia Creative Commons Atribución-NoComercial-SinDerivadas 4.0 (CC BY-NC-ND 4.0), permitiendo su difusión educativa con crédito explícito y prohibiendo su uso comercial. Las narrativas sintéticas son producidas con IA bajo supervisión humana (Human-in-the-Loop) y estándar de procedencia C2PA.</span>
       </div>
 
       <div class="legal-notice-box vet-disclaimer" role="note" aria-label="Veterinary and Educational Disclaimer LEG-021">
-        <strong>Descargo de responsabilidad Veterinario y Educativo:</strong>
-        El contenido presentado por Fundación Data Life tiene fines exclusivamente educativos, científicos y de divulgación. No sustituye el diagnóstico, consulta ni tratamiento de un médico veterinario profesional.
+        <strong data-i18n="vet_notice_title">Descargo de responsabilidad Veterinario y Educativo:</strong>
+        <span data-i18n="vet_notice_body">El contenido presentado por Fundación Data Life tiene fines exclusivamente educativos, científicos y de divulgación. No sustituye el diagnóstico, consulta ni tratamiento de un médico veterinario profesional.</span>
       </div>
     </div>
   </footer>
@@ -2334,6 +2334,7 @@
     let alternateSoundIndex = 0;
     let currentThankYouEventId = "";
     let isSubmittingThankYou = false;
+    let lastThankYouTrigger = null;
 
     const audioPlayers = {
       meow: new Audio(AUDIO_ASSETS.meow),
@@ -2383,7 +2384,8 @@
 
     function formatCop(amount) {
       const safeNum = Math.max(0, Math.round(Number(amount) || 0));
-      return "$ " + safeNum.toLocaleString("es-CO");
+      const locale = currentLang === "en" ? "en-US" : "es-CO";
+      return "$ " + safeNum.toLocaleString(locale);
     }
 
     function applyLedgerData(data) {
@@ -2424,8 +2426,11 @@
       if (elOtros) elOtros.textContent = formatCop(otrosSum);
 
       if (elStatus) {
-        const stamp = data.cutoff_updated_at ? new Date(data.cutoff_updated_at).toLocaleString("es-CO") : "actualizado";
-        elStatus.textContent = `Verificado · Corte: ${stamp}`;
+        const locale = currentLang === "en" ? "en-US" : "es-CO";
+        const stamp = data.cutoff_updated_at
+          ? new Date(data.cutoff_updated_at).toLocaleString(locale)
+          : t("ledger_updated_word");
+        elStatus.textContent = `${t("ledger_verified_prefix")} · ${t("ledger_cutoff_prefix")}: ${stamp}`;
       }
     }
 
@@ -2433,20 +2438,20 @@
       const elStatus = document.getElementById("ledger-sync-status");
       if (!LIVE_LEDGER_URL) {
         if (elStatus) {
-          elStatus.textContent = "Pendiente vincular feed en vivo · Corte base: $ 0 COP";
+          elStatus.textContent = t("ledger_pending_feed");
         }
         return;
       }
 
       try {
-        if (elStatus) elStatus.textContent = "Sincronizando saldo verificado...";
+        if (elStatus) elStatus.textContent = t("ledger_syncing");
         const res = await fetch(LIVE_LEDGER_URL, { cache: "no-store" });
         if (!res.ok) throw new Error("HTTP " + res.status);
         const json = await res.json();
         applyLedgerData(json);
       } catch (err) {
         if (elStatus) {
-          elStatus.textContent = "Sin conexión al feed en este momento · Se conserva último saldo verificado";
+          elStatus.textContent = t("ledger_offline_keep");
         }
       }
     }
@@ -2455,9 +2460,6 @@
     if (btnRefreshLedger) {
       btnRefreshLedger.addEventListener("click", fetchLiveLedger);
     }
-
-    fetchLiveLedger();
-    setInterval(fetchLiveLedger, 30000);
 
     const I18N = {
       en: {
@@ -2477,6 +2479,27 @@
         legal1_loc_lbl: "Location:",
         legal2_arco_note: "Law 1581 of 2012 (Colombia): inquiries up to 10 business days and ARCO claims up to 15 business days via datalifefoundation@gmail.com or datafaunalife@gmail.com.",
         opt_cat_hr: "Human Resource & Care Team",
+        live_title: "Verified Real-Time Fundraising (COP)",
+        live_desc: "Cumulative total calculated from approved and reconciled transactions. Each contribution adds to the general total and is allocated to the chosen project (100% net) or according to the active table TABLA-2026-V1 (45% PRJ-01 / 25% PRJ-02 / 20% PRJ-03 / 10% PRJ-04).",
+        live_total_label: "Verified general total",
+        live_total_sub: "Sum of approved contributions (COP)",
+        live_p1_label: "PRJ-01 · The Park is my Home",
+        live_p1_sub: "100% direct + 45% table",
+        live_p2_label: "PRJ-02 · Immediate Relief",
+        live_p2_sub: "100% direct + 25% table",
+        live_p3_label: "PRJ-03 · Circular Economy",
+        live_p3_sub: "100% direct + 20% table",
+        live_p4_label: "PRJ-04 · Human Base & Edu",
+        live_p4_sub: "100% direct + 10% table",
+        live_other_label: "URG-VET-2027 & NAVIDAD-FELIZ",
+        live_other_sub: "Direct contributions to initiatives",
+        btn_refresh_ledger: "🔄 Refresh balance now",
+        ledger_updated_word: "updated",
+        ledger_verified_prefix: "Verified",
+        ledger_cutoff_prefix: "Cutoff",
+        ledger_pending_feed: "Pending live feed link · Base cutoff: $ 0 COP",
+        ledger_syncing: "Syncing verified balance...",
+        ledger_offline_keep: "Offline right now · Keeping last verified balance",
         alloc_title: "Dynamic Fund Allocation & Priority Cascade (POL-FIN-001)",
         alloc_subtitle: "General contributions without a specific project follow the active percentage table. If a project covers 100% of its cycle budget, the surplus flows automatically according to priority order.",
         alloc_table_tag: "Active Table: TABLA-2026-V1",
@@ -2513,13 +2536,24 @@
         btn_open_thank_you: "🐾 Thank-you & optional notice",
         btn_sound_on: "🔊 Sound on",
         btn_sound_off: "🔇 Sound muted",
+        btn_play_meow: "🐱 Meow",
+        btn_play_bark: "🐶 Bark",
         ty_title: "Thank you for supporting the mission!",
         ty_body: "Your contribution supports verifiable, traceable action. Any details you share here are optional and never displayed on a public wall.",
         lbl_opt_name: "Name or nickname (optional, only to personalize your greeting here)",
+        ph_opt_name: "E.g. Camila / Anonymous",
         lbl_opt_email: "Email (optional, only to notify you when the project closes with a photo link)",
+        ph_opt_email: "email@example.com",
         ty_privacy_note: "Privacy: there is no public donor wall; card details never pass through this page and optional email is used only for the project closure photo notice.",
         btn_confirm_ty: "Confirm thank-you",
         btn_continue_anon: "Skip / Continue anonymously",
+        foot_privacy: "Privacy (Law 1581)",
+        foot_terms: "Terms",
+        foot_refunds: "Refunds & POL-FIN-001",
+        ip_notice_title: "Intellectual Property, License & AI Provenance (C2PA) Notice:",
+        ip_notice_body: "© 2026 Data Life Foundation. All rights reserved over methodology, data architecture, and institutional brand. Educational and audiovisual content is shared under Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 (CC BY-NC-ND 4.0), allowing educational sharing with explicit credit and prohibiting commercial use. Synthetic narratives are produced with AI under human supervision (Human-in-the-Loop) and the C2PA provenance standard.",
+        vet_notice_title: "Veterinary & Educational Disclaimer:",
+        vet_notice_body: "Content presented by Data Life Foundation is for educational, scientific, and outreach purposes only. It does not replace diagnosis, consultation, or treatment by a licensed veterinarian.",
         hero_title: "Our books are public. Real impact you can verify.",
         hero_desc: "Data Life Foundation turns data, verifiable records, and community action into real impact for animal welfare, vulnerable communities, and the environment.",
         pillar1_title: "Who are we?",
@@ -2710,6 +2744,27 @@
         legal1_loc_lbl: "Ubicación:",
         legal2_arco_note: "Ley 1581 de 2012 (Colombia): consultas hasta en 10 días hábiles y reclamos/ARCO hasta en 15 días hábiles a través de datalifefoundation@gmail.com o datafaunalife@gmail.com.",
         opt_cat_hr: "Recurso Humano y Cuidadores",
+        live_title: "Recaudo Verificado en Tiempo Real (COP)",
+        live_desc: "Acumulado calculado a partir de transacciones aprobadas y conciliadas. Cada aporte suma al total general y se asigna al proyecto elegido (100% neto) o según la tabla vigente TABLA-2026-V1 (45% PRJ-01 / 25% PRJ-02 / 20% PRJ-03 / 10% PRJ-04).",
+        live_total_label: "Total general verificado",
+        live_total_sub: "Suma de aportes aprobados (COP)",
+        live_p1_label: "PRJ-01 · El Parque es mi Hogar",
+        live_p1_sub: "100% directo + 45% tabla",
+        live_p2_label: "PRJ-02 · Alivio Inmediato",
+        live_p2_sub: "100% directo + 25% tabla",
+        live_p3_label: "PRJ-03 · Economía Circular",
+        live_p3_sub: "100% directo + 20% tabla",
+        live_p4_label: "PRJ-04 · Base Humana y Edu",
+        live_p4_sub: "100% directo + 10% tabla",
+        live_other_label: "URG-VET-2027 y NAVIDAD-FELIZ",
+        live_other_sub: "Aportes directos a iniciativas",
+        btn_refresh_ledger: "🔄 Actualizar saldo ahora",
+        ledger_updated_word: "actualizado",
+        ledger_verified_prefix: "Verificado",
+        ledger_cutoff_prefix: "Corte",
+        ledger_pending_feed: "Pendiente vincular feed en vivo · Corte base: $ 0 COP",
+        ledger_syncing: "Sincronizando saldo verificado...",
+        ledger_offline_keep: "Sin conexión al feed en este momento · Se conserva último saldo verificado",
         alloc_title: "Asignación Dinámica de Fondos y Cascada de Prelación (POL-FIN-001)",
         alloc_subtitle: "Los aportes generales sin proyecto específico siguen la tabla porcentual vigente. Si un proyecto cubre el 100% de su presupuesto del ciclo, el excedente fluye automáticamente según el orden de prioridad.",
         alloc_table_tag: "Tabla Vigente: TABLA-2026-V1",
@@ -2746,13 +2801,24 @@
         btn_open_thank_you: "🐾 Ver agradecimiento y aviso opcional",
         btn_sound_on: "🔊 Sonido activo",
         btn_sound_off: "🔇 Sonido silenciado",
+        btn_play_meow: "🐱 Miau",
+        btn_play_bark: "🐶 Ladrido",
         ty_title: "¡Gracias por apoyar la misión!",
         ty_body: "Tu aporte impulsa acciones trazables con soportes verificables. Los datos que decidas dejar aquí son opcionales y nunca se publican en un muro público.",
         lbl_opt_name: "Nombre o apodo (opcional, solo para personalizar tu saludo aquí)",
+        ph_opt_name: "Ej. Camila / Anónimo",
         lbl_opt_email: "Correo (opcional, solo para avisarte al cerrar el proyecto con enlace de fotos)",
+        ph_opt_email: "correo@ejemplo.com",
         ty_privacy_note: "Privacidad: no existe muro público de nombres; los datos de tarjeta nunca pasan por este sitio y el correo opcional se usa solo para el aviso de cierre con fotos del proyecto.",
         btn_confirm_ty: "Confirmar agradecimiento",
         btn_continue_anon: "Omitir / Continuar como anónimo",
+        foot_privacy: "Privacidad (Ley 1581)",
+        foot_terms: "Términos",
+        foot_refunds: "Reembolsos y POL-FIN-001",
+        ip_notice_title: "Aviso de Propiedad Intelectual, Licencia e IA (C2PA):",
+        ip_notice_body: "© 2026 Fundación Data Life. Todos los derechos reservados sobre la metodología, arquitectura de datos y marca institucional. El contenido educativo y audiovisual se comparte bajo Licencia Creative Commons Atribución-NoComercial-SinDerivadas 4.0 (CC BY-NC-ND 4.0), permitiendo su difusión educativa con crédito explícito y prohibiendo su uso comercial. Las narrativas sintéticas son producidas con IA bajo supervisión humana (Human-in-the-Loop) y estándar de procedencia C2PA.",
+        vet_notice_title: "Descargo de responsabilidad Veterinario y Educativo:",
+        vet_notice_body: "El contenido presentado por Fundación Data Life tiene fines exclusivamente educativos, científicos y de divulgación. No sustituye el diagnóstico, consulta ni tratamiento de un médico veterinario profesional.",
         hero_title: "Nuestras cuentas son públicas. Impacto real que puedes verificar.",
         hero_desc: "Fundación Data Life transforma datos, registros verificables y acción comunitaria en impacto real para el bienestar animal, las comunidades vulnerables y el medio ambiente.",
         pillar1_title: "¿Quiénes somos?",
@@ -3262,6 +3328,14 @@
     const btnToggleMute = document.getElementById("btn-toggle-mute");
     const btnModalMute = document.getElementById("btn-modal-mute");
 
+    function syncQuickStatusButtons() {
+      const currentStatus = filtroEstado ? filtroEstado.value : "Todos";
+      quickButtons.forEach((btn) => {
+        const matches = btn.getAttribute("data-quick-status") === currentStatus;
+        btn.classList.toggle("active", matches);
+      });
+    }
+
     function syncMuteButtons() {
       const labelKey = isSoundMuted ? "btn_sound_off" : "btn_sound_on";
       const labelText = t(labelKey);
@@ -3307,8 +3381,9 @@
       }
     }
 
-    function openThankYouModal(shouldPlaySound = false) {
+    function openThankYouModal(shouldPlaySound = false, triggerEl = null) {
       if (!thankYouModal) return;
+      lastThankYouTrigger = triggerEl || document.activeElement || btnOpenThankYou;
       currentThankYouEventId = generateEventUuid();
       isSubmittingThankYou = false;
       if (btnConfirmThankYou) btnConfirmThankYou.disabled = false;
@@ -3319,6 +3394,9 @@
       }
       refreshThankYouGreeting();
       thankYouModal.hidden = false;
+      if (btnCloseThankYou && typeof btnCloseThankYou.focus === "function") {
+        btnCloseThankYou.focus();
+      }
       if (shouldPlaySound) {
         playAnimalSound("alternate");
       }
@@ -3327,7 +3405,21 @@
     function closeThankYouModal() {
       if (!thankYouModal) return;
       thankYouModal.hidden = true;
+      const targetToFocus = lastThankYouTrigger && document.contains(lastThankYouTrigger)
+        ? lastThankYouTrigger
+        : btnOpenThankYou;
+      lastThankYouTrigger = null;
+      if (targetToFocus && typeof targetToFocus.focus === "function") {
+        targetToFocus.focus();
+      }
     }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && thankYouModal && !thankYouModal.hidden) {
+        e.preventDefault();
+        closeThankYouModal();
+      }
+    });
 
     async function sendPostThankYouTelemetry({ nameVal, emailVal }) {
       if (!CLOSURE_NOTIFY_ENDPOINT) return;
@@ -3359,7 +3451,7 @@
     }
 
     if (btnOpenThankYou) {
-      btnOpenThankYou.addEventListener("click", () => openThankYouModal(true));
+      btnOpenThankYou.addEventListener("click", () => openThankYouModal(true, btnOpenThankYou));
     }
     if (btnCloseThankYou) {
       btnCloseThankYou.addEventListener("click", closeThankYouModal);
@@ -3735,6 +3827,13 @@
         }
       });
 
+      document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+        const key = el.getAttribute("data-i18n-placeholder");
+        if (I18N[lang] && I18N[lang][key]) {
+          el.setAttribute("placeholder", I18N[lang][key]);
+        }
+      });
+
       langToggleBtn.textContent = lang === "en" ? "🌐 EN | ES" : "🌐 ES | EN";
       syncMuteButtons();
       refreshThankYouGreeting();
@@ -3759,8 +3858,7 @@
       btn.addEventListener("click", () => {
         const status = btn.getAttribute("data-quick-status");
         filtroEstado.value = status;
-        quickButtons.forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
+        syncQuickStatusButtons();
         renderProyectos();
       });
     });
@@ -3768,16 +3866,16 @@
     [filtroCategoria, filtroEstado, filtroUbicacion, filtroAnio].forEach((select) => {
       select.addEventListener("change", () => {
         if (select === filtroEstado) {
-          quickButtons.forEach((b) => {
-            const matches = b.getAttribute("data-quick-status") === filtroEstado.value;
-            b.classList.toggle("active", matches);
-          });
+          syncQuickStatusButtons();
         }
         renderProyectos();
       });
     });
 
+    syncQuickStatusButtons();
     applyLanguage(currentLang);
+    fetchLiveLedger();
+    setInterval(fetchLiveLedger, 30000);
   </script>
 </body>
 </html>
