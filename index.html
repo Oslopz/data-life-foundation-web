@@ -678,6 +678,10 @@
     }
 
     /* FLUJO DE AGRADECIMIENTO POST-APORTE (PRIVACIDAD PRIMERO, SIN MURO PÚBLICO) */
+    .post-donate-bar[hidden] {
+      display: none !important;
+    }
+
     .post-donate-bar {
       margin-top: 16px;
       background: #f8fafc;
@@ -1773,8 +1777,11 @@
                   </p>
                 </div>
                 <div class="actions-row">
-                  <a class="btn btn-primary" id="btn-donate-default" href="https://wa.me/573126500728" target="_blank" rel="noopener" data-i18n="btn_donate_default">
-                    💚 Contribute via default table
+                  <a class="btn btn-primary" id="btn-donate-default" href="https://checkout.wompi.co/l/VPOS_9M48Jb" target="_blank" rel="noopener" data-i18n="btn_donate_default">
+                    💚 Aportar
+                  </a>
+                  <a class="btn btn-secondary" id="btn-donate-paypal" href="https://www.paypal.com/ncp/payment/E346KPP6QNJJQ" target="_blank" rel="noopener" data-i18n="btn_donate_paypal">
+                    💙 PayPal / Apple Pay (USD)
                   </a>
                   <button type="button" class="btn btn-secondary btn-sm" id="btn-show-default-qr" data-i18n="btn_qr_default">
                     🔳 Ver QR
@@ -1836,7 +1843,7 @@
               </div>
 
               <!-- FLUJO POST-APORTE: MENSAJE DE AGRADECIMIENTO + DATOS OPCIONALES TRAS LA TRANSACCIÓN -->
-              <div class="post-donate-bar" id="post-donate-bar">
+              <div class="post-donate-bar" id="post-donate-bar" hidden>
                 <p data-i18n="post_donate_hint">
                   ¿Ya completaste tu aporte o quieres ver tu mensaje de agradecimiento con sonido opcional y aviso de cierre con fotos?
                 </p>
@@ -2307,6 +2314,7 @@
   <script>
     const WHATSAPP_NUMBER = "573126500728";
     const PUBLIC_EMAIL = "datalifefoundation@gmail.com";
+    const PAYPAL_DONATION_URL = "https://www.paypal.com/ncp/payment/E346KPP6QNJJQ";
 
     // Audios locales confirmados en la raíz del repositorio (sin usar ladrido.mpeg.mp3)
     const AUDIO_ASSETS = {
@@ -2518,6 +2526,7 @@
         don_default_title: "Support the entire mission through the default table (45% / 25% / 20% / 10%)",
         don_default_desc: "Our main flow distributes general contributions across priority fronts with automatic cascade if a cap is reached.",
         btn_donate_default: "💚 Contribute via default table",
+        btn_donate_paypal: "💙 PayPal / Apple Pay (USD)",
         btn_qr_default: "🔳 View QR",
         directed_prompt: "Prefer to allocate 100% net of your contribution to a single project?",
         btn_toggle_directed: "Choose a specific project ▾",
@@ -2783,6 +2792,7 @@
         don_default_title: "Apoya toda la misión a través de la tabla predeterminada (45% / 25% / 20% / 10%)",
         don_default_desc: "Nuestro flujo principal distribuye los aportes generales entre los frentes prioritarios con cascada automática si se completa un tope.",
         btn_donate_default: "💚 Aportar",
+        btn_donate_paypal: "💙 PayPal / Apple Pay (USD)",
         btn_qr_default: "🔳 Ver QR",
         directed_prompt: "¿Prefieres destinar el 100% neto de tu aporte a un solo proyecto?",
         btn_toggle_directed: "Elegir un proyecto específico ▾",
@@ -3305,8 +3315,10 @@
     const directedControls = document.getElementById("directed-controls");
     const selectDirectedProject = document.getElementById("select-directed-project");
     const btnDonateDefault = document.getElementById("btn-donate-default");
+    const btnDonatePaypal = document.getElementById("btn-donate-paypal");
     const btnDonateDirected = document.getElementById("btn-donate-directed");
     const btnShowDefaultQr = document.getElementById("btn-show-default-qr");
+    const postDonateBar = document.getElementById("post-donate-bar");
     const qrImgEl = document.getElementById("fdl-qr-img");
     const qrDirectLinkEl = document.getElementById("fdl-qr-direct-link");
     const qrBadgeEl = document.getElementById("fdl-qr-code-badge");
@@ -3383,6 +3395,7 @@
 
     function openThankYouModal(shouldPlaySound = false, triggerEl = null) {
       if (!thankYouModal) return;
+      if (postDonateBar) postDonateBar.hidden = false;
       lastThankYouTrigger = triggerEl || document.activeElement || btnOpenThankYou;
       currentThankYouEventId = generateEventUuid();
       isSubmittingThankYou = false;
@@ -3611,6 +3624,10 @@
         }
       }
 
+      if (btnDonatePaypal) {
+        btnDonatePaypal.href = PAYPAL_DONATION_URL;
+      }
+
       if (btnDonateDirected && selectDirectedProject) {
         const selectedCode = selectDirectedProject.value;
         if (WOMPI_LINKS[selectedCode]) {
@@ -3677,6 +3694,22 @@
       selectDirectedProject.addEventListener("change", () => {
         activeQrKey = selectDirectedProject.value;
         updateDonationLinks();
+      });
+    }
+
+    if (btnDonatePaypal) {
+      btnDonatePaypal.addEventListener("click", () => {
+        if (postDonateBar) postDonateBar.hidden = false;
+      });
+    }
+    if (btnDonateDefault) {
+      btnDonateDefault.addEventListener("click", () => {
+        if (postDonateBar) postDonateBar.hidden = false;
+      });
+    }
+    if (btnDonateDirected) {
+      btnDonateDirected.addEventListener("click", () => {
+        if (postDonateBar) postDonateBar.hidden = false;
       });
     }
 
@@ -3874,6 +3907,24 @@
 
     syncQuickStatusButtons();
     applyLanguage(currentLang);
+
+    // Solo desplegar el agradecimiento al volver de Donar (no en visitas normales)
+    (function checkReturnFromDonation() {
+      const params = new URLSearchParams(window.location.search);
+      const estado = params.get("estado");
+      const donacion = params.get("donacion");
+      if (estado === "gracias" || donacion === "paypal") {
+        openThankYouModal(true, btnOpenThankYou || null);
+        if (window.history && typeof window.history.replaceState === "function") {
+          params.delete("estado");
+          params.delete("donacion");
+          const cleanSearch = params.toString();
+          const cleanUrl = window.location.pathname + (cleanSearch ? "?" + cleanSearch : "") + window.location.hash;
+          window.history.replaceState({}, document.title, cleanUrl);
+        }
+      }
+    })();
+
     fetchLiveLedger();
     setInterval(fetchLiveLedger, 30000);
   </script>
