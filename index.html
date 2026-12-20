@@ -152,7 +152,7 @@
       border-radius: 12px;
       padding: 14px 18px;
       margin-bottom: 22px;
-      max-width: 680px;
+      max-width: 780px;
       display: flex;
       flex-direction: row;
       align-items: center;
@@ -162,10 +162,11 @@
     }
 
     .station-qr-label {
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 600;
       color: var(--text);
-      white-space: nowrap;
+      white-space: normal;
+      flex: 1 1 320px;
     }
 
     .station-qr-actions {
@@ -501,14 +502,80 @@
       margin-bottom: 18px;
     }
 
-    .cascade-bar span:nth-child(1) { width: 45%; background: var(--primary); }
+    .cascade-bar span:nth-child(1) { width: 35%; background: #dc2626; }
     .cascade-bar span:nth-child(2) { width: 25%; background: var(--accent); }
-    .cascade-bar span:nth-child(3) { width: 20%; background: #14b8a6; }
-    .cascade-bar span:nth-child(4) { width: 10%; background: #64748b; }
+    .cascade-bar span:nth-child(3) { width: 20%; background: var(--primary); }
+    .cascade-bar span:nth-child(4) { width: 15%; background: #14b8a6; }
+    .cascade-bar span:nth-child(5) { width: 5%; background: #94a3b8; }
+
+    .status-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0 18px;
+    }
+
+    .status-pill {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    .ficha-summary {
+      margin-top: 14px;
+      text-align: left;
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .badge-active {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+
+    .badge-pending-rte {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      color: #64748b;
+      border: 1px dashed #94a3b8;
+      filter: grayscale(100%);
+      opacity: 0.72;
+      cursor: help;
+    }
+
+    .pay-badge-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-left: 4px;
+    }
 
     .allocation-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 14px;
       margin-bottom: 20px;
     }
@@ -677,7 +744,6 @@
       color: var(--primary-dark);
     }
 
-    /* FLUJO DE AGRADECIMIENTO POST-APORTE (PRIVACIDAD PRIMERO, SIN MURO PÚBLICO) */
     .post-donate-bar[hidden] {
       display: none !important;
     }
@@ -1410,15 +1476,17 @@
     <section class="hero" id="quienes-somos">
       <div class="container">
         <div class="card-panel">
-          <div class="station-qr-banner" role="region" aria-label="Station QR Verified">
-            <div class="station-qr-label" data-i18n="qr_banner_label">Station QR Verified</div>
+          <div class="station-qr-banner" role="region" aria-label="QR Stations & Alerts">
+            <div class="station-qr-label" data-i18n="qr_banner_label">
+              QR Estaciones y Alertas: respeto por la vida, paz, balance y vigilancia (rondas 1–2x/semana). Si vas a dejar un animal, regístralo en el QR para buscarle hogar con refugios aliados.
+            </div>
             <div class="station-qr-actions">
-              <a class="btn btn-primary" id="btn-qr-report-status" href="https://wa.me/573126500728" target="_blank" rel="noopener" data-i18n="qr_report_btn">
-                Report station status
+              <a class="btn btn-primary btn-sm" id="btn-qr-report-status" href="https://wa.me/573126500728" target="_blank" rel="noopener" data-i18n="qr_report_btn">
+                Alertas QR y Registro Adopción
               </a>
-              <button type="button" class="btn btn-secondary" id="btn-qr-support-network" data-i18n="qr_support_btn">
-                Support this network
-              </button>
+              <a class="btn btn-secondary btn-sm" href="#distribucion-fondos" data-i18n="qr_support_btn">
+                Ver Cascada (POL-FIN-001)
+              </a>
             </div>
           </div>
 
@@ -1631,6 +1699,13 @@
             Estado de datos — Corte al 12 de diciembre de 2026: registros operativos iniciales verificados (sin analítica pública de publicaciones o redes sociales).
           </div>
 
+          <div class="status-legend" aria-label="Estados del dinero">
+            <span class="status-pill" data-i18n="st_money_1">1. Recibido / En conciliación</span>
+            <span class="status-pill" data-i18n="st_money_2">2. Asignado</span>
+            <span class="status-pill" data-i18n="st_money_3">3. Ejecutado con soporte</span>
+            <span class="status-pill" data-i18n="st_money_4">4. En seguimiento</span>
+          </div>
+
           <div class="dashboard-kpis">
             <div class="dash-kpi-card">
               <div class="dash-kpi-val">0</div>
@@ -1650,7 +1725,7 @@
             <div class="dash-kpi-card">
               <div class="dash-kpi-val">0</div>
               <div class="dash-kpi-label" data-i18n="kpi4_label">Initiatives</div>
-              <div class="dash-kpi-sub" data-i18n="kpi4_sub">Planned and seasonal programs</div>
+              <div class="dash-kpi-sub" data-i18n="kpi4_sub">Planned and pilot programs</div>
             </div>
             <div class="dash-kpi-card">
               <div class="dash-kpi-val">0</div>
@@ -1669,7 +1744,7 @@
             <div class="cascade-header">
               <h3 data-i18n="live_title">Verified Real-Time Fundraising (COP)</h3>
               <p data-i18n="live_desc">
-                Cumulative total calculated from approved and reconciled transactions. Each contribution adds to the general total and is allocated to the chosen project (100% net) or according to the active table TABLA-2026-V1 (45% PRJ-01 / 25% PRJ-02 / 20% PRJ-03 / 10% PRJ-04).
+                Cumulative total calculated from approved and reconciled transactions. Each contribution adds to the general total and is allocated to the chosen project (100% net) or according to the active table TABLA-2026-V1 (35% / 25% / 20% / 15% / 5%).
               </p>
               <span class="table-tag" id="ledger-sync-status">Status: Waiting for initial sync ($ 0 COP)</span>
             </div>
@@ -1681,29 +1756,29 @@
                 <div class="dash-kpi-sub" data-i18n="live_total_sub">Suma de aportes aprobados (COP)</div>
               </div>
               <div class="dash-kpi-card">
-                <div class="dash-kpi-val" id="kpi-prj-01">$ 0</div>
-                <div class="dash-kpi-label" data-i18n="live_p1_label">PRJ-01 · El Parque es mi Hogar</div>
-                <div class="dash-kpi-sub" data-i18n="live_p1_sub">100% directo + 45% tabla</div>
+                <div class="dash-kpi-val" id="kpi-prj-02">$ 0</div>
+                <div class="dash-kpi-label" data-i18n="live_p2_label">1.ª · Alivio y Urgencias</div>
+                <div class="dash-kpi-sub" data-i18n="live_p2_sub">100% directo + 35% tabla</div>
               </div>
               <div class="dash-kpi-card">
-                <div class="dash-kpi-val" id="kpi-prj-02">$ 0</div>
-                <div class="dash-kpi-label" data-i18n="live_p2_label">PRJ-02 · Alivio Inmediato</div>
-                <div class="dash-kpi-sub" data-i18n="live_p2_sub">100% directo + 25% tabla</div>
+                <div class="dash-kpi-val" id="kpi-otros-proyectos">$ 0</div>
+                <div class="dash-kpi-label" data-i18n="live_other_label">2.ª · Adopciones y Control</div>
+                <div class="dash-kpi-sub" data-i18n="live_other_sub">100% directo + 25% tabla</div>
               </div>
               <div class="dash-kpi-card">
                 <div class="dash-kpi-val" id="kpi-prj-03">$ 0</div>
-                <div class="dash-kpi-label" data-i18n="live_p3_label">PRJ-03 · Economía Circular</div>
+                <div class="dash-kpi-label" data-i18n="live_p3_label">3.ª · PRJ-03 Economía Circular</div>
                 <div class="dash-kpi-sub" data-i18n="live_p3_sub">100% directo + 20% tabla</div>
               </div>
               <div class="dash-kpi-card">
                 <div class="dash-kpi-val" id="kpi-prj-04">$ 0</div>
-                <div class="dash-kpi-label" data-i18n="live_p4_label">PRJ-04 · Base Humana y Edu</div>
-                <div class="dash-kpi-sub" data-i18n="live_p4_sub">100% directo + 10% tabla</div>
+                <div class="dash-kpi-label" data-i18n="live_p4_label">4.ª · PRJ-04 Base Humana y Edu</div>
+                <div class="dash-kpi-sub" data-i18n="live_p4_sub">100% directo + 15% tabla</div>
               </div>
               <div class="dash-kpi-card">
-                <div class="dash-kpi-val" id="kpi-otros-proyectos">$ 0</div>
-                <div class="dash-kpi-label" data-i18n="live_other_label">URG-VET-2027 y NAVIDAD-FELIZ</div>
-                <div class="dash-kpi-sub" data-i18n="live_other_sub">Aportes directos a iniciativas</div>
+                <div class="dash-kpi-val" id="kpi-prj-01">$ 0</div>
+                <div class="dash-kpi-label" data-i18n="live_p1_label">5.ª · PRJ-01 Estaciones QR (Permisos)</div>
+                <div class="dash-kpi-sub" data-i18n="live_p1_sub">100% directo + 5% tabla</div>
               </div>
             </div>
 
@@ -1717,10 +1792,11 @@
             <div class="cascade-header">
               <h3 data-i18n="alloc_title">Dynamic Fund Allocation &amp; Priority Cascade (POL-FIN-001)</h3>
               <p data-i18n="alloc_subtitle">
-                General contributions without a specific project follow the active percentage table. If a project covers 100% of its cycle budget, the surplus flows automatically according to priority order.
+                General contributions without a specific project follow the active percentage table (35% / 25% / 20% / 15% / 5%). If a project covers 100% of its cycle budget, the surplus flows automatically according to priority order.
               </p>
               <span class="table-tag" data-i18n="alloc_table_tag">Active Table: TABLA-2026-V1</span>
               <div class="cascade-bar" aria-hidden="true">
+                <span></span>
                 <span></span>
                 <span></span>
                 <span></span>
@@ -1731,20 +1807,20 @@
             <div class="allocation-grid">
               <article class="allocation-card">
                 <div class="allocation-top">
-                  <div class="allocation-pct">45%</div>
-                  <span class="prelation-badge" data-i18n="prel_1_badge">2nd Priority · Field</span>
+                  <div class="allocation-pct">35%</div>
+                  <span class="prelation-badge" data-i18n="prel_1_badge">1st Priority · Vital</span>
                 </div>
-                <h4 data-i18n="alloc_1_title">PRJ-01 · The Park is my Home</h4>
-                <p data-i18n="alloc_1_desc">Weatherproof park stations, QR plates, initial supplies, and maintenance.</p>
+                <h4 data-i18n="alloc_1_title">Immediate Relief &amp; Vet Emergencies</h4>
+                <p data-i18n="alloc_1_desc">Absorbs clinical emergencies and initial stabilization of animals entering through the adoption network.</p>
               </article>
 
               <article class="allocation-card">
                 <div class="allocation-top">
                   <div class="allocation-pct">25%</div>
-                  <span class="prelation-badge" data-i18n="prel_2_badge">1st Priority · Vital</span>
+                  <span class="prelation-badge" data-i18n="prel_2_badge">2nd Priority · Control</span>
                 </div>
-                <h4 data-i18n="alloc_2_title">PRJ-02 · Immediate Relief &amp; Health</h4>
-                <p data-i18n="alloc_2_desc">Veterinary emergencies, focalized sterilizations, and critical street nutrition.</p>
+                <h4 data-i18n="alloc_2_title">Centralized Adoption &amp; Population Control</h4>
+                <p data-i18n="alloc_2_desc">Virtualization with partner shelters, sterilization/neutering, and prior treatment.</p>
               </article>
 
               <article class="allocation-card">
@@ -1758,11 +1834,20 @@
 
               <article class="allocation-card">
                 <div class="allocation-top">
-                  <div class="allocation-pct">10%</div>
+                  <div class="allocation-pct">15%</div>
                   <span class="prelation-badge" data-i18n="prel_4_badge">4th Priority · Team &amp; Edu</span>
                 </div>
                 <h4 data-i18n="alloc_4_title">PRJ-04 · Human Base, Education &amp; Ecosystem</h4>
                 <p data-i18n="alloc_4_desc">Veterinary specialists, caregivers and operational team, educational plans in vulnerable communities, and digital traceability.</p>
+              </article>
+
+              <article class="allocation-card">
+                <div class="allocation-top">
+                  <div class="allocation-pct">5%</div>
+                  <span class="prelation-badge" data-i18n="prel_5_badge">5th Priority · Permits</span>
+                </div>
+                <h4 data-i18n="alloc_5_title">PRJ-01 · The Park is my Home / QR Stations</h4>
+                <p data-i18n="alloc_5_desc">Subject to district permits, agreements with CAI/shelters, and QR culture; outside open operation.</p>
               </article>
             </div>
 
@@ -1770,7 +1855,7 @@
               <div class="donation-primary-row">
                 <div>
                   <h4 style="font-size: 1.08rem; margin-bottom: 4px; color: var(--primary-dark);" data-i18n="don_default_title">
-                    Support the entire mission through the default table (45% / 25% / 20% / 10%)
+                    Support the entire mission through the default table (35% / 25% / 20% / 15% / 5%)
                   </h4>
                   <p style="font-size: 0.92rem; color: var(--muted); max-width: 62ch;" data-i18n="don_default_desc">
                     Our main flow distributes general contributions across priority fronts with automatic cascade if a cap is reached.
@@ -1780,8 +1865,10 @@
                   <a class="btn btn-primary" id="btn-donate-default" href="https://checkout.wompi.co/l/VPOS_9M48Jb" target="_blank" rel="noopener" data-i18n="btn_donate_default">
                     💚 Aportar
                   </a>
-                  <a class="btn btn-secondary" id="btn-donate-paypal" href="https://www.paypal.com/ncp/payment/E346KPP6QNJJQ" target="_blank" rel="noopener" data-i18n="btn_donate_paypal">
-                    💙 PayPal / Apple Pay (USD)
+                  <a class="btn btn-secondary" id="btn-donate-paypal" href="https://www.paypal.com/ncp/payment/E346KPP6QNJJQ" target="_blank" rel="noopener">
+                    <span data-i18n="btn_donate_paypal">Aportar USD</span>
+                    <span class="pay-badge-mark">PayPal</span>
+                    <span class="pay-badge-mark">Apple Pay</span>
                   </a>
                   <button type="button" class="btn btn-secondary btn-sm" id="btn-show-default-qr" data-i18n="btn_qr_default">
                     🔳 Ver QR
@@ -1805,12 +1892,12 @@
                   <div class="filter-group">
                     <label for="select-directed-project" data-i18n="lbl_select_directed">Select target project (100% net allocation)</label>
                     <select id="select-directed-project">
-                      <option value="PRJ-01" data-i18n="opt_dir_park">PRJ-01 · The Park is my Home — Numbered QR Stations (45% table)</option>
-                      <option value="PRJ-02" data-i18n="opt_dir_relief">PRJ-02 · Immediate Relief &amp; Health — Street Nutrition (25% table)</option>
-                      <option value="PRJ-03" data-i18n="opt_dir_circ">PRJ-03 · Circular Economy &amp; Scale — Pet Food Line (20% table)</option>
-                      <option value="PRJ-04" data-i18n="opt_dir_edu">PRJ-04 · Human Base, Education &amp; Ecosystem (10% table)</option>
+                      <option value="PRJ-02" data-i18n="opt_dir_relief">1st · Immediate Relief &amp; Vet Emergencies (35% table)</option>
+                      <option value="ADO-CTRL" data-i18n="opt_dir_ado">2nd · Centralized Adoption &amp; Population Control (25% table)</option>
+                      <option value="PRJ-03" data-i18n="opt_dir_circ">3rd · PRJ-03 Circular Economy &amp; Scale — Pet Food Line (20% table)</option>
+                      <option value="PRJ-04" data-i18n="opt_dir_edu">4th · PRJ-04 Human Base, Education &amp; Ecosystem (15% table)</option>
+                      <option value="PRJ-01" data-i18n="opt_dir_park">5th · PRJ-01 The Park is my Home / QR Stations (5% table)</option>
                       <option value="URG-VET-2027" data-i18n="opt_dir_vet">Veterinary Emergency Center for All (URG-VET-2027)</option>
-                      <option value="NAVIDAD-FELIZ" data-i18n="opt_dir_xmas">Happy Holiday Seasonal Initiative (NAVIDAD-FELIZ)</option>
                     </select>
                   </div>
                   <a class="btn btn-primary btn-sm" id="btn-donate-directed" href="https://wa.me/573126500728" target="_blank" rel="noopener" data-i18n="btn_donate_directed">
@@ -1887,7 +1974,7 @@
           </div>
 
           <div class="public-dashboard-box">
-            <div class="bars-preview" aria-hidden="true">
+                    <div class="bars-preview" aria-hidden="true">
               <span></span>
               <span></span>
               <span></span>
@@ -1899,12 +1986,14 @@
               Consolidated view to explore time series, breakdown by category, and execution status
               once initial operational records are published.
             </p>
+            <div class="ficha-summary" data-i18n-html="ficha_summary_txt">
+              <strong>Ficha técnica resumida (auditoría):</strong> ID de intervención (<code>DL-INT-XXXXXX</code>) · Eje y fecha · Especie/zona · Diagnóstico/intervención · Egreso vinculado (<code>EG-XXXXX</code>) · Estado · Evidencia de cierre.
+            </div>
           </div>
         </div>
       </div>
     </section>
-
-    <!-- PROJECTS CATALOG & DETAIL -->
+        <!-- PROJECTS CATALOG & DETAIL -->
     <section id="proyectos">
       <div class="container">
         <div class="card-panel">
@@ -1934,7 +2023,6 @@
                   <option value="Investigación" data-i18n="opt_cat_research">Research</option>
                   <option value="Comunidades vulnerables" data-i18n="opt_cat_vulnerable">Vulnerable Communities</option>
                   <option value="Músculo financiero autosostenible" data-i18n="opt_cat_self_sustaining">Self-Sustaining Financial Engine</option>
-                  <option value="Navidad Feliz" data-i18n="opt_cat_christmas">Happy Holiday (Seasonal)</option>
                 </select>
               </div>
 
@@ -2282,7 +2370,12 @@
 
   <footer>
     <div class="container footer-wrap">
-      <span>Fundación Data Life · NIT 902127537-1</span>
+      <span style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        Fundación Data Life · NIT 902127537-1
+        <span class="badge-active">✓ Cámara de Comercio</span>
+        <span class="badge-active">✓ DIAN / RUT</span>
+        <span class="badge-pending-rte" title="En trámite — sujeto a calendario tributario y requisitos DIAN">⏳ RTE · En trámite</span>
+      </span>
       <div class="footer-links">
         <a href="https://www.datalifefoundation.org">datalifefoundation.org</a>
         <a href="https://datalifefoundation.org/start" target="_blank" rel="noopener">/start 🔳</a>
@@ -2316,25 +2409,23 @@
     const PUBLIC_EMAIL = "datalifefoundation@gmail.com";
     const PAYPAL_DONATION_URL = "https://www.paypal.com/ncp/payment/E346KPP6QNJJQ";
 
-    // Audios locales confirmados en la raíz del repositorio (sin usar ladrido.mpeg.mp3)
     const AUDIO_ASSETS = {
       meow: "./meow.mp3",
       bark: "./ladrido.mp3"
     };
 
-    // Endpoint de Google Apps Script (FDL_Ledger_Webhook) que enruta eventos anónimos vs. privados con PII
     const CLOSURE_NOTIFY_ENDPOINT = "https://script.google.com/macros/s/AKfycby3N-4hBYiK8a0hFVpOuO1zdLl0FC7TGdtNg2HoIR8HvkDbyOQ8quecIKL8OEbrL2879Q/exec";
     const LIVE_LEDGER_URL = "https://script.google.com/macros/s/AKfycby3N-4hBYiK8a0hFVpOuO1zdLl0FC7TGdtNg2HoIR8HvkDbyOQ8quecIKL8OEbrL2879Q/exec";
 
     // Enlaces de pago de Wompi (cuando estén vacíos, los botones usan WhatsApp como respaldo)
     const WOMPI_LINKS = {
-      DEFAULT_TABLE: "https://checkout.wompi.co/l/VPOS_9M48Jb", // Enlace Wompi para Tabla Predeterminada (POL-FIN-001 / TABLA-2026-V1)
-      "PRJ-01": "https://checkout.wompi.co/l/QBwfyI",        // Enlace Wompi para PRJ-01 · El Parque es mi Hogar
-      "PRJ-02": "https://checkout.wompi.co/l/IU9pfy",        // Enlace Wompi para PRJ-02 · Alivio Inmediato y Salud
-      "PRJ-03": "https://checkout.wompi.co/l/wQk5VL",        // Enlace Wompi para PRJ-03 · Economía Circular y Escala
-      "PRJ-04": "https://checkout.wompi.co/l/8b40yf",        // Enlace Wompi para PRJ-04 · Base Humana y Educación
-      "URG-VET-2027": "https://checkout.wompi.co/l/eRXnpm",  // Enlace Wompi para Urgencias Veterinarias
-      "NAVIDAD-FELIZ": "https://checkout.wompi.co/l/keUTya"  // Enlace Wompi para Navidad Feliz
+      DEFAULT_TABLE: "https://checkout.wompi.co/l/VPOS_9M48Jb",
+      "PRJ-01": "https://checkout.wompi.co/l/QBwfyI",
+      "PRJ-02": "https://checkout.wompi.co/l/IU9pfy",
+      "ADO-CTRL": "https://checkout.wompi.co/l/IU9pfy",
+      "PRJ-03": "https://checkout.wompi.co/l/wQk5VL",
+      "PRJ-04": "https://checkout.wompi.co/l/8b40yf",
+      "URG-VET-2027": "https://checkout.wompi.co/l/eRXnpm"
     };
 
     let lastRenderedTotalCop = 0;
@@ -2405,8 +2496,8 @@
       const prj03 = Number(byProj["PRJ-03"] || 0);
       const prj04 = Number(byProj["PRJ-04"] || 0);
       const urgVet = Number(byProj["URG-VET-2027"] || 0);
-      const navFeliz = Number(byProj["NAVIDAD-FELIZ"] || 0);
-      const otrosSum = urgVet + navFeliz;
+      const adoCtrl = Number(byProj["ADO-CTRL"] || 0);
+      const otrosSum = urgVet + adoCtrl;
 
       const computedTotal = Number(
         data.total_general_cop !== undefined
@@ -2414,7 +2505,6 @@
           : prj01 + prj02 + prj03 + prj04 + otrosSum
       );
 
-      // Regla de monotonía: no bajar el acumulado visible si llega un dato menor o incompleto
       const finalTotal = Math.max(lastRenderedTotalCop, Math.round(computedTotal));
       lastRenderedTotalCop = finalTotal;
 
@@ -2445,12 +2535,9 @@
     async function fetchLiveLedger() {
       const elStatus = document.getElementById("ledger-sync-status");
       if (!LIVE_LEDGER_URL) {
-        if (elStatus) {
-          elStatus.textContent = t("ledger_pending_feed");
-        }
+        if (elStatus) elStatus.textContent = t("ledger_pending_feed");
         return;
       }
-
       try {
         if (elStatus) elStatus.textContent = t("ledger_syncing");
         const res = await fetch(LIVE_LEDGER_URL, { cache: "no-store" });
@@ -2458,9 +2545,7 @@
         const json = await res.json();
         applyLedgerData(json);
       } catch (err) {
-        if (elStatus) {
-          elStatus.textContent = t("ledger_offline_keep");
-        }
+        if (elStatus) elStatus.textContent = t("ledger_offline_keep");
       }
     }
 
@@ -2479,28 +2564,33 @@
         nav_projects: "Projects",
         nav_policies: "Site Policies",
         nav_contact: "Contact",
-        qr_banner_label: "Station QR Verified",
-        qr_report_btn: "Report station status",
-        qr_support_btn: "Support this network",
-        wa_qr_status_msg: "Hello Data Life Foundation, I want to report the status of a QR station.",
+        qr_banner_label: "QR Stations & Alerts: respect for life, peace, balance, and vigilance (rounds 1–2x/week). If leaving an animal, log it via QR to find a home with partner shelters.",
+        qr_report_btn: "QR Alerts & Adoption Log",
+        qr_support_btn: "View Cascade (POL-FIN-001)",
+        wa_qr_status_msg: "Hello Data Life Foundation, I want to log a QR station alert or adoption registration.",
         cutoff_banner: "Data status — Cutoff as of December 12, 2026: initial verified operational records (no public social post or publication analytics).",
+        st_money_1: "1. Received / Reconciling",
+        st_money_2: "2. Allocated",
+        st_money_3: "3. Executed with proof",
+        st_money_4: "4. Under follow-up",
+        ficha_summary_txt: "Audit summary card: Intervention ID (DL-INT-XXXXXX) · Axis & date · Species/zone · Diagnosis/action · Linked disbursement (EG-XXXXX) · Status · Closure evidence.",
         legal1_loc_lbl: "Location:",
         legal2_arco_note: "Law 1581 of 2012 (Colombia): inquiries up to 10 business days and ARCO claims up to 15 business days via datalifefoundation@gmail.com or datafaunalife@gmail.com.",
         opt_cat_hr: "Human Resource & Care Team",
         live_title: "Verified Real-Time Fundraising (COP)",
-        live_desc: "Cumulative total calculated from approved and reconciled transactions. Each contribution adds to the general total and is allocated to the chosen project (100% net) or according to the active table TABLA-2026-V1 (45% PRJ-01 / 25% PRJ-02 / 20% PRJ-03 / 10% PRJ-04).",
+        live_desc: "Cumulative total calculated from approved and reconciled transactions. Each contribution adds to the general total and is allocated to the chosen project (100% net) or according to TABLA-2026-V1 (35% / 25% / 20% / 15% / 5%).",
         live_total_label: "Verified general total",
         live_total_sub: "Sum of approved contributions (COP)",
-        live_p1_label: "PRJ-01 · The Park is my Home",
-        live_p1_sub: "100% direct + 45% table",
-        live_p2_label: "PRJ-02 · Immediate Relief",
-        live_p2_sub: "100% direct + 25% table",
-        live_p3_label: "PRJ-03 · Circular Economy",
+        live_p2_label: "1st · Relief & Emergencies",
+        live_p2_sub: "100% direct + 35% table",
+        live_other_label: "2nd · Adoptions & Control",
+        live_other_sub: "100% direct + 25% table",
+        live_p3_label: "3rd · PRJ-03 Circular Economy",
         live_p3_sub: "100% direct + 20% table",
-        live_p4_label: "PRJ-04 · Human Base & Edu",
-        live_p4_sub: "100% direct + 10% table",
-        live_other_label: "URG-VET-2027 & NAVIDAD-FELIZ",
-        live_other_sub: "Direct contributions to initiatives",
+        live_p4_label: "4th · PRJ-04 Human Base & Edu",
+        live_p4_sub: "100% direct + 15% table",
+        live_p1_label: "5th · PRJ-01 QR Stations (Permits)",
+        live_p1_sub: "100% direct + 5% table",
         btn_refresh_ledger: "🔄 Refresh balance now",
         ledger_updated_word: "updated",
         ledger_verified_prefix: "Verified",
@@ -2509,34 +2599,37 @@
         ledger_syncing: "Syncing verified balance...",
         ledger_offline_keep: "Offline right now · Keeping last verified balance",
         alloc_title: "Dynamic Fund Allocation & Priority Cascade (POL-FIN-001)",
-        alloc_subtitle: "General contributions without a specific project follow the active percentage table. If a project covers 100% of its cycle budget, the surplus flows automatically according to priority order.",
+        alloc_subtitle: "General contributions without a specific project follow the active percentage table (35% / 25% / 20% / 15% / 5%). If a project covers 100% of its cycle budget, the surplus flows automatically according to priority order.",
         alloc_table_tag: "Active Table: TABLA-2026-V1",
-        prel_1_badge: "2nd Priority · Field",
-        prel_2_badge: "1st Priority · Vital",
+        prel_1_badge: "1st Priority · Vital",
+        prel_2_badge: "2nd Priority · Control",
         prel_3_badge: "3rd Priority · Scale",
         prel_4_badge: "4th Priority · Team & Edu",
-        alloc_1_title: "PRJ-01 · The Park is my Home",
-        alloc_1_desc: "Weatherproof park stations, QR plates, initial supplies, and maintenance.",
-        alloc_2_title: "PRJ-02 · Immediate Relief & Health",
-        alloc_2_desc: "Veterinary emergencies, focalized sterilizations, and critical street nutrition.",
+        prel_5_badge: "5th Priority · Permits",
+        alloc_1_title: "Immediate Relief & Vet Emergencies",
+        alloc_1_desc: "Absorbs clinical emergencies and initial stabilization of animals entering through the adoption network.",
+        alloc_2_title: "Centralized Adoption & Population Control",
+        alloc_2_desc: "Virtualization with partner shelters, sterilization/neutering, and prior treatment.",
         alloc_3_title: "PRJ-03 · Circular Economy & Scale",
         alloc_3_desc: "Reserve fund for pet food production line and self-sustaining capacity.",
         alloc_4_title: "PRJ-04 · Human Base, Education & Ecosystem",
         alloc_4_desc: "Veterinary specialists, caregivers and operational team, educational plans in vulnerable communities, and digital traceability.",
-        don_default_title: "Support the entire mission through the default table (45% / 25% / 20% / 10%)",
+        alloc_5_title: "PRJ-01 · The Park is my Home / QR Stations",
+        alloc_5_desc: "Subject to district permits, agreements with CAI/shelters, and QR culture; outside open operation.",
+        don_default_title: "Support the entire mission through the default table (35% / 25% / 20% / 15% / 5%)",
         don_default_desc: "Our main flow distributes general contributions across priority fronts with automatic cascade if a cap is reached.",
-        btn_donate_default: "💚 Contribute via default table",
-        btn_donate_paypal: "💙 PayPal / Apple Pay (USD)",
+        btn_donate_default: "💚 Contribute",
+        btn_donate_paypal: "Contribute USD",
         btn_qr_default: "🔳 View QR",
         directed_prompt: "Prefer to allocate 100% net of your contribution to a single project?",
         btn_toggle_directed: "Choose a specific project ▾",
         lbl_select_directed: "Select target project (100% net allocation)",
-        opt_dir_park: "PRJ-01 · The Park is my Home — Numbered QR Stations (45% table)",
-        opt_dir_relief: "PRJ-02 · Immediate Relief & Health — Street Nutrition (25% table)",
-        opt_dir_circ: "PRJ-03 · Circular Economy & Scale — Pet Food Line (20% table)",
-        opt_dir_edu: "PRJ-04 · Human Base, Education & Ecosystem (10% table)",
+        opt_dir_relief: "1st · Immediate Relief & Vet Emergencies (35% table)",
+        opt_dir_ado: "2nd · Centralized Adoption & Population Control (25% table)",
+        opt_dir_circ: "3rd · PRJ-03 Circular Economy & Scale — Pet Food Line (20% table)",
+        opt_dir_edu: "4th · PRJ-04 Human Base, Education & Ecosystem (15% table)",
+        opt_dir_park: "5th · PRJ-01 The Park is my Home / QR Stations (5% table)",
         opt_dir_vet: "Veterinary Emergency Center for All (URG-VET-2027)",
-        opt_dir_xmas: "Happy Holiday Seasonal Initiative (NAVIDAD-FELIZ)",
         btn_donate_directed: "Direct 100% to selected project",
         qr_box_title: "Official Wompi Payment QR",
         qr_open_link: "Open Wompi link ↗",
@@ -2620,7 +2713,7 @@
         kpi3_label: "Evidence items",
         kpi3_sub: "Published records and proofs",
         kpi4_label: "Initiatives",
-        kpi4_sub: "Planned and seasonal programs",
+        kpi4_sub: "Planned and pilot programs",
         kpi5_label: "Environmental impact",
         kpi5_sub: "Conservation & habitat actions",
         kpi6_label: "Social impact",
@@ -2635,10 +2728,6 @@
         tp4_desc: "End-to-end traceability from initial diagnosis to final impact validation, while protecting personal data.",
         dash_box_title: "Public tracking dashboard",
         dash_box_desc: "Consolidated view to explore time series, breakdown by category, and execution status once initial operational records are published.",
-        docs_pub_title: "Public Transparency & Impact Dossiers (v3.0)",
-        docs_pub_subtitle: "Read and download our official public dossiers covering One Health, policy POL-FIN-001, dollar-for-dollar traceability, zero-PII privacy, and biosecurity.",
-        btn_doc_dossier_es: "📄 Dossier Público de Transparencia e Impacto v3.0 (ES - PDF)",
-        btn_doc_dossier_en: "📄 Public Transparency & Impact Dossier v3.0 (EN - PDF)",
         proj_title: "Projects — What are we actually doing?",
         proj_subtitle: "Explore social and environmental initiatives driven by Data Life Foundation. Each project includes goals, evidence, indicators, and public tracking.",
         q_active: "Active",
@@ -2657,7 +2746,6 @@
         opt_cat_research: "Research",
         opt_cat_vulnerable: "Vulnerable Communities",
         opt_cat_self_sustaining: "Self-Sustaining Financial Engine",
-        opt_cat_christmas: "Happy Holiday (Seasonal)",
         opt_st_active: "🟢 Active",
         opt_st_prep: "🟡 In preparation",
         opt_st_done: "⚪ Completed",
@@ -2745,28 +2833,33 @@
         nav_projects: "Proyectos",
         nav_policies: "Políticas del Sitio",
         nav_contact: "Contacto",
-        qr_banner_label: "Estación QR Verificada",
-        qr_report_btn: "Reportar estado de estación",
-        qr_support_btn: "Apoyar esta red",
-        wa_qr_status_msg: "Hola Fundación Data Life, quiero reportar el estado de una estación QR.",
+        qr_banner_label: "QR Estaciones y Alertas: respeto por la vida, paz, balance y vigilancia (rondas 1–2x/semana). Si vas a dejar un animal, regístralo en el QR para buscarle hogar con refugios aliados.",
+        qr_report_btn: "Alertas QR y Registro Adopción",
+        qr_support_btn: "Ver Cascada (POL-FIN-001)",
+        wa_qr_status_msg: "Hola Fundación Data Life, quiero registrar una alerta QR o el ingreso de un animal para adopción.",
         cutoff_banner: "Estado de datos — Corte al 12 de diciembre de 2026: registros operativos iniciales verificados (sin analítica pública de publicaciones o redes sociales).",
+        st_money_1: "1. Recibido / En conciliación",
+        st_money_2: "2. Asignado",
+        st_money_3: "3. Ejecutado con soporte",
+        st_money_4: "4. En seguimiento",
+        ficha_summary_txt: "Ficha técnica resumida (auditoría): ID de intervención (DL-INT-XXXXXX) · Eje y fecha · Especie/zona · Diagnóstico/intervención · Egreso vinculado (EG-XXXXX) · Estado · Evidencia de cierre.",
         legal1_loc_lbl: "Ubicación:",
         legal2_arco_note: "Ley 1581 de 2012 (Colombia): consultas hasta en 10 días hábiles y reclamos/ARCO hasta en 15 días hábiles a través de datalifefoundation@gmail.com o datafaunalife@gmail.com.",
         opt_cat_hr: "Recurso Humano y Cuidadores",
         live_title: "Recaudo Verificado en Tiempo Real (COP)",
-        live_desc: "Acumulado calculado a partir de transacciones aprobadas y conciliadas. Cada aporte suma al total general y se asigna al proyecto elegido (100% neto) o según la tabla vigente TABLA-2026-V1 (45% PRJ-01 / 25% PRJ-02 / 20% PRJ-03 / 10% PRJ-04).",
+        live_desc: "Acumulado calculado a partir de transacciones aprobadas y conciliadas. Cada aporte suma al total general y se asigna al proyecto elegido (100% neto) o según TABLA-2026-V1 (35% / 25% / 20% / 15% / 5%).",
         live_total_label: "Total general verificado",
         live_total_sub: "Suma de aportes aprobados (COP)",
-        live_p1_label: "PRJ-01 · El Parque es mi Hogar",
-        live_p1_sub: "100% directo + 45% tabla",
-        live_p2_label: "PRJ-02 · Alivio Inmediato",
-        live_p2_sub: "100% directo + 25% tabla",
-        live_p3_label: "PRJ-03 · Economía Circular",
+        live_p2_label: "1.ª · Alivio y Urgencias",
+        live_p2_sub: "100% directo + 35% tabla",
+        live_other_label: "2.ª · Adopciones y Control",
+        live_other_sub: "100% directo + 25% tabla",
+        live_p3_label: "3.ª · PRJ-03 Economía Circular",
         live_p3_sub: "100% directo + 20% tabla",
-        live_p4_label: "PRJ-04 · Base Humana y Edu",
-        live_p4_sub: "100% directo + 10% tabla",
-        live_other_label: "URG-VET-2027 y NAVIDAD-FELIZ",
-        live_other_sub: "Aportes directos a iniciativas",
+        live_p4_label: "4.ª · PRJ-04 Base Humana y Edu",
+        live_p4_sub: "100% directo + 15% tabla",
+        live_p1_label: "5.ª · PRJ-01 Estaciones QR (Permisos)",
+        live_p1_sub: "100% directo + 5% tabla",
         btn_refresh_ledger: "🔄 Actualizar saldo ahora",
         ledger_updated_word: "actualizado",
         ledger_verified_prefix: "Verificado",
@@ -2775,34 +2868,37 @@
         ledger_syncing: "Sincronizando saldo verificado...",
         ledger_offline_keep: "Sin conexión al feed en este momento · Se conserva último saldo verificado",
         alloc_title: "Asignación Dinámica de Fondos y Cascada de Prelación (POL-FIN-001)",
-        alloc_subtitle: "Los aportes generales sin proyecto específico siguen la tabla porcentual vigente. Si un proyecto cubre el 100% de su presupuesto del ciclo, el excedente fluye automáticamente según el orden de prioridad.",
+        alloc_subtitle: "Los aportes generales sin proyecto específico siguen la tabla porcentual vigente (35% / 25% / 20% / 15% / 5%). Si un proyecto cubre el 100% de su presupuesto del ciclo, el excedente fluye automáticamente según el orden de prioridad.",
         alloc_table_tag: "Tabla Vigente: TABLA-2026-V1",
-        prel_1_badge: "2.ª Prelación · Campo",
-        prel_2_badge: "1.ª Prelación · Vital",
+        prel_1_badge: "1.ª Prelación · Vital",
+        prel_2_badge: "2.ª Prelación · Control",
         prel_3_badge: "3.ª Prelación · Escala",
         prel_4_badge: "4.ª Prelación · Equipo y Edu",
-        alloc_1_title: "PRJ-01 · El Parque es mi Hogar",
-        alloc_1_desc: "Estaciones impermeabilizadas en parques, placa QR, insumos iniciales y mantenimiento.",
-        alloc_2_title: "PRJ-02 · Alivio Inmediato y Salud",
-        alloc_2_desc: "Urgencias veterinarias, esterilizaciones focalizadas y alimentación crítica en calle.",
+        prel_5_badge: "5.ª Prelación · Permisos",
+        alloc_1_title: "Alivio Inmediato y Urgencias Veterinarias",
+        alloc_1_desc: "Absorbe emergencias clínicas y estabilización inicial de animales que ingresen por la red de adopción.",
+        alloc_2_title: "Sistema Centralizado de Adopciones y Control Poblacional",
+        alloc_2_desc: "Virtualización con refugios aliados, esterilización/castración y tratamiento previo.",
         alloc_3_title: "PRJ-03 · Economía Circular y Escala",
         alloc_3_desc: "Fondo de reserva para línea productiva de alimento animal y capacidad autosostenible.",
         alloc_4_title: "PRJ-04 · Base Humana, Educación y Ecosistema",
         alloc_4_desc: "Especialistas veterinarios, cuidadores y equipo operativo, planes educativos en comunidades vulnerables y trazabilidad digital.",
-        don_default_title: "Apoya toda la misión a través de la tabla predeterminada (45% / 25% / 20% / 10%)",
+        alloc_5_title: "PRJ-01 · El Parque es mi Hogar / Estaciones QR",
+        alloc_5_desc: "Sujeto a permisos distritales, acuerdos con CAI/refugios y cultura QR; fuera de operación abierta.",
+        don_default_title: "Apoya toda la misión a través de la tabla predeterminada (35% / 25% / 20% / 15% / 5%)",
         don_default_desc: "Nuestro flujo principal distribuye los aportes generales entre los frentes prioritarios con cascada automática si se completa un tope.",
         btn_donate_default: "💚 Aportar",
-        btn_donate_paypal: "💙 PayPal / Apple Pay (USD)",
+        btn_donate_paypal: "Aportar USD",
         btn_qr_default: "🔳 Ver QR",
         directed_prompt: "¿Prefieres destinar el 100% neto de tu aporte a un solo proyecto?",
         btn_toggle_directed: "Elegir un proyecto específico ▾",
         lbl_select_directed: "Selecciona el proyecto destino (asignación 100% neta)",
-        opt_dir_park: "PRJ-01 · El Parque es mi Hogar — Estaciones QR (45% tabla)",
-        opt_dir_relief: "PRJ-02 · Alivio Inmediato y Salud — Nutrición en Calle (25% tabla)",
-        opt_dir_circ: "PRJ-03 · Economía Circular y Escala — Alimento Animal (20% tabla)",
-        opt_dir_edu: "PRJ-04 · Base Humana, Educación y Ecosistema (10% tabla)",
+        opt_dir_relief: "1.ª · Alivio Inmediato y Urgencias Veterinarias (35% tabla)",
+        opt_dir_ado: "2.ª · Sistema Centralizado de Adopciones y Control Poblacional (25% tabla)",
+        opt_dir_circ: "3.ª · PRJ-03 Economía Circular y Escala — Alimento Animal (20% tabla)",
+        opt_dir_edu: "4.ª · PRJ-04 Base Humana, Educación y Ecosistema (15% tabla)",
+        opt_dir_park: "5.ª · PRJ-01 El Parque es mi Hogar / Estaciones QR (5% tabla)",
         opt_dir_vet: "Centro de Urgencias Veterinarias para Todos (URG-VET-2027)",
-        opt_dir_xmas: "Navidad Feliz — Iniciativa Estacional (NAVIDAD-FELIZ)",
         btn_donate_directed: "Dirigir 100% al proyecto elegido",
         qr_box_title: "Código QR Oficial de Pago (Wompi)",
         qr_open_link: "Abrir link de Wompi ↗",
@@ -2886,7 +2982,7 @@
         kpi3_label: "Evidencias",
         kpi3_sub: "Registros y soportes publicados",
         kpi4_label: "Iniciativas",
-        kpi4_sub: "Programas formulados y estacionales",
+        kpi4_sub: "Programas formulados y piloto",
         kpi5_label: "Impacto ambiental",
         kpi5_sub: "Acciones de conservación y entorno",
         kpi6_label: "Impacto social",
@@ -2901,10 +2997,6 @@
         tp4_desc: "Trazabilidad de extremo a extremo desde el diagnóstico inicial hasta la validación final de impacto, protegiendo datos personales.",
         dash_box_title: "Dashboard público de seguimiento",
         dash_box_desc: "Panel consolidado para explorar series de tiempo, distribución por categoría y estado de ejecución una vez se publiquen los primeros registros operativos.",
-        docs_pub_title: "Dossieres Públicos de Transparencia e Impacto (v3.0)",
-        docs_pub_subtitle: "Consulta y descarga nuestros dossieres oficiales sobre One Health, política POL-FIN-001, trazabilidad dólar a dólar, privacidad cero PII y bioseguridad.",
-        btn_doc_dossier_es: "📄 Dossier Público de Transparencia e Impacto v3.0 (ES - PDF)",
-        btn_doc_dossier_en: "📄 Public Transparency & Impact Dossier v3.0 (EN - PDF)",
         proj_title: "Proyectos — ¿Qué estamos haciendo actualmente?",
         proj_subtitle: "Explora las iniciativas sociales y ambientales impulsadas por Fundación Data Life. Cada proyecto incluye objetivos, evidencias, indicadores y seguimiento público.",
         q_active: "Activos",
@@ -2923,7 +3015,6 @@
         opt_cat_research: "Investigación",
         opt_cat_vulnerable: "Comunidades vulnerables",
         opt_cat_self_sustaining: "Músculo financiero autosostenible",
-        opt_cat_christmas: "Navidad Feliz (Estacional)",
         opt_st_active: "🟢 Activo",
         opt_st_prep: "🟡 En preparación",
         opt_st_done: "⚪ Finalizado",
@@ -3006,59 +3097,13 @@
 
     const PROYECTOS_DATA = [
       {
-        id: 1,
-        code: "PRJ-01",
-        directCode: "PRJ-01",
-        prelacion_en: "PRJ-01 · 2nd Priority (45%)",
-        prelacion_es: "PRJ-01 · 2.ª Prelación (45%)",
-        nombre_en: "🏡🐾 The Park is my Home — Numbered QR Stations Network",
-        nombre_es: "🏡🐾 El Parque es mi Hogar — Red de Estaciones Numeradas con QR",
-        foto: "https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=900&q=85",
-        estado: "Activo",
-        estadoBadge_en: "🟢 Active (Scouting Phase)",
-        estadoBadge_es: "🟢 Activo (Fase Scouting)",
-        categoria: "Bienestar Animal",
-        categoria_en: "Animal Welfare",
-        categoria_es: "Bienestar Animal",
-        ubicacion: "Barranquilla, Atlántico",
-        ubicacion_en: "Barranquilla, Atlántico",
-        ubicacion_es: "Barranquilla, Atlántico",
-        anio: "Por definir",
-        fecha_en: "To be defined",
-        fecha_es: "Por definir",
-        responsable_en: "Data Life Foundation · Territorial & Community Network",
-        responsable_es: "Fundación Data Life · Red Territorial y Comunitaria",
-        problema_en: "Public parks and neighborhood green spaces lack numbered, trackable stations with quick QR reporting to monitor animal care and environmental conditions.",
-        problema_es: "Los parques y espacios públicos carecen de estaciones numeradas y trazables con QR para reportar estado, cuidado animal y condiciones ambientales de forma ágil.",
-        objetivo_en: "Deploy a network of weatherproof numbered QR stations in parks so citizens and caregivers can log status reports, initial supplies, and verifiable maintenance.",
-        objetivo_es: "Desplegar una red de estaciones impermeabilizadas y numeradas con QR en parques para que ciudadanía y cuidadores registren reportes de estado, insumos iniciales y mantenimiento verificable.",
-        alcance_en: "Park stations with unique numbering, QR access, and structured status reporting; launch date to be defined.",
-        alcance_es: "Estaciones en parques con numeración única, acceso por QR y reporte estructurado de estado; fecha por definir.",
-        resultadosEsperados_en: "Numbered station network live with active QR reporting and public station logs once schedule is confirmed.",
-        resultadosEsperados_es: "Red de estaciones numeradas operativa con reportes QR activos y bitácora pública una vez definida la fecha.",
-        beneficiarios: 0,
-        evidencias: 0,
-        actividades: 0,
-        aliados: 0,
-        evidenciasDesc_en: "Station installation photos, QR verification checks, and citizen status logs.",
-        evidenciasDesc_es: "Fotografías de instalación de estaciones, validación de QR y reportes ciudadanos por estación.",
-        cambio: "Por definir",
-        generado: "Por definir",
-        aprendido: "Por definir",
-        metricasDesc_en: "Numbered stations deployed, QR scans/reports logged, and resolved incidents.",
-        metricasDesc_es: "Estaciones numeradas activas, reportes QR registrados e incidencias atendidas.",
-        trazabilidadDesc_en: "Station registry and public monitoring logs.",
-        trazabilidadDesc_es: "Registro de estaciones y bitácoras públicas de seguimiento.",
-        urlSoportes: "#transparencia"
-      },
-      {
         id: 2,
         code: "PRJ-02",
         directCode: "PRJ-02",
-        prelacion_en: "PRJ-02 · 1st Priority (25%)",
-        prelacion_es: "PRJ-02 · 1.ª Prelación (25%)",
-        nombre_en: "🥣🩺 Immediate Relief: Street Nutrition & Focalized Health",
-        nombre_es: "🥣🩺 Alivio Inmediato: Nutrición de la Calle y Salud Focalizada",
+        prelacion_en: "1st Priority (35%)",
+        prelacion_es: "1.ª Prelación (35%)",
+        nombre_en: "🥣🩺 Immediate Relief & Veterinary Emergencies",
+        nombre_es: "🥣🩺 Alivio Inmediato y Urgencias Veterinarias",
         foto: "https://images.unsplash.com/photo-1601758228041-f3b2795255f1?auto=format&fit=crop&w=900&q=80",
         estado: "Activo",
         estadoBadge_en: "🟢 Active",
@@ -3074,20 +3119,20 @@
         fecha_es: "15 de diciembre",
         responsable_en: "Data Life Foundation · Field Relief & Animal Welfare",
         responsable_es: "Fundación Data Life · Alivio en Campo y Bienestar Animal",
-        problema_en: "Street animals and vulnerable feeding points face immediate nutritional deficits and focalized health conditions that require rapid, verifiable field attention.",
-        problema_es: "Los animales en situación de calle y puntos vulnerables enfrentan déficits nutricionales inmediatos y condiciones de salud focalizadas que requieren atención rápida y verificable en territorio.",
-        objetivo_en: "Deliver immediate street nutrition, focalized sterilizations, and veterinary emergency support starting December 15, 2026, logging every intervention with verifiable field evidence.",
-        objetivo_es: "Brindar nutrición crítica en calle, esterilizaciones focalizadas y atención de urgencias veterinarias a partir del 15 de diciembre, registrando cada intervención con evidencia verificable en campo.",
+        problema_en: "Street animals and vulnerable feeding points face immediate nutritional deficits and clinical emergencies, including initial stabilization of animals entering through the adoption network.",
+        problema_es: "Los animales en calle y puntos vulnerables enfrentan déficits nutricionales y urgencias clínicas inmediatas, absorbiendo la estabilización inicial de animales que ingresen por la red de adopción.",
+        objetivo_en: "Deliver immediate street nutrition, focalized sterilizations, and veterinary emergency support, logging every intervention with verifiable field evidence.",
+        objetivo_es: "Brindar nutrición crítica en calle, esterilizaciones focalizadas y atención de urgencias veterinarias, registrando cada intervención con evidencia verificable en campo.",
         alcance_en: "Priority street feeding points and focalized health actions in Barranquilla with documented before/after records.",
         alcance_es: "Puntos prioritarios de alimentación en calle y acciones de salud focalizada en Barranquilla con registros documentados.",
-        resultadosEsperados_en: "Verified field deliveries, nutritional/health logs, and open reporting starting December 15, 2026.",
-        resultadosEsperados_es: "Entregas verificadas en campo, registros de nutrición/salud y reporte abierto a partir del 15 de diciembre.",
+        resultadosEsperados_en: "Verified field deliveries, nutritional/health logs, and open reporting.",
+        resultadosEsperados_es: "Entregas verificadas en campo, registros de nutrición/salud y reporte abierto.",
         beneficiarios: 0,
         evidencias: 0,
         actividades: 0,
         aliados: 0,
-        evidenciasDesc_en: "Field photos, delivery logs, and focalized health notes dated from December 15 onward.",
-        evidenciasDesc_es: "Fotografías de campo, bitácoras de entrega y notas de salud focalizada desde el 15 de diciembre.",
+        evidenciasDesc_en: "Field photos, delivery logs, and focalized health notes linked to DL-INT-XXXXXX.",
+        evidenciasDesc_es: "Fotografías de campo, bitácoras de entrega y notas de salud focalizada vinculadas a DL-INT-XXXXXX.",
         cambio: "Por definir",
         generado: "Por definir",
         aprendido: "Por definir",
@@ -3095,6 +3140,52 @@
         metricasDesc_es: "Animales atendidos, raciones/atenciones entregadas y soportes validados.",
         trazabilidadDesc_en: "Itemized delivery records and public impact updates.",
         trazabilidadDesc_es: "Registros detallados de entregas y actualizaciones públicas de impacto.",
+        urlSoportes: "#transparencia"
+      },
+      {
+        id: 7,
+        code: "ADO-CTRL",
+        directCode: "ADO-CTRL",
+        prelacion_en: "2nd Priority (25%)",
+        prelacion_es: "2.ª Prelación (25%)",
+        nombre_en: "🐾 Centralized Adoption & Population Control System",
+        nombre_es: "🐾 Sistema Centralizado de Adopciones y Control Poblacional",
+        foto: "https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=900&q=80",
+        estado: "Activo",
+        estadoBadge_en: "🟢 Active (Pilot / Network)",
+        estadoBadge_es: "🟢 Activo (Piloto / Red)",
+        categoria: "Bienestar Animal",
+        categoria_en: "Animal Welfare",
+        categoria_es: "Bienestar Animal",
+        ubicacion: "Barranquilla, Atlántico",
+        ubicacion_en: "Barranquilla, Atlántico",
+        ubicacion_es: "Barranquilla, Atlántico",
+        anio: "2026",
+        fecha_en: "Active Pilot · Partner Shelter Network",
+        fecha_es: "Piloto Activo · Red de Refugios Aliados",
+        responsable_en: "Data Life Foundation · Adoption & Population Control",
+        responsable_es: "Fundación Data Life · Adopciones y Control Poblacional",
+        problema_en: "Uncoordinated abandonment and lack of prior clinical prep limit responsible adoptions and sustain overpopulation in public spaces.",
+        problema_es: "La falta de coordinación en entregas/adopciones y de preparación clínica previa limita adopciones responsables y sostiene la sobrepoblación.",
+        objetivo_en: "Virtualize adoption matching with partner shelters, prioritizing sterilization/neutering and prior clinical treatment before placement.",
+        objetivo_es: "Virtualizar el sistema de adopciones con refugios aliados, priorizando esterilización/castración y tratamiento previo.",
+        alcance_en: "QR adoption log intake, partner shelter coordination, and verifiable follow-up records.",
+        alcance_es: "Registro QR de ingreso, articulación con refugios aliados y seguimiento verificable.",
+        resultadosEsperados_en: "Traceable adoption placements and lower street-entry pressure.",
+        resultadosEsperados_es: "Adopciones trazables y menor presión de ingreso en calle.",
+        beneficiarios: 0,
+        evidencias: 0,
+        actividades: 0,
+        aliados: 0,
+        evidenciasDesc_en: "Sterilization certificates, shelter handoff records, and anonymized adoption logs.",
+        evidenciasDesc_es: "Soportes de esterilización, actas con refugios aliados y registros anonimizados.",
+        cambio: "Por definir",
+        generado: "Por definir",
+        aprendido: "Por definir",
+        metricasDesc_en: "Animals registered, sterilized/treated, and placed with partner shelters.",
+        metricasDesc_es: "Animales registrados, esterilizados/tratados y vinculados con refugios aliados.",
+        trazabilidadDesc_en: "Linked to DL-INT-XXXXXX and EG-XXXXX in public audit.",
+        trazabilidadDesc_es: "Vinculado a DL-INT-XXXXXX y EG-XXXXX en auditoría pública.",
         urlSoportes: "#transparencia"
       },
       {
@@ -3147,8 +3238,8 @@
         id: 4,
         code: "PRJ-04",
         directCode: "PRJ-04",
-        prelacion_en: "PRJ-04 · 4th Priority (10%)",
-        prelacion_es: "PRJ-04 · 4.ª Prelación (10%)",
+        prelacion_en: "PRJ-04 · 4th Priority (15%)",
+        prelacion_es: "PRJ-04 · 4.ª Prelación (15%)",
         nombre_en: "📚🩺 Human Base, Education & Digital Ecosystem",
         nombre_es: "📚🩺 Base Humana, Educación y Ecosistema Digital",
         foto: "https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?auto=format&fit=crop&w=900&q=80",
@@ -3188,6 +3279,52 @@
         trazabilidadDesc_en: "Allocation records and public dashboard updates.",
         trazabilidadDesc_es: "Soportes de destinación y publicación en el dashboard.",
         urlSoportes: "#distribucion-fondos"
+      },
+      {
+        id: 1,
+        code: "PRJ-01",
+        directCode: "PRJ-01",
+        prelacion_en: "PRJ-01 · 5th Priority (5%)",
+        prelacion_es: "PRJ-01 · 5.ª Prelación (5%)",
+        nombre_en: "🏡🐾 The Park is my Home — QR Stations Network",
+        nombre_es: "🏡🐾 El Parque es mi Hogar — Red de Estaciones QR",
+        foto: "https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=900&q=85",
+        estado: "En preparación",
+        estadoBadge_en: "🟡 Planning / permits",
+        estadoBadge_es: "🟡 En planeación / permisos",
+        categoria: "Bienestar Animal",
+        categoria_en: "Animal Welfare",
+        categoria_es: "Bienestar Animal",
+        ubicacion: "Barranquilla, Atlántico",
+        ubicacion_en: "Barranquilla, Atlántico",
+        ubicacion_es: "Barranquilla, Atlántico",
+        anio: "Por definir",
+        fecha_en: "Subject to district permits",
+        fecha_es: "Sujeto a permisos distritales",
+        responsable_en: "Data Life Foundation · Territorial & Community Network",
+        responsable_es: "Fundación Data Life · Red Territorial y Comunitaria",
+        problema_en: "Public parks require district permits, agreements with CAI/shelters, and QR culture before open station operation.",
+        problema_es: "Los espacios públicos requieren permisos distritales, acuerdos con CAI/refugios y cultura QR antes de su operación abierta.",
+        objetivo_en: "Prepare numbered QR stations for alerts, surveillance rounds (1–2x/week), and adoption logging once permits are granted.",
+        objetivo_es: "Preparar estaciones QR numeradas para alertas, rondas de vigilancia (1–2x/semana) y registro de adopción una vez aprobados los permisos.",
+        alcance_en: "Outside open operation until permits and partner agreements are formalized.",
+        alcance_es: "Fuera de operación abierta hasta formalizar permisos y convenios aliados.",
+        resultadosEsperados_en: "Validated permit dossier and staged QR station deployment.",
+        resultadosEsperados_es: "Expediente de permisos validado y despliegue escalonado de estaciones QR.",
+        beneficiarios: 0,
+        evidencias: 0,
+        actividades: 0,
+        aliados: 0,
+        evidenciasDesc_en: "Permit filings, CAI/shelter agreements, and QR verification checks.",
+        evidenciasDesc_es: "Radicaciones de permisos, acuerdos con CAI/refugios y validación de QR.",
+        cambio: "Por definir",
+        generado: "Por definir",
+        aprendido: "Por definir",
+        metricasDesc_en: "Permits approved, partner agreements, and QR alerts logged.",
+        metricasDesc_es: "Permisos aprobados, convenios aliados y alertas QR registradas.",
+        trazabilidadDesc_en: "Station registry and public monitoring logs.",
+        trazabilidadDesc_es: "Registro de estaciones y bitácoras públicas de seguimiento.",
+        urlSoportes: "#transparencia"
       },
       {
         id: 5,
@@ -3234,52 +3371,6 @@
         trazabilidadDesc_en: "Open audit of budgets, agreements with clinics, and verifiable impact reports.",
         trazabilidadDesc_es: "Auditoría abierta de presupuestos, convenios con clínicas y reportes de impacto verificables.",
         urlSoportes: "#transparencia"
-      },
-      {
-        id: 6,
-        code: "NAVIDAD-FELIZ",
-        directCode: "NAVIDAD-FELIZ",
-        prelacion_en: "Seasonal Initiative · NAVIDAD-FELIZ",
-        prelacion_es: "Iniciativa Estacional · NAVIDAD-FELIZ",
-        nombre_en: "🎄 Happy Holiday",
-        nombre_es: "🎄 Navidad Feliz",
-        foto: "https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=900&q=80",
-        estado: "Activo",
-        estadoBadge_en: "🟢 Active",
-        estadoBadge_es: "🟢 Activo",
-        categoria: "Navidad Feliz",
-        categoria_en: "Happy Holiday",
-        categoria_es: "Navidad Feliz",
-        ubicacion: "Por definir",
-        ubicacion_en: "To be defined",
-        ubicacion_es: "Por definir",
-        anio: "Por definir",
-        fecha_en: "To be defined",
-        fecha_es: "Por definir",
-        responsable_en: "To be defined",
-        responsable_es: "Por definir",
-        problema_en: "To be defined",
-        problema_es: "Por definir",
-        objetivo_en: "Seasonal initiative focused on unhoused children and children in need, prioritizing delivery of toys, clothing, and footwear.",
-        objetivo_es: "Iniciativa estacional enfocada en niños sin hogar y niñez en condición de necesidad, priorizando entrega de juguetes, ropa y calzado.",
-        alcance_en: "To be defined",
-        alcance_es: "Por definir",
-        resultadosEsperados_en: "To be defined",
-        resultadosEsperados_es: "Por definir",
-        beneficiarios: 0,
-        evidencias: 0,
-        actividades: 0,
-        aliados: 0,
-        evidenciasDesc_en: "Photographic and audiovisual log of deliveries and seasonal campaign activities.",
-        evidenciasDesc_es: "Registro fotográfico y audiovisual de entregas y actividades de la jornada estacional.",
-        cambio: "Por definir",
-        generado: "Por definir",
-        aprendido: "Por definir",
-        metricasDesc_en: "Operational metrics and quantitative tracking associated with this initiative.",
-        metricasDesc_es: "Métricas operativas y seguimiento cuantitativo asociados a esta iniciativa.",
-        trazabilidadDesc_en: "Formal documentation and verifiable supporting records backing each indicator.",
-        trazabilidadDesc_es: "Documentación formal y soportes verificables que respaldan cada indicador.",
-        urlSoportes: "#contacto"
       }
     ];
 
@@ -3309,7 +3400,6 @@
     const waReportBtn = document.getElementById("btn-wa-report");
     const waContactBtn = document.getElementById("btn-wa-contact");
     const qrReportStatusBtn = document.getElementById("btn-qr-report-status");
-    const qrSupportNetworkBtn = document.getElementById("btn-qr-support-network");
 
     const toggleDirectedBtn = document.getElementById("toggle-directed-btn");
     const directedControls = document.getElementById("directed-controls");
@@ -3365,31 +3455,19 @@
       isSoundMuted = !isSoundMuted;
       localStorage.setItem("fdl_sound_muted", String(isSoundMuted));
       syncMuteButtons();
-      if (!isSoundMuted) {
-        playAnimalSound("meow");
-      }
+      if (!isSoundMuted) playAnimalSound("meow");
     }
 
     function refreshThankYouGreeting() {
       const cleanName = (tyDonorNameInput?.value || "").trim();
       if (tyGreetingEl) {
-        if (cleanName) {
-          tyGreetingEl.textContent = currentLang === "es"
-            ? `¡Gracias, ${cleanName}! Tu aporte suma.`
-            : `Thank you, ${cleanName}! Your contribution counts.`;
-        } else {
-          tyGreetingEl.textContent = currentLang === "es"
-            ? "¡Gracias por tu aporte anónimo o general!"
-            : "Thank you for your contribution!";
-        }
+        tyGreetingEl.textContent = cleanName
+          ? (currentLang === "es" ? `¡Gracias, ${cleanName}! Tu aporte suma.` : `Thank you, ${cleanName}! Your contribution counts.`)
+          : (currentLang === "es" ? "¡Gracias por tu aporte anónimo o general!" : "Thank you for your contribution!");
       }
       if (tyContextEl) {
-        const targetLabel = activeQrKey === "DEFAULT_TABLE"
-          ? "TABLA-2026-V1 (45% / 25% / 20% / 10%)"
-          : activeQrKey;
-        tyContextEl.textContent = currentLang === "es"
-          ? `Destino seleccionado: ${targetLabel}`
-          : `Selected destination: ${targetLabel}`;
+        const targetLabel = activeQrKey === "DEFAULT_TABLE" ? "TABLA-2026-V1 (35/25/20/15/5)" : activeQrKey;
+        tyContextEl.textContent = currentLang === "es" ? `Destino seleccionado: ${targetLabel}` : `Selected destination: ${targetLabel}`;
       }
     }
 
@@ -3407,24 +3485,16 @@
       }
       refreshThankYouGreeting();
       thankYouModal.hidden = false;
-      if (btnCloseThankYou && typeof btnCloseThankYou.focus === "function") {
-        btnCloseThankYou.focus();
-      }
-      if (shouldPlaySound) {
-        playAnimalSound("alternate");
-      }
+      if (btnCloseThankYou && typeof btnCloseThankYou.focus === "function") btnCloseThankYou.focus();
+      if (shouldPlaySound) playAnimalSound("alternate");
     }
 
     function closeThankYouModal() {
       if (!thankYouModal) return;
       thankYouModal.hidden = true;
-      const targetToFocus = lastThankYouTrigger && document.contains(lastThankYouTrigger)
-        ? lastThankYouTrigger
-        : btnOpenThankYou;
+      const targetToFocus = lastThankYouTrigger && document.contains(lastThankYouTrigger) ? lastThankYouTrigger : btnOpenThankYou;
       lastThankYouTrigger = null;
-      if (targetToFocus && typeof targetToFocus.focus === "function") {
-        targetToFocus.focus();
-      }
+      if (targetToFocus && typeof targetToFocus.focus === "function") targetToFocus.focus();
     }
 
     document.addEventListener("keydown", (e) => {
@@ -3437,22 +3507,18 @@
     async function sendPostThankYouTelemetry({ nameVal, emailVal }) {
       if (!CLOSURE_NOTIFY_ENDPOINT) return;
       const ctx = getNormalizedTelemetryContext();
-      const eventId = currentThankYouEventId || generateEventUuid();
-      const hasEmail = Boolean(emailVal);
-
       const payload = {
         type: "project_closure_photo_notice",
-        event_id: eventId,
+        event_id: currentThankYouEventId || generateEventUuid(),
         allocation_mode: ctx.allocation_mode,
         project_code: ctx.project_code,
         project: ctx.project_code,
-        opted_in_closure: hasEmail,
+        opted_in_closure: Boolean(emailVal),
         name: nameVal || null,
-        email: hasEmail ? emailVal : null,
+        email: emailVal || null,
         lang: currentLang,
         submitted_at: new Date().toISOString()
       };
-
       try {
         await fetch(CLOSURE_NOTIFY_ENDPOINT, {
           method: "POST",
@@ -3463,12 +3529,8 @@
       } catch (_) {}
     }
 
-    if (btnOpenThankYou) {
-      btnOpenThankYou.addEventListener("click", () => openThankYouModal(true, btnOpenThankYou));
-    }
-    if (btnCloseThankYou) {
-      btnCloseThankYou.addEventListener("click", closeThankYouModal);
-    }
+    if (btnOpenThankYou) btnOpenThankYou.addEventListener("click", () => openThankYouModal(true, btnOpenThankYou));
+    if (btnCloseThankYou) btnCloseThankYou.addEventListener("click", closeThankYouModal);
     if (btnContinueAnon) {
       btnContinueAnon.addEventListener("click", async () => {
         if (isSubmittingThankYou) return;
@@ -3477,11 +3539,9 @@
         if (tyDonorEmailInput) tyDonorEmailInput.value = "";
         refreshThankYouGreeting();
         playAnimalSound("bark");
-
         await sendPostThankYouTelemetry({ nameVal: "", emailVal: "" });
         currentThankYouEventId = generateEventUuid();
         isSubmittingThankYou = false;
-
         if (tyFeedbackEl) {
           tyFeedbackEl.hidden = false;
           tyFeedbackEl.classList.remove("error-msg");
@@ -3491,35 +3551,19 @@
         }
       });
     }
-    if (thankYouModal) {
-      thankYouModal.addEventListener("click", (e) => {
-        if (e.target === thankYouModal) closeThankYouModal();
-      });
-    }
-    if (tyDonorNameInput) {
-      tyDonorNameInput.addEventListener("input", refreshThankYouGreeting);
-    }
-    if (btnPlayMeow) {
-      btnPlayMeow.addEventListener("click", () => playAnimalSound("meow"));
-    }
-    if (btnPlayBark) {
-      btnPlayBark.addEventListener("click", () => playAnimalSound("bark"));
-    }
-    if (btnToggleMute) {
-      btnToggleMute.addEventListener("click", toggleSoundMute);
-    }
-    if (btnModalMute) {
-      btnModalMute.addEventListener("click", toggleSoundMute);
-    }
+    if (thankYouModal) thankYouModal.addEventListener("click", (e) => { if (e.target === thankYouModal) closeThankYouModal(); });
+    if (tyDonorNameInput) tyDonorNameInput.addEventListener("input", refreshThankYouGreeting);
+    if (btnPlayMeow) btnPlayMeow.addEventListener("click", () => playAnimalSound("meow"));
+    if (btnPlayBark) btnPlayBark.addEventListener("click", () => playAnimalSound("bark"));
+    if (btnToggleMute) btnToggleMute.addEventListener("click", toggleSoundMute);
+    if (btnModalMute) btnModalMute.addEventListener("click", toggleSoundMute);
 
     if (optionalPostForm) {
       optionalPostForm.addEventListener("submit", async (e) => {
         e.preventDefault();
         if (isSubmittingThankYou) return;
-
         const nameVal = (tyDonorNameInput?.value || "").trim();
         const emailVal = (tyDonorEmailInput?.value || "").trim().toLowerCase();
-
         if (emailVal && !isValidEmailFormat(emailVal)) {
           if (tyFeedbackEl) {
             tyFeedbackEl.hidden = false;
@@ -3531,34 +3575,26 @@
           if (tyDonorEmailInput) tyDonorEmailInput.focus();
           return;
         }
-
         isSubmittingThankYou = true;
         if (btnConfirmThankYou) btnConfirmThankYou.disabled = true;
-
         refreshThankYouGreeting();
         playAnimalSound("alternate");
-
         await sendPostThankYouTelemetry({ nameVal, emailVal });
-
-        // Limpia inmediatamente PII de los inputs del DOM y renueva event_id para evitar duplicados
         if (tyDonorNameInput) tyDonorNameInput.value = "";
         if (tyDonorEmailInput) tyDonorEmailInput.value = "";
         currentThankYouEventId = generateEventUuid();
         isSubmittingThankYou = false;
         if (btnConfirmThankYou) btnConfirmThankYou.disabled = false;
-
         if (tyFeedbackEl) {
           tyFeedbackEl.hidden = false;
           tyFeedbackEl.classList.remove("error-msg");
-          if (emailVal) {
-            tyFeedbackEl.textContent = currentLang === "es"
-              ? "Agradecimiento confirmado. Enviamos tu correo al registro privado exclusivo para avisarte al cerrar el proyecto con enlace de fotos."
-              : "Thank-you confirmed. Your email was sent to our private registry solely for the project closure photo link notice.";
-          } else {
-            tyFeedbackEl.textContent = currentLang === "es"
-              ? "Agradecimiento confirmado de forma anónima. No se registró correo adicional."
-              : "Thank-you confirmed anonymously. No extra email was stored.";
-          }
+          tyFeedbackEl.textContent = emailVal
+            ? (currentLang === "es"
+                ? "Agradecimiento confirmado. Enviamos tu correo al registro privado exclusivo para avisarte al cerrar el proyecto con enlace de fotos."
+                : "Thank-you confirmed. Your email was sent to our private registry solely for the project closure photo link notice.")
+            : (currentLang === "es"
+                ? "Agradecimiento confirmado de forma anónima. No se registró correo adicional."
+                : "Thank-you confirmed anonymously. No extra email was stored.");
         }
       });
     }
@@ -3572,30 +3608,21 @@
     }
 
     function buildMailtoUrl(subjectKey, bodyKey) {
-      const subject = encodeURIComponent(t(subjectKey));
-      const body = encodeURIComponent(t(bodyKey));
-      return `mailto:${PUBLIC_EMAIL}?subject=${subject}&body=${body}`;
+      return `mailto:${PUBLIC_EMAIL}?subject=${encodeURIComponent(t(subjectKey))}&body=${encodeURIComponent(t(bodyKey))}`;
     }
 
     function updateWompiQr(projectKey) {
       const key = WOMPI_LINKS[projectKey] ? projectKey : "DEFAULT_TABLE";
       activeQrKey = key;
       const targetUrl = WOMPI_LINKS[key];
-
-      if (qrImgEl) {
-        qrImgEl.src = "https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=6&data=" + encodeURIComponent(targetUrl);
-      }
-      if (qrDirectLinkEl) {
-        qrDirectLinkEl.href = targetUrl;
-      }
-      if (qrBadgeEl) {
-        qrBadgeEl.textContent = key === "DEFAULT_TABLE" ? "TABLA-2026-V1 (45/25/20/10)" : `${key} · 100%`;
-      }
+      if (qrImgEl) qrImgEl.src = "https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=6&data=" + encodeURIComponent(targetUrl);
+      if (qrDirectLinkEl) qrDirectLinkEl.href = targetUrl;
+      if (qrBadgeEl) qrBadgeEl.textContent = key === "DEFAULT_TABLE" ? "TABLA-2026-V1 (35/25/20/15/5)" : `${key} · 100%`;
       if (qrDescEl) {
         if (key === "DEFAULT_TABLE") {
           qrDescEl.textContent = currentLang === "es"
-            ? "QR activo para aporte general bajo TABLA-2026-V1 (45% PRJ-01 / 25% PRJ-02 / 20% PRJ-03 / 10% PRJ-04)."
-            : "Active QR for general contribution under TABLA-2026-V1 (45% PRJ-01 / 25% PRJ-02 / 20% PRJ-03 / 10% PRJ-04).";
+            ? "QR activo para aporte general bajo TABLA-2026-V1 (35% / 25% / 20% / 15% / 5%)."
+            : "Active QR for general contribution under TABLA-2026-V1 (35% / 25% / 20% / 15% / 5%).";
         } else {
           const selectedText = selectDirectedProject?.options[selectDirectedProject.selectedIndex]?.text || key;
           qrDescEl.textContent = currentLang === "es"
@@ -3614,33 +3641,19 @@
       ].filter(Boolean).join(" | ") || "SitioWeb";
 
       if (btnDonateDefault) {
-        if (WOMPI_LINKS.DEFAULT_TABLE) {
-          btnDonateDefault.href = WOMPI_LINKS.DEFAULT_TABLE;
-        } else {
-          const msgDefault = currentLang === "es"
-            ? `Hola Fundación Data Life, quiero realizar un aporte bajo la tabla predeterminada (POL-FIN-001 / TABLA-2026-V1: 45% PRJ-01 / 25% PRJ-02 / 20% PRJ-03 / 10% PRJ-04) [${sourceTag}].`
-            : `Hello Data Life Foundation, I want to contribute under the default table (POL-FIN-001 / TABLA-2026-V1: 45% PRJ-01 / 25% PRJ-02 / 20% PRJ-03 / 10% PRJ-04) [${sourceTag}].`;
-          btnDonateDefault.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msgDefault)}`;
-        }
+        btnDonateDefault.href = WOMPI_LINKS.DEFAULT_TABLE || `https://wa.me/${WHATSAPP_NUMBER}`;
       }
-
-      if (btnDonatePaypal) {
-        btnDonatePaypal.href = PAYPAL_DONATION_URL;
-      }
-
+      if (btnDonatePaypal) btnDonatePaypal.href = PAYPAL_DONATION_URL;
       if (btnDonateDirected && selectDirectedProject) {
         const selectedCode = selectDirectedProject.value;
         if (WOMPI_LINKS[selectedCode]) {
           btnDonateDirected.href = WOMPI_LINKS[selectedCode];
         } else {
           const selectedLabel = selectDirectedProject.options[selectDirectedProject.selectedIndex]?.text || selectedCode;
-          const msgDirected = currentLang === "es"
-            ? `Hola Fundación Data Life, deseo destinar el 100% neto de mi aporte al proyecto específico: ${selectedLabel} [${sourceTag}].`
-            : `Hello Data Life Foundation, I want to allocate 100% net of my contribution to the specific project: ${selectedLabel} [${sourceTag}].`;
+          const msgDirected = `Hola Fundación Data Life, deseo destinar el 100% neto a: ${selectedLabel} [${sourceTag}].`;
           btnDonateDirected.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msgDirected)}`;
         }
       }
-
       updateWompiQr(activeQrKey);
     }
 
@@ -3650,16 +3663,12 @@
       toggleDirectedBtn.setAttribute("aria-expanded", "true");
       if (projectCode && selectDirectedProject) {
         const exists = Array.from(selectDirectedProject.options).some(opt => opt.value === projectCode);
-        if (exists) {
-          selectDirectedProject.value = projectCode;
-        }
+        if (exists) selectDirectedProject.value = projectCode;
       }
       activeQrKey = selectDirectedProject ? selectDirectedProject.value : (projectCode || "DEFAULT_TABLE");
       updateDonationLinks();
       const box = document.getElementById("distribucion-fondos");
-      if (box) {
-        box.scrollIntoView({ behavior: "smooth", block: "center" });
-      }
+      if (box) box.scrollIntoView({ behavior: "smooth", block: "center" });
     }
 
     if (btnShowDefaultQr) {
@@ -3667,12 +3676,6 @@
         updateWompiQr("DEFAULT_TABLE");
         const qrPanel = document.getElementById("fdl-qr-panel");
         if (qrPanel) qrPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      });
-    }
-
-    if (qrSupportNetworkBtn) {
-      qrSupportNetworkBtn.addEventListener("click", () => {
-        openDirectedDropdown("PRJ-01");
       });
     }
 
@@ -3697,36 +3700,20 @@
       });
     }
 
-    if (btnDonatePaypal) {
-      btnDonatePaypal.addEventListener("click", () => {
-        if (postDonateBar) postDonateBar.hidden = false;
-      });
-    }
-    if (btnDonateDefault) {
-      btnDonateDefault.addEventListener("click", () => {
-        if (postDonateBar) postDonateBar.hidden = false;
-      });
-    }
-    if (btnDonateDirected) {
-      btnDonateDirected.addEventListener("click", () => {
-        if (postDonateBar) postDonateBar.hidden = false;
-      });
-    }
+    if (btnDonatePaypal) btnDonatePaypal.addEventListener("click", () => { if (postDonateBar) postDonateBar.hidden = false; });
+    if (btnDonateDefault) btnDonateDefault.addEventListener("click", () => { if (postDonateBar) postDonateBar.hidden = false; });
+    if (btnDonateDirected) btnDonateDirected.addEventListener("click", () => { if (postDonateBar) postDonateBar.hidden = false; });
 
     function updateDynamicLinks() {
-      const reportUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t("wa_report_msg"))}`;
-      const contactUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t("wa_contact_msg"))}`;
-      const qrStatusUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t("wa_qr_status_msg"))}`;
-      if (waReportBtn) waReportBtn.href = reportUrl;
-      if (waContactBtn) waContactBtn.href = contactUrl;
-      if (qrReportStatusBtn) qrReportStatusBtn.href = qrStatusUrl;
+      if (waReportBtn) waReportBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t("wa_report_msg"))}`;
+      if (waContactBtn) waContactBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t("wa_contact_msg"))}`;
+      if (qrReportStatusBtn) qrReportStatusBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t("wa_qr_status_msg"))}`;
       updateDonationLinks();
 
       const arcoConocer = document.getElementById("btn-arco-conocer");
       const arcoActualizar = document.getElementById("btn-arco-actualizar");
       const arcoRectificar = document.getElementById("btn-arco-rectificar");
       const arcoSuprimir = document.getElementById("btn-arco-suprimir");
-
       if (arcoConocer) arcoConocer.href = buildMailtoUrl("arco_subj_conocer", "arco_body_conocer");
       if (arcoActualizar) arcoActualizar.href = buildMailtoUrl("arco_subj_actualizar", "arco_body_actualizar");
       if (arcoRectificar) arcoRectificar.href = buildMailtoUrl("arco_subj_rectificar", "arco_body_rectificar");
@@ -3841,11 +3828,8 @@
 
       const btnSoportes = document.getElementById("det-btn-soportes");
       btnSoportes.href = p.urlSoportes || "#contacto";
-
       detallePanel.hidden = false;
-      if (shouldScroll) {
-        detallePanel.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
+      if (shouldScroll) detallePanel.scrollIntoView({ behavior: "smooth", block: "start" });
     };
 
     function applyLanguage(lang) {
@@ -3855,16 +3839,17 @@
 
       document.querySelectorAll("[data-i18n]").forEach((el) => {
         const key = el.getAttribute("data-i18n");
-        if (I18N[lang] && I18N[lang][key]) {
-          el.textContent = I18N[lang][key];
-        }
+        if (I18N[lang] && I18N[lang][key]) el.textContent = I18N[lang][key];
       });
 
       document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
         const key = el.getAttribute("data-i18n-placeholder");
-        if (I18N[lang] && I18N[lang][key]) {
-          el.setAttribute("placeholder", I18N[lang][key]);
-        }
+        if (I18N[lang] && I18N[lang][key]) el.setAttribute("placeholder", I18N[lang][key]);
+      });
+
+      document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+        const key = el.getAttribute("data-i18n-html");
+        if (I18N[lang] && I18N[lang][key]) el.innerHTML = I18N[lang][key];
       });
 
       langToggleBtn.textContent = lang === "en" ? "🌐 EN | ES" : "🌐 ES | EN";
@@ -3873,24 +3858,15 @@
       updateDynamicLinks();
       renderProyectos();
 
-      if (!detallePanel.hidden && activeDetailId !== null) {
-        abrirDetalle(activeDetailId, false);
-      }
+      if (!detallePanel.hidden && activeDetailId !== null) abrirDetalle(activeDetailId, false);
     }
 
-    langToggleBtn.addEventListener("click", () => {
-      applyLanguage(currentLang === "en" ? "es" : "en");
-    });
-
-    cerrarDetalleBtn.addEventListener("click", () => {
-      detallePanel.hidden = true;
-      activeDetailId = null;
-    });
+    langToggleBtn.addEventListener("click", () => applyLanguage(currentLang === "en" ? "es" : "en"));
+    cerrarDetalleBtn.addEventListener("click", () => { detallePanel.hidden = true; activeDetailId = null; });
 
     quickButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
-        const status = btn.getAttribute("data-quick-status");
-        filtroEstado.value = status;
+        filtroEstado.value = btn.getAttribute("data-quick-status");
         syncQuickStatusButtons();
         renderProyectos();
       });
@@ -3898,17 +3874,13 @@
 
     [filtroCategoria, filtroEstado, filtroUbicacion, filtroAnio].forEach((select) => {
       select.addEventListener("change", () => {
-        if (select === filtroEstado) {
-          syncQuickStatusButtons();
-        }
+        if (select === filtroEstado) syncQuickStatusButtons();
         renderProyectos();
       });
     });
 
     syncQuickStatusButtons();
     applyLanguage(currentLang);
-
-    // Solo desplegar el agradecimiento al volver de Donar (no en visitas normales)
     (function checkReturnFromDonation() {
       const params = new URLSearchParams(window.location.search);
       const estado = params.get("estado");
