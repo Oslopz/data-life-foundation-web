@@ -1706,34 +1706,34 @@
             <span class="status-pill" data-i18n="st_money_4">4. En seguimiento</span>
           </div>
 
-          <div class="dashboard-kpis">
+                   <div class="dashboard-kpis">
             <div class="dash-kpi-card">
-              <div class="dash-kpi-val">0</div>
+              <div class="dash-kpi-val" id="kpi-count-proyectos-activos">0</div>
               <div class="dash-kpi-label" data-i18n="kpi1_label">Active projects</div>
               <div class="dash-kpi-sub" data-i18n="kpi1_sub">Under verified execution</div>
             </div>
             <div class="dash-kpi-card">
-              <div class="dash-kpi-val">0</div>
+              <div class="dash-kpi-val" id="kpi-count-beneficiarios">0</div>
               <div class="dash-kpi-label" data-i18n="kpi2_label">Beneficiaries</div>
               <div class="dash-kpi-sub" data-i18n="kpi2_sub">People and animals reached</div>
             </div>
             <div class="dash-kpi-card">
-              <div class="dash-kpi-val">0</div>
+              <div class="dash-kpi-val" id="kpi-count-evidencias">0</div>
               <div class="dash-kpi-label" data-i18n="kpi3_label">Evidence items</div>
               <div class="dash-kpi-sub" data-i18n="kpi3_sub">Published records and proofs</div>
             </div>
             <div class="dash-kpi-card">
-              <div class="dash-kpi-val">0</div>
+              <div class="dash-kpi-val" id="kpi-count-iniciativas">0</div>
               <div class="dash-kpi-label" data-i18n="kpi4_label">Initiatives</div>
               <div class="dash-kpi-sub" data-i18n="kpi4_sub">Planned and pilot programs</div>
             </div>
             <div class="dash-kpi-card">
-              <div class="dash-kpi-val">0</div>
+              <div class="dash-kpi-val" id="kpi-count-impacto-ambiental">0</div>
               <div class="dash-kpi-label" data-i18n="kpi5_label">Environmental impact</div>
               <div class="dash-kpi-sub" data-i18n="kpi5_sub">Conservation &amp; habitat actions</div>
             </div>
             <div class="dash-kpi-card">
-              <div class="dash-kpi-val">0</div>
+              <div class="dash-kpi-val" id="kpi-count-impacto-social">0</div>
               <div class="dash-kpi-label" data-i18n="kpi6_label">Social impact</div>
               <div class="dash-kpi-sub" data-i18n="kpi6_sub">Community interventions</div>
             </div>
@@ -1906,7 +1906,7 @@
                 </div>
               </div>
 
-                           <!-- VISOR QR ÚNICO SINCRONIZADO CON EL PROYECTO ELEGIDO -->
+              <!-- VISOR QR ÚNICO SINCRONIZADO CON EL PROYECTO ELEGIDO -->
               <div class="qr-compact-panel" id="fdl-qr-panel">
                 <div class="qr-compact-info">
                   <h4 data-i18n="qr_box_title">Official Wompi Payment QR</h4>
@@ -2417,7 +2417,6 @@
     const CLOSURE_NOTIFY_ENDPOINT = "https://script.google.com/macros/s/AKfycby3N-4hBYiK8a0hFVpOuO1zdLl0FC7TGdtNg2HoIR8HvkDbyOQ8quecIKL8OEbrL2879Q/exec";
     const LIVE_LEDGER_URL = "https://script.google.com/macros/s/AKfycby3N-4hBYiK8a0hFVpOuO1zdLl0FC7TGdtNg2HoIR8HvkDbyOQ8quecIKL8OEbrL2879Q/exec";
 
-    // Enlaces de pago de Wompi (cuando estén vacíos, los botones usan WhatsApp como respaldo)
     const WOMPI_LINKS = {
       DEFAULT_TABLE: "https://checkout.wompi.co/l/VPOS_9M48Jb",
       "PRJ-01": "https://checkout.wompi.co/l/QBwfyI",
@@ -2487,6 +2486,12 @@
       return "$ " + safeNum.toLocaleString(locale);
     }
 
+    function formatCount(val) {
+      const safeNum = Math.max(0, Math.round(Number(val) || 0));
+      const locale = currentLang === "en" ? "en-US" : "es-CO";
+      return safeNum.toLocaleString(locale);
+    }
+
     function applyLedgerData(data) {
       if (!data || typeof data !== "object") return;
 
@@ -2522,6 +2527,30 @@
       if (elP3) elP3.textContent = formatCop(prj03);
       if (elP4) elP4.textContent = formatCop(prj04);
       if (elOtros) elOtros.textContent = formatCop(otrosSum);
+
+      // Pintar KPIs de conteo en #transparencia si vienen en data.counts (conservando 0 si no vienen)
+      const counts = data.counts && typeof data.counts === "object" ? data.counts : {};
+      const countMap = [
+        { id: "kpi-count-proyectos-activos", keys: ["proyectos_activos", "active_projects"] },
+        { id: "kpi-count-beneficiarios", keys: ["beneficiarios", "beneficiaries"] },
+        { id: "kpi-count-evidencias", keys: ["evidencias", "evidence_items"] },
+        { id: "kpi-count-iniciativas", keys: ["iniciativas", "initiatives"] },
+        { id: "kpi-count-impacto-ambiental", keys: ["impacto_ambiental", "environmental_impact"] },
+        { id: "kpi-count-impacto-social", keys: ["impacto_social", "social_impact"] }
+      ];
+
+      countMap.forEach(({ id, keys }) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        let rawVal = 0;
+        for (const k of keys) {
+          if (counts[k] !== undefined && counts[k] !== null && counts[k] !== "") {
+            rawVal = counts[k];
+            break;
+          }
+        }
+        el.textContent = formatCount(rawVal);
+      });
 
       if (elStatus) {
         const locale = currentLang === "en" ? "en-US" : "es-CO";
