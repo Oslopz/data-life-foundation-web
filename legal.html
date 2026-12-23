@@ -1,302 +1,225 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Marco Legal y Políticas | Fundación Data Life</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gracias por tu aporte | Fundación Data Life</title>
   <style>
     :root {
-      --primary: #1b4332;
-      --secondary: #2d6a4f;
-      --accent: #40916c;
-      --bg: #f8faf9;
+      --bg: #f5f7f5;
       --card: #ffffff;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --border: #e5e7eb;
+      --ink: #16221c;
+      --muted: #4b5d53;
+      --accent: #1b6b4a;
+      --border: #dce5df;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; }
     body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      padding: 24px 16px;
     }
-    header {
-      background-color: var(--primary);
-      color: #ffffff;
-      padding: 2rem 1.5rem;
-      text-align: center;
-    }
-    header h1 { font-size: 1.75rem; margin-bottom: 0.4rem; }
-    header p { font-size: 0.95rem; opacity: 0.9; }
-    nav.legal-nav {
-      background: var(--card);
-      border-bottom: 1px solid var(--border);
-      padding: 0.85rem 1rem;
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-    nav.legal-nav a {
-      color: var(--primary);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.9rem;
-      padding: 0.35rem 0.75rem;
-      border-radius: 6px;
-      transition: background 0.2s;
-    }
-    nav.legal-nav a:hover { background: #e8f3ee; }
-    main {
-      max-width: 860px;
-      margin: 2rem auto;
-      padding: 0 1.25rem;
-    }
-    section.policy-card {
+    .wrap { max-width: 680px; margin: 0 auto; }
+    .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 2rem;
-      margin-bottom: 2rem;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: 0 8px 24px rgba(22, 34, 28, 0.06);
     }
-    h2 {
-      color: var(--primary);
-      font-size: 1.35rem;
-      border-bottom: 2px solid #e8f3ee;
-      padding-bottom: 0.5rem;
-      margin-bottom: 1rem;
-    }
-    h3 {
-      color: var(--secondary);
-      font-size: 1.05rem;
-      margin: 1.25rem 0 0.5rem;
-    }
-    p { margin-bottom: 0.9rem; }
-    ul { margin: 0.5rem 0 1rem 1.5rem; }
-    li { margin-bottom: 0.45rem; }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 1rem 0;
-      font-size: 0.92rem;
-    }
-    th, td {
-      border: 1px solid var(--border);
-      padding: 0.65rem 0.85rem;
-      text-align: left;
-    }
-    th { background-color: #f0f7f4; color: var(--primary); }
-    .meta-box {
-      background: #f0f7f4;
+    h1 { margin: 0 0 12px; font-size: 1.65rem; color: var(--accent); }
+    .summary {
+      background: #eef6f1;
       border-left: 4px solid var(--accent);
-      padding: 1rem 1.25rem;
-      border-radius: 6px;
-      margin-bottom: 1.5rem;
-      font-size: 0.92rem;
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin: 18px 0;
     }
-    footer {
-      background: var(--primary);
-      color: #ffffff;
-      text-align: center;
-      padding: 2rem 1.25rem;
-      font-size: 0.88rem;
+    .notice {
+      font-size: 0.93rem;
+      color: var(--muted);
+      background: #fafbfa;
+      border: 1px solid var(--border);
+      padding: 14px 16px;
+      border-radius: 10px;
+      margin: 18px 0;
     }
-    footer a { color: #b7e4c7; text-decoration: none; }
-    footer a:hover { text-decoration: underline; }
-    @media print {
-      nav.legal-nav { display: none; }
+    .form-box { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--border); }
+    label { display: block; font-weight: 600; margin-bottom: 8px; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; }
+    input[type="email"],
+    input[type="text"] {
+      flex: 1 1 220px;
+      padding: 11px 13px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
     }
+    button {
+      background: var(--accent);
+      color: #fff;
+      border: 0;
+      padding: 11px 18px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .status { margin-top: 10px; font-size: 0.92rem; color: var(--accent); min-height: 1.3em; }
+    .audio-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+    .audio-row button { background: #2c3e35; font-size: 0.9rem; padding: 8px 14px; }
+    .links { margin-top: 22px; display: flex; gap: 16px; flex-wrap: wrap; font-size: 0.95rem; }
+    a { color: var(--accent); }
   </style>
 </head>
 <body>
+  <main class="wrap">
+    <section class="card">
+      <h1>¡Gracias por apoyar a Fundación Data Life!</h1>
 
-  <header>
-    <h1>Fundación Data Life</h1>
-    <p>Marco Legal, Transparencia Financiera y Protección de Datos Personales</p>
-  </header>
-
-  <nav class="legal-nav" aria-label="Navegación legal">
-    <a href="index.html">← Volver al inicio</a>
-    <a href="#privacidad">1. Política de Privacidad (Ley 1581)</a>
-    <a href="#terminos">2. Términos y Condiciones</a>
-    <a href="#reembolsos">3. Reembolsos y Asignación (POL-FIN-001)</a>
-    <a href="#ajustes-tributarios">4. Recaudo, Ajustes y RTE</a>
-  </nav>
-
-  <main>
-    <div class="meta-box">
-      <strong>Identificación de la Entidad Sin Ánimo de Lucro (ESAL):</strong><br>
-      <strong>Razón Social:</strong> Fundación Data Life &nbsp;|&nbsp;
-      <strong>NIT:</strong> 902127537-1<br>
-      <strong>Domicilio Principal:</strong> Barranquilla, Atlántico, Colombia &nbsp;|&nbsp;
-      <strong>Representante Legal:</strong> Oscar Junior Lopez Arias<br>
-      <strong>Correo Institucional:</strong> datalifefoundation@gmail.com &nbsp;|&nbsp;
-      <strong>Correo Legal:</strong> datafaunalife@gmail.com<br>
-      <strong>Sitio Web:</strong> https://datalifefoundation.org &nbsp;|&nbsp;
-      <strong>Última actualización:</strong> 22 de diciembre de 2026
-    </div>
-
-    <!-- SECCIÓN 1: PRIVACIDAD -->
-    <section id="privacidad" class="policy-card">
-      <h2>1. Política de Tratamiento de Datos Personales (Ley 1581 de 2012)</h2>
-      <p>
-        En cumplimiento de la Ley Estatutaria 1581 de 2012, el Decreto 1377 de 2013 y demás normas concordantes en la República de Colombia, <strong>Fundación Data Life</strong>, actuando como Responsable del Tratamiento, informa a donantes, voluntarios, aliados y visitantes del portal <code>datalifefoundation.org</code> los lineamientos aplicables a la recolección, almacenamiento y uso de datos personales.
+      <p class="summary" id="aporte-resumen">
+        Recibimos tu aporte voluntario de <strong id="valor-cop">valor registrado en pasarela</strong>
+        (Ref. <strong id="ref-wompi">pendiente de confirmación</strong>) con destino a nuestros programas
+        según la política pública de asignación <strong>POL-FIN-001</strong>.
       </p>
 
-      <h3>1.1. Finalidad del Tratamiento</h3>
-      <ul>
-        <li>Gestionar, registrar y conciliar los aportes económicos y donaciones realizadas a favor de los programas de bienestar animal y educación ambiental de la Fundación.</li>
-        <li>Emitir comprobantes de recepción de aportes o certificados de donación cuando aplique conforme a la normativa tributaria colombiana vigente (Régimen Tributario Especial).</li>
-        <li>Atender peticiones, quejas, reclamos, solicitudes de reversión o consultas relacionadas con transacciones electrónicas.</li>
-        <li>Enviar reportes de impacto, rendición de cuentas y comunicaciones institucionales previamente autorizadas por el titular.</li>
-      </ul>
+      <div class="notice">
+        <strong>Constancia simple de recepción:</strong> Este comprobante confirma el ingreso de tu aporte
+        a Fundación Data Life (NIT 902127537-1) y no constituye certificado de donación del Régimen
+        Tributario Especial (RTE) ni acredita descuento tributario mientras la calificación ante la DIAN
+        se encuentre en trámite.
+      </div>
 
-      <h3>1.2. Derechos de los Titulares (Habeas Data)</h3>
-      <p>Todo titular de datos personales tiene derecho a conocer, actualizar, rectificar y solicitar la supresión de su información, así como a revocar la autorización otorgada, siempre que no exista un deber legal o contractual de permanencia en nuestras bases de datos.</p>
+      <div class="audio-row">
+        <button type="button" id="play-dog">Escuchar ladrido</button>
+        <button type="button" id="play-cat">Escuchar maullido</button>
+      </div>
 
-      <h3>1.3. Canal de Atención</h3>
-      <p>
-        Para ejercer sus derechos de Habeas Data, el titular puede enviar una solicitud escrita al correo <strong>datalifefoundation@gmail.com</strong> (o a <strong>datafaunalife@gmail.com</strong>) con el asunto <em>"Protección de Datos Personales"</em>, indicando su nombre completo, número de identificación y descripción de la solicitud. La Fundación atenderá consultas en un máximo de diez (10) días hábiles y reclamos en un máximo de quince (15) días hábiles conforme a la Ley 1581 de 2012.
-      </p>
-    </section>
+      <form class="form-box" id="cierre-form">
+        <label for="correo-cierre">¿Quieres recibir las fotos de cierre de la obra? Deja tu correo aquí abajo (opcional).</label>
+        <div class="row" style="margin-bottom: 10px;">
+          <input type="text" id="nombre-opcional" name="nombre_opcional" maxlength="80" placeholder="Nombre o apodo (opcional)" autocomplete="name" />
+          <input type="email" id="correo-cierre" name="email" placeholder="tu@correo.com" autocomplete="email" />
+        </div>
+        <div class="row">
+          <button type="submit">Enviar correo</button>
+        </div>
+        <div class="status" id="estado-form" role="status" aria-live="polite"></div>
+      </form>
 
-    <!-- SECCIÓN 2: TÉRMINOS Y CONDICIONES -->
-    <section id="terminos" class="policy-card">
-      <h2>2. Términos y Condiciones de Uso y Aportes Electrónicos</h2>
-      <p>
-        El acceso y uso del sitio web <code>https://datalifefoundation.org</code> se rige por los presentes Términos y Condiciones. Al realizar un aporte voluntario o navegar en la plataforma, el usuario acepta estas disposiciones.
-      </p>
-
-      <h3>2.1. Naturaleza de los Aportes</h3>
-      <p>
-        <strong>Fundación Data Life</strong> es una Entidad Sin Ánimo de Lucro (ESAL) constituida en Barranquilla, Colombia, cuyo objeto social se centra en el bienestar y protección animal, la atención nutricional y sanitaria focalizada de fauna vulnerable, y la educación ambiental mediante herramientas tecnológicas y de datos. Todos los aportes realizados a través del portal tienen carácter de donación o contribución voluntaria destinada exclusivamente al cumplimiento del objeto social.
-      </p>
-
-      <h3>2.2. Procesamiento de Pagos y Seguridad</h3>
-      <ul>
-        <li>Los pagos electrónicos en Colombia (PSE, tarjetas débito/crédito, Nequi, Bancolombia y otros medios habilitados) se procesan a través de pasarelas de pago certificadas externas como <strong>Wompi (Bancolombia)</strong>, y los aportes internacionales o en moneda extranjera pueden procesarse mediante <strong>PayPal</strong>.</li>
-        <li><strong>Fundación Data Life</strong> no captura, almacena ni procesa directamente números de tarjetas de crédito, códigos CVV ni credenciales bancarias en sus servidores.</li>
-        <li>La aprobación o rechazo de cada transacción depende exclusivamente de la entidad financiera del aportante y de los controles de seguridad antifraude de la pasarela de pagos correspondiente (Wompi o PayPal).</li>
-      </ul>
-
-      <h3>2.3. Propiedad Intelectual</h3>
-      <p>
-        Los contenidos, marcas, diseños, metodologías de inteligencia animal, textos y materiales educativos publicados en <code>datalifefoundation.org</code> son propiedad de <strong>Fundación Data Life</strong> o cuentan con autorización de uso. Queda prohibida su reproducción comercial sin autorización previa y escrita.
-      </p>
-    </section>
-
-    <!-- SECCIÓN 3: REEMBOLSOS Y ASIGNACIÓN DE FONDOS -->
-    <section id="reembolsos" class="policy-card">
-      <h2>3. Política de Reembolsos, Reversiones y Asignación de Fondos (POL-FIN-001)</h2>
-
-      <h3>3.1. Asignación y Transparencia de Fondos (TABLA-2026-V1)</h3>
-      <p>
-        Conforme a nuestra política financiera interna <strong>POL-FIN-001</strong>, los aportes generales recibidos sin destinación específica se distribuyen de manera estructurada y auditada entre nuestros ejes operativos y de sostenibilidad institucional (aplicando cascada automática de prelación cuando un ciclo cubre el 100 % de su presupuesto):
-      </p>
-      <table>
-        <thead>
-          <tr>
-            <th>Código</th>
-            <th>Eje / Programa</th>
-            <th>Prelación</th>
-            <th>Porcentaje Asignado</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>PRJ-02</strong></td>
-            <td>Alivio Inmediato y Urgencias Veterinarias</td>
-            <td>1.ª Prelación · Vital</td>
-            <td>35 %</td>
-          </tr>
-          <tr>
-            <td><strong>ADO-CTRL</strong></td>
-            <td>Sistema Centralizado de Adopciones y Control Poblacional</td>
-            <td>2.ª Prelación · Control</td>
-            <td>25 %</td>
-          </tr>
-          <tr>
-            <td><strong>PRJ-03</strong></td>
-            <td>Economía Circular y Escala: Línea Productiva de Alimento Animal</td>
-            <td>3.ª Prelación · Escala</td>
-            <td>20 %</td>
-          </tr>
-          <tr>
-            <td><strong>PRJ-04</strong></td>
-            <td>Base Humana, Educación y Ecosistema Digital</td>
-            <td>4.ª Prelación · Equipo y Edu</td>
-            <td>15 %</td>
-          </tr>
-          <tr>
-            <td><strong>PRJ-01</strong></td>
-            <td>El Parque es mi Hogar: Estaciones QR (sujeto a permisos)</td>
-            <td>5.ª Prelación · Permisos</td>
-            <td>5 %</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <h3>3.2. Reversión del Pago y Solicitudes de Devolución</h3>
-      <p>
-        Dado que los aportes constituyen donaciones voluntarias destinadas a programas sociales ejecutados de forma continua, no aplican devoluciones por cambio de opinión una vez ejecutado el recurso. No obstante, en cumplimiento del artículo 51 de la Ley 1480 de 2011 (Estatuto del Consumidor) y el Decreto 587 de 2016 para pagos electrónicos, el aportante podrá solicitar la <strong>reversión del pago</strong> dentro de los <strong>cinco (5) días hábiles</strong> siguientes a la fecha en que tuvo noticia de la operación únicamente en los siguientes casos:
-      </p>
-      <ul>
-        <li>Cuando el aportante haya sido objeto de fraude o suplantación.</li>
-        <li>Cuando corresponda a una operación no solicitada por el titular del medio de pago.</li>
-        <li>Cuando exista un error técnico comprobable en el monto debitado (cobro duplicado o valor distinto al autorizado).</li>
-      </ul>
-      <p>
-        Para tramitar una reversión o reportar un error en el cobro, el usuario debe escribir dentro del plazo legal a <strong>datalifefoundation@gmail.com</strong> adjuntando el comprobante de la transacción, fecha, valor y descripción del caso, además de notificar a su entidad financiera emisora conforme a la normativa aplicable.
-      </p>
-    </section>
-
-    <!-- SECCIÓN 4: RECAUDO, AJUSTES Y RTE -->
-    <section id="ajustes-tributarios" class="policy-card">
-      <h2>4. Comisiones de Recaudo, Ajustes Tributarios y Alcance RTE</h2>
-      <p>
-        Con el fin de mantener una experiencia clara al momento del aporte, el marcador público de
-        <strong>Fundación Data Life</strong> (NIT <strong>902127537-1</strong>) refleja inicialmente el
-        <strong>valor bruto</strong> autorizado por el donante en la pasarela de pago (como Wompi o PayPal),
-        conforme a la política de asignación dinámica <strong>POL-FIN-001 / TABLA-2026-V1</strong>.
-      </p>
-      <p>
-        Las entidades de recaudo, pasarelas y bancos pueden descontar comisiones por transacción, IVA sobre
-        comisiones y retenciones o gravámenes tributarios aplicables por ley antes de liquidar el saldo neto.
-        En el registro interno privado, el sistema conserva por separado el valor bruto, el valor neto
-        efectivamente recibido y la diferencia de recaudo, acumulándola a diario sin alterar la
-        constancia simple de recepción emitida al donante.
-      </p>
-      <p>
-        La conciliación de esas diferencias se aplica como <strong>ajuste único semanal los domingos a las
-        23:59 (hora de Colombia, COT)</strong>, tanto en el reporte contable de control como en el tablero
-        de transparencia, bajo una línea identificable de costos de recaudo y ajustes tributarios del
-        corte correspondiente.
-      </p>
-      <p>
-        <strong>Alcance fiscal:</strong> Las constancias enviadas por correo o mostradas en pantalla tras el
-        pago confirman únicamente la trazabilidad del aporte y <strong>no constituyen certificado de
-        donación del Régimen Tributario Especial (RTE)</strong> ni acreditan descuento tributario en renta
-        mientras la calificación ante la DIAN se encuentre en trámite.
-      </p>
+      <div class="links">
+        <a href="./index.html">Volver al inicio</a>
+        <a href="./legal.html">Ver políticas y transparencia</a>
+      </div>
     </section>
   </main>
 
-  <footer>
-    <p><strong>Fundación Data Life</strong> · NIT 902127537-1 · Barranquilla, Atlántico, Colombia</p>
-    <p>
-      <a href="index.html">Inicio</a> &nbsp;•&nbsp;
-      <a href="#privacidad">Política de Privacidad</a> &nbsp;•&nbsp;
-      <a href="#terminos">Términos y Condiciones</a> &nbsp;•&nbsp;
-      <a href="#reembolsos">Reembolsos y POL-FIN-001</a> &nbsp;•&nbsp;
-      <a href="#ajustes-tributarios">Recaudo y RTE</a>
-    </p>
-  </footer>
+  <script>
+    (function () {
+      const LEDGER_URL = "https://script.google.com/macros/s/AKfycby3N-4hBYiK8a0hFVpOuO1zdLl0FC7TGdtNg2HoIR8HvkDbyOQ8quecIKL8OEbrL2879Q/exec";
+      const params = new URLSearchParams(window.location.search);
+      const txId = params.get("id") || params.get("ref") || "";
+      const amountParam = params.get("amount") || params.get("valor") || "";
+      const modalidadParam = params.get("modalidad") || "default_table";
+      const proyectoParam = params.get("proyecto") || "ALL_TABLE";
+      const idiomaParam = (params.get("lang") || document.documentElement.lang || "es").toLowerCase();
 
+      const refEl = document.getElementById("ref-wompi");
+      const valEl = document.getElementById("valor-cop");
+
+      if (txId) refEl.textContent = txId;
+      if (amountParam) {
+        const numericAmount = Number(String(amountParam).replace(/[^\d.-]/g, ""));
+        valEl.textContent = Number.isFinite(numericAmount) && numericAmount > 0
+          ? new Intl.NumberFormat("es-CO", {
+              style: "currency",
+              currency: "COP",
+              maximumFractionDigits: 0
+            }).format(numericAmount)
+          : amountParam;
+      }
+
+      if (txId && LEDGER_URL) {
+        fetch(`${LEDGER_URL}?action=receipt&id=${encodeURIComponent(txId)}`)
+          .then((r) => (r.ok ? r.json() : null))
+          .then((data) => {
+            if (!data) return;
+            if (data.ref) refEl.textContent = data.ref;
+            if (data.amount_cop) {
+              valEl.textContent = new Intl.NumberFormat("es-CO", {
+                style: "currency",
+                currency: "COP",
+                maximumFractionDigits: 0
+              }).format(Number(data.amount_cop));
+            }
+          })
+          .catch(() => {});
+      }
+
+      const playAudio = (file) => {
+        const audio = new Audio(file);
+        audio.play().catch(() => {});
+      };
+      document.getElementById("play-dog").addEventListener("click", () => playAudio("./ladrido.mp3"));
+      document.getElementById("play-cat").addEventListener("click", () => playAudio("./meow.mp3"));
+
+      const createEventId = () => {
+        if (window.crypto && typeof window.crypto.randomUUID === "function") {
+          return window.crypto.randomUUID();
+        }
+        return "evt-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
+      };
+
+      const form = document.getElementById("cierre-form");
+      const statusEl = document.getElementById("estado-form");
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const email = document.getElementById("correo-cierre").value.trim().toLowerCase();
+        const nombreOpcional = document.getElementById("nombre-opcional").value.trim();
+        if (!email) return;
+
+        if (!LEDGER_URL) {
+          statusEl.textContent = "Registro listo en interfaz; conecta tu Apps Script para guardar en AVISOS_CIERRE_PRIVADO.";
+          return;
+        }
+
+        const fechaIso = new Date().toISOString();
+        const eventId = createEventId();
+        const payload = {
+          target: "AVISOS_CIERRE_PRIVADO",
+          type: "project_closure_photo_notice",
+          event_id: eventId,
+          fecha_iso: fechaIso,
+          modalidad: modalidadParam,
+          proyecto: proyectoParam,
+          nombre_opcional: nombreOpcional || "",
+          correo: email,
+          email,
+          idioma: idiomaParam,
+          enlace_fotos_cierre: "",
+          estado_aviso: "pendiente",
+          ref_wompi: txId,
+          submitted_at: fechaIso
+        };
+
+        statusEl.textContent = "Guardando...";
+        try {
+          await fetch(LEDGER_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          });
+          form.reset();
+          statusEl.textContent = "Listo, guardamos tu correo para avisarte cuando esté el cierre.";
+        } catch {
+          statusEl.textContent = "No se pudo enviar en este momento; intenta de nuevo.";
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
