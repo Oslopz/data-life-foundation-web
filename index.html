@@ -493,20 +493,25 @@
       margin-bottom: 14px;
     }
 
-    .cascade-bar {
+        .cascade-bar {
       display: flex;
       height: 12px;
       border-radius: 999px;
       overflow: hidden;
       background: #e2e8f0;
       margin-bottom: 18px;
+      --p1: 35%;
+      --p2: 25%;
+      --p3: 20%;
+      --p4: 15%;
+      --p5: 5%;
     }
 
-    .cascade-bar span:nth-child(1) { width: 35%; background: #dc2626; }
-    .cascade-bar span:nth-child(2) { width: 25%; background: var(--accent); }
-    .cascade-bar span:nth-child(3) { width: 20%; background: var(--primary); }
-    .cascade-bar span:nth-child(4) { width: 15%; background: #14b8a6; }
-    .cascade-bar span:nth-child(5) { width: 5%; background: #94a3b8; }
+    .cascade-bar span:nth-child(1) { width: var(--p1); background: #dc2626; }
+    .cascade-bar span:nth-child(2) { width: var(--p2); background: var(--accent); }
+    .cascade-bar span:nth-child(3) { width: var(--p3); background: var(--primary); }
+    .cascade-bar span:nth-child(4) { width: var(--p4); background: #14b8a6; }
+    .cascade-bar span:nth-child(5) { width: var(--p5); background: #94a3b8; }
 
     .status-legend {
       display: flex;
@@ -4076,7 +4081,16 @@
 
     fetchLiveLedger();
     setInterval(fetchLiveLedger, 30000);
-        (function initAdoptionDialog() {
+
+    (function syncCascadeBar(weights) {
+      const bar = document.querySelector(".cascade-bar");
+      if (!bar || !Array.isArray(weights) || weights.length !== 5) return;
+      weights.forEach((pct, idx) => {
+        bar.style.setProperty(`--p${idx + 1}`, `${pct}%`);
+      });
+    })([35, 25, 20, 15, 5]);
+
+    (function initAdoptionDialog() {
       const dlg = document.getElementById("fdl-adoption-dialog");
       const openBtn = document.getElementById("btn-open-adoption-dialog");
       const closeBtn = document.getElementById("btn-close-adoption-dialog");
@@ -4086,6 +4100,7 @@
 
       openBtn.addEventListener("click", () => {
         if (typeof dlg.showModal === "function") dlg.showModal();
+        else dlg.setAttribute("open", "");
       });
       if (closeBtn) closeBtn.addEventListener("click", () => dlg.close());
       if (cancelBtn) cancelBtn.addEventListener("click", () => dlg.close());
