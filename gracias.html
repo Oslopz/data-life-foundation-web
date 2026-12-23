@@ -115,7 +115,7 @@
 
   <script>
     (function () {
-      const LEDGER_URL = ""; // Opcional: URL de tu Web App de Apps Script (doGet/doPost)
+      const LEDGER_URL = "https://script.google.com/macros/s/AKfycby3N-4hBYiK8a0hFVpOuO1zdLl0FC7TGdtNg2HoIR8HvkDbyOQ8quecIKL8OEbrL2879Q/exec";
       const params = new URLSearchParams(window.location.search);
       const txId = params.get("id") || params.get("ref") || "";
       const amountParam = params.get("amount") || params.get("valor") || "";
@@ -164,18 +164,18 @@
 
         statusEl.textContent = "Guardando...";
         try {
-          const res = await fetch(LEDGER_URL, {
+          await fetch(LEDGER_URL, {
             method: "POST",
             mode: "no-cors",
-            headers: { "Content-Type": "application/json" },
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
             body: JSON.stringify({
               target: "AVISOS_CIERRE_PRIVADO",
+              type: "project_closure_photo_notice",
               email,
               ref_wompi: txId,
               submitted_at: new Date().toISOString()
             })
           });
-          void res;
           form.reset();
           statusEl.textContent = "Listo, guardamos tu correo para avisarte cuando esté el cierre.";
         } catch {
@@ -186,4 +186,3 @@
   </script>
 </body>
 </html>
-
