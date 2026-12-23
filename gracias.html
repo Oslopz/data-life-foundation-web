@@ -1,1 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gracias por tu aporte | Fundación Data Life</title>
+  <style>
+    :root {
+      --bg: #f5f7f5;
+      --card: #ffffff;
+      --ink: #16221c;
+      --muted: #4b5d53;
+      --accent: #1b6b4a;
+      --border: #dce5df;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      padding: 24px 16px;
+    }
+    .wrap { max-width: 680px; margin: 0 auto; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: 0 8px 24px rgba(22, 34, 28, 0.06);
+    }
+    h1 { margin: 0 0 12px; font-size: 1.65rem; color: var(--accent); }
+    .summary {
+      background: #eef6f1;
+      border-left: 4px solid var(--accent);
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin: 18px 0;
+    }
+    .notice {
+      font-size: 0.93rem;
+      color: var(--muted);
+      background: #fafbfa;
+      border: 1px solid var(--border);
+      padding: 14px 16px;
+      border-radius: 10px;
+      margin: 18px 0;
+    }
+    .form-box { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--border); }
+    label { display: block; font-weight: 600; margin-bottom: 8px; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; }
+    input[type="email"] {
+      flex: 1 1 240px;
+      padding: 11px 13px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    button {
+      background: var(--accent);
+      color: #fff;
+      border: 0;
+      padding: 11px 18px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .status { margin-top: 10px; font-size: 0.92rem; color: var(--accent); min-height: 1.3em; }
+    .audio-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+    .audio-row button { background: #2c3e35; font-size: 0.9rem; padding: 8px 14px; }
+    .links { margin-top: 22px; display: flex; gap: 16px; flex-wrap: wrap; font-size: 0.95rem; }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="card">
+      <h1>¡Gracias por apoyar a Fundación Data Life!</h1>
+
+      <p class="summary" id="aporte-resumen">
+        Recibimos tu aporte voluntario de <strong id="valor-cop">valor registrado en pasarela</strong>
+        (Ref. <strong id="ref-wompi">pendiente de confirmación</strong>) con destino a nuestros programas
+        según la política pública de asignación <strong>POL-FIN-001</strong>.
+      </p>
+
+      <div class="notice">
+        <strong>Constancia simple de recepción:</strong> Este comprobante confirma el ingreso de tu aporte
+        a Fundación Data Life (NIT 902127537-1) y no constituye certificado de donación del Régimen
+        Tributario Especial (RTE) ni acredita descuento tributario mientras la calificación ante la DIAN
+        se encuentre en trámite.
+      </div>
+
+      <div class="audio-row">
+        <button type="button" id="play-dog">Escuchar ladrido</button>
+        <button type="button" id="play-cat">Escuchar maullido</button>
+      </div>
+
+      <form class="form-box" id="cierre-form">
+        <label for="correo-cierre">¿Quieres recibir las fotos de cierre de la obra? Deja tu correo aquí abajo (opcional).</label>
+        <div class="row">
+          <input type="email" id="correo-cierre" name="email" placeholder="tu@correo.com" autocomplete="email" />
+          <button type="submit">Enviar correo</button>
+        </div>
+        <div class="status" id="estado-form" role="status" aria-live="polite"></div>
+      </form>
+
+      <div class="links">
+        <a href="./index.html">Volver al inicio</a>
+        <a href="./legal.html">Ver políticas y transparencia</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const LEDGER_URL = ""; // Opcional: URL de tu Web App de Apps Script (doGet/doPost)
+      const params = new URLSearchParams(window.location.search);
+      const txId = params.get("id") || params.get("ref") || "";
+      const amountParam = params.get("amount") || params.get("valor") || "";
+
+      const refEl = document.getElementById("ref-wompi");
+      const valEl = document.getElementById("valor-cop");
+
+      if (txId) refEl.textContent = txId;
+      if (amountParam) valEl.textContent = amountParam;
+
+      if (txId && LEDGER_URL) {
+        fetch(`${LEDGER_URL}?action=receipt&id=${encodeURIComponent(txId)}`)
+          .then((r) => (r.ok ? r.json() : null))
+          .then((data) => {
+            if (!data) return;
+            if (data.ref) refEl.textContent = data.ref;
+            if (data.amount_cop) {
+              valEl.textContent = new Intl.NumberFormat("es-CO", {
+                style: "currency",
+                currency: "COP",
+                maximumFractionDigits: 0
+              }).format(Number(data.amount_cop));
+            }
+          })
+          .catch(() => {});
+      }
+
+      const playAudio = (file) => {
+        const audio = new Audio(file);
+        audio.play().catch(() => {});
+      };
+      document.getElementById("play-dog").addEventListener("click", () => playAudio("./ladrido.mp3"));
+      document.getElementById("play-cat").addEventListener("click", () => playAudio("./meow.mp3"));
+
+      const form = document.getElementById("cierre-form");
+      const statusEl = document.getElementById("estado-form");
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const email = document.getElementById("correo-cierre").value.trim();
+        if (!email) return;
+
+        if (!LEDGER_URL) {
+          statusEl.textContent = "Registro listo en interfaz; conecta tu Apps Script para guardar en AVISOS_CIERRE_PRIVADO.";
+          return;
+        }
+
+        statusEl.textContent = "Guardando...";
+        try {
+          const res = await fetch(LEDGER_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              target: "AVISOS_CIERRE_PRIVADO",
+              email,
+              ref_wompi: txId,
+              submitted_at: new Date().toISOString()
+            })
+          });
+          void res;
+          form.reset();
+          statusEl.textContent = "Listo, guardamos tu correo para avisarte cuando esté el cierre.";
+        } catch {
+          statusEl.textContent = "No se pudo enviar en este momento; intenta de nuevo.";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
 
