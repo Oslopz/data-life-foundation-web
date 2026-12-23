@@ -4076,6 +4076,30 @@
 
     fetchLiveLedger();
     setInterval(fetchLiveLedger, 30000);
+        (function initAdoptionDialog() {
+      const dlg = document.getElementById("fdl-adoption-dialog");
+      const openBtn = document.getElementById("btn-open-adoption-dialog");
+      const closeBtn = document.getElementById("btn-close-adoption-dialog");
+      const cancelBtn = document.getElementById("btn-cancel-adoption-dialog");
+      const form = document.getElementById("fdl-adoption-form");
+      if (!dlg || !openBtn || !form) return;
+
+      openBtn.addEventListener("click", () => {
+        if (typeof dlg.showModal === "function") dlg.showModal();
+      });
+      if (closeBtn) closeBtn.addEventListener("click", () => dlg.close());
+      if (cancelBtn) cancelBtn.addEventListener("click", () => dlg.close());
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const mode = document.getElementById("ado-flow-type")?.value || "adoptar";
+        const refCode = (document.getElementById("ado-code-ref")?.value || "").trim() || "Refugio aliado";
+        const notes = (document.getElementById("ado-notes")?.value || "").trim();
+        const msg = `Hola Fundación Data Life (ADO-CTRL · ${mode}): ${refCode}${notes ? " — " + notes : ""}. (Ubicación reservada).`;
+        window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+        dlg.close();
+      });
+    })();
   </script>
 </body>
 </html>
