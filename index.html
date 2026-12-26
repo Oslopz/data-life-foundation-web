@@ -4207,36 +4207,40 @@
       });
     })();
 
-    // CAMBIO: Carga de Observatorio (problematica.json) con visor sensible por defecto
+       // CAMBIO: Carga de Observatorio (problematica.json) adaptado a estructura { version, records }
     (async function loadObservatorio() {
       const grid = document.getElementById("obs-records-grid");
       if (!grid) return;
       try {
         const res = await fetch("./assets/observatorio/problematica.json", { cache: "no-store" });
         if (!res.ok) throw new Error("HTTP " + res.status);
-        const items = await res.json();
-        if (!Array.isArray(items) || !items.length) {
+        const data = await res.json();
+        const items = Array.isArray(data) ? data : (Array.isArray(data.records) ? data.records : []);
+        if (!items.length) {
           grid.innerHTML = `<div class="empty-state">Sin registros de problemática cargados aún.</div>`;
           return;
         }
         grid.innerHTML = items.map((item) => {
-          const fotos = Array.isArray(item.fotos) ? item.fotos : [];
-          const isSens = Boolean(item.sensible);
+          const fotos = Array.isArray(item.photos) ? item.photos : (Array.isArray(item.fotos) ? item.fotos : []);
+          const isSens = Boolean(item.sensitive ?? item.sensible);
+          const etiqueta = item.evidence_label_es || item.etiqueta || "Evidencia Antes / En seguimiento";
+          const zona = item.zone_label_es || item.titulo || "Barranquilla · Sector reservado";
+          const nota = item.notes_es || item.nota || "Sin nota adicional.";
           const mediaHtml = fotos.length
             ? (isSens
-                ? `<div class="sensitive-photo-wrap"><img src="${fotos[0]}" alt="${item.titulo || "Evidencia sensible"}" loading="lazy" /><button type="button" class="btn btn-secondary btn-sm sensitive-toggle" onclick="const w=this.parentElement;const r=w.classList.toggle('is-revealed');this.textContent=r?'Ocultar foto':'Ver foto sensible';">Ver foto sensible</button></div>`
-                : `<div class="obs-thumbs">${fotos.map((src) => `<img src="${src}" alt="${item.titulo || "Evidencia de campo"}" loading="lazy" />`).join("")}</div>`)
+                ? `<div class="sensitive-photo-wrap"><img src="${fotos[0]}" alt="${zona}" loading="lazy" /><button type="button" class="btn btn-secondary btn-sm sensitive-toggle" onclick="const w=this.parentElement;const r=w.classList.toggle('is-revealed');this.textContent=r?'Ocultar foto':'Ver foto sensible';">Ver foto sensible</button></div>`
+                : `<div class="obs-thumbs">${fotos.map((src) => `<img src="${src}" alt="${zona}" loading="lazy" />`).join("")}</div>`)
             : "";
           return `
             <article class="project-card">
               ${mediaHtml}
               <div class="project-content">
-                <span class="project-prelation-pill">${item.etiqueta || "Evidencia Antes / En seguimiento"}</span>
-                <h3 class="project-title">${item.titulo || "Registro de campo"}</h3>
+                <span class="project-prelation-pill">${etiqueta}</span>
+                <h3 class="project-title">${zona}</h3>
                 <ul class="project-meta">
                   <li><strong>ID:</strong> ${item.id || "OBS"}</li>
-                  <li><strong>Eje:</strong> ${item.eje || "URG-VET-2027"}</li>
-                  <li><strong>Detalle:</strong> ${item.nota || "Sin nota adicional."}</li>
+                  <li><strong>Categoría:</strong> ${item.category || "URG-VET-2027"}</li>
+                  <li><strong>Detalle:</strong> ${nota}</li>
                 </ul>
               </div>
             </article>
