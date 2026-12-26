@@ -2719,15 +2719,16 @@
       const prj02 = Number(byProj["PRJ-02"] || 0);
       const prj03 = Number(byProj["PRJ-03"] || 0);
       const prj04 = Number(byProj["PRJ-04"] || 0);
-      const urgVet = Number(byProj["URG-VET-2027"] || 0);
-      const adoCtrl = Number(byProj["ADO-CTRL"] || 0);
-      const otrosSum = urgVet + adoCtrl;
+   const urgVet = Number(byProj["URG-VET-2027"] || 0);
+  const adoCtrl = Number(byProj["ADO-CTRL"] || 0);
+  const pubDifusion = Number(byProj["PUB-DIFUSION"] || 0);
+  const otrosSum = adoCtrl;
 
-      const computedTotal = Number(
-        data.total_general_cop !== undefined
-          ? data.total_general_cop
-          : prj01 + prj02 + prj03 + prj04 + otrosSum
-      );
+  const computedTotal = Number(
+    data.total_general_cop !== undefined
+      ? data.total_general_cop
+      : prj01 + prj02 + prj03 + prj04 + adoCtrl + urgVet + pubDifusion
+  );
 
       const finalTotal = Math.max(lastRenderedTotalCop, Math.round(computedTotal));
       lastRenderedTotalCop = finalTotal;
