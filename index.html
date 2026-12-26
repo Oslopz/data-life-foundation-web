@@ -4221,7 +4221,7 @@
       const grid = document.getElementById("obs-records-grid");
       if (!grid) return;
       try {
-        const res = await fetch("./assets/observatorio/problematica_3.json", { cache: "no-store" });
+        const res = await fetch("./assets/observatorio/problematica_4.json", { cache: "no-store" });
         if (!res.ok) throw new Error("HTTP " + res.status);
         const data = await res.json();
         const items = Array.isArray(data) ? data : (Array.isArray(data.records) ? data.records : []);
@@ -4235,7 +4235,7 @@
           const etiqueta = item.evidence_label_es || item.etiqueta || "Evidencia Antes / En seguimiento";
           const zona = item.zone_label_es || item.titulo || "Barranquilla · Sector reservado";
           const nota = item.notes_es || item.nota || "Sin nota adicional.";
-          const mediaHtml = fotos.length
+                    const mediaHtml = fotos.length
             ? (isSens
                 ? `<div class="sensitive-photo-wrap"><img src="${fotos[0]}" alt="${zona}" loading="lazy" /><button type="button" class="btn btn-secondary btn-sm sensitive-toggle" onclick="const w=this.parentElement;const r=w.classList.toggle('is-revealed');this.textContent=r?'Ocultar foto':'Ver foto sensible';">Ver foto sensible</button></div>`
                 : `<div class="obs-thumbs">${fotos.map((src) => `<img src="${src}" alt="${zona}" loading="lazy" />`).join("")}</div>`)
@@ -4256,8 +4256,9 @@
           `;
         }).join("");
       } catch (_) {
-        grid.innerHTML = `<div class="empty-state">No se pudo cargar ./assets/observatorio/problematica.json en este momento.</div>`;
+        grid.innerHTML = `<div class="empty-state">No se pudo cargar ./assets/observatorio/problematica_4.json en este momento.</div>`;
       }
+
     })();
 
     // CAMBIO: Validación y autocompletado del reparto multiproyecto (3 casillas <= 100%)
