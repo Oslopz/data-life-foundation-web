@@ -997,7 +997,7 @@
       color: var(--muted);
       margin-bottom: 6px;
     }
-
+    
     .filter-group select {
       width: 100%;
       padding: 9px 12px;
@@ -1528,6 +1528,19 @@
       font-weight: 600;
     }
 
+    /* CAMBIO: Visor sensible, miniaturas del Observatorio y selector multiproyecto */
+    .sensitive-photo-wrap { position: relative; overflow: hidden; border-radius: 10px; background: #0f172a; }
+    .sensitive-photo-wrap img { width: 100%; height: 170px; object-fit: cover; display: block; filter: blur(14px); transform: scale(1.06); transition: filter 0.2s ease, transform 0.2s ease; }
+    .sensitive-photo-wrap.is-revealed img { filter: none; transform: none; }
+    .sensitive-toggle { position: absolute; right: 10px; bottom: 10px; z-index: 2; }
+    .obs-thumbs { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 6px; padding: 8px; background: #e2e8f0; }
+    .obs-thumbs img { width: 100%; height: 120px; object-fit: cover; border-radius: 8px; display: block; }
+    .split-box { margin-top: 16px; padding: 18px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-solid); }
+    .split-rows { display: grid; gap: 10px; margin: 12px 0; }
+    .split-row { display: grid; grid-template-columns: 1fr 110px; gap: 10px; align-items: center; }
+    .split-row select, .split-row input { width: 100%; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-solid); color: var(--text); font-size: 0.92rem; }
+    .split-error-banner { margin-top: 10px; padding: 12px 14px; border-radius: 10px; background: #fef2f2; border: 1px solid #ef4444; color: #991b1b; font-weight: 700; font-size: 0.9rem; }
+
   </style>
 </head>
 <body>
@@ -1777,6 +1790,29 @@
               </button>
             </div>
           </div>
+
+          <!-- CAMBIO: Catálogo ADO-CTRL vacío (sin simular adopciones de calle) -->
+          <div class="cascade-panel" id="catalogo-adopciones-ado" style="margin-top: 16px;">
+            <div class="cascade-header">
+              <h3>Catálogo de Adopciones (ADO-CTRL)</h3>
+              <p>Sin animales en adopción activa en este momento. Las fichas se habilitarán al enlazar animales de refugios aliados con custodia y convenio verificados.</p>
+            </div>
+            <div id="ado-cases-grid" class="projects-grid">
+              <div class="empty-state">
+                <strong>Adopciones en espera de convenio.</strong>
+                Los avistamientos de calle se registran en Problemática / Observatorio para evitar incumplimientos.
+              </div>
+            </div>
+          </div>
+
+          <!-- CAMBIO: Problemática y evidencia de campo (Observatorio) -->
+          <div class="cascade-panel" id="observatorio-problematica" style="margin-top: 16px;">
+            <div class="cascade-header">
+              <h3>Problemática y Evidencia de Campo (Observatorio)</h3>
+              <p>Registros de calle con etiqueta <strong>Evidencia Antes / En seguimiento</strong>. No implican custodia ni disponibilidad de adopción; las urgencias clínicas llevan velo sensible por defecto.</p>
+            </div>
+            <div id="obs-records-grid" class="projects-grid"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -1827,6 +1863,51 @@
               <div class="dash-kpi-val" id="kpi-count-impacto-social">0</div>
               <div class="dash-kpi-label" data-i18n="kpi6_label">Social impact</div>
               <div class="dash-kpi-sub" data-i18n="kpi6_sub">Community interventions</div>
+            </div>
+          </div>
+
+          <!-- CAMBIO: Selector multiproyecto (3 casillas) -->
+          <div class="split-box" id="aporte-multiproyecto">
+            <strong>Reparto multiproyecto (hasta 3 destinos · total ≤ 100%)</strong>
+            <div class="split-rows">
+              <div class="split-row">
+                <select class="split-project-select" aria-label="Proyecto 1">
+                  <option value="URG-VET-2027">Alivio y Urgencias (URG-VET-2027)</option>
+                  <option value="ADO-CTRL">Adopciones y Control (ADO-CTRL)</option>
+                  <option value="PRJ-03">Economía Circular (PRJ-03)</option>
+                  <option value="PRJ-04">Base Humana y Educación (PRJ-04)</option>
+                  <option value="PRJ-01">Estaciones QR / Permisos (PRJ-01)</option>
+                </select>
+                <input type="number" class="split-pct-input" min="0" max="100" step="1" value="60" aria-label="Porcentaje 1" />
+              </div>
+              <div class="split-row">
+                <select class="split-project-select" aria-label="Proyecto 2">
+                  <option value="ADO-CTRL">Adopciones y Control (ADO-CTRL)</option>
+                  <option value="URG-VET-2027">Alivio y Urgencias (URG-VET-2027)</option>
+                  <option value="PRJ-03">Economía Circular (PRJ-03)</option>
+                  <option value="PRJ-04">Base Humana y Educación (PRJ-04)</option>
+                  <option value="PRJ-01">Estaciones QR / Permisos (PRJ-01)</option>
+                </select>
+                <input type="number" class="split-pct-input" min="0" max="100" step="1" value="30" aria-label="Porcentaje 2" />
+              </div>
+              <div class="split-row">
+                <select class="split-project-select" aria-label="Proyecto 3">
+                  <option value="PRJ-03">Economía Circular (PRJ-03)</option>
+                  <option value="URG-VET-2027">Alivio y Urgencias (URG-VET-2027)</option>
+                  <option value="ADO-CTRL">Adopciones y Control (ADO-CTRL)</option>
+                  <option value="PRJ-04">Base Humana y Educación (PRJ-04)</option>
+                  <option value="PRJ-01">Estaciones QR / Permisos (PRJ-01)</option>
+                </select>
+                <input type="number" class="split-pct-input" min="0" max="100" step="1" value="10" aria-label="Porcentaje 3" />
+              </div>
+            </div>
+            <div class="actions-row" style="margin-top: 0;">
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-split-fill-100">Completar resto a 100%</button>
+              <span id="split-total-label" style="font-weight: 700; font-size: 0.9rem;">Total: 100%</span>
+              <a class="btn btn-primary btn-sm" id="btn-split-checkout" href="#distribucion-fondos">Continuar con reparto</a>
+            </div>
+            <div class="split-error-banner" id="split-error-banner" hidden>
+              La suma supera el 100%. Ajusta los porcentajes para continuar.
             </div>
           </div>
 
@@ -1989,6 +2070,7 @@
                       <option value="PRJ-04" data-i18n="opt_dir_edu">4th · PRJ-04 Human Base, Education &amp; Ecosystem (15% table)</option>
                       <option value="PRJ-01" data-i18n="opt_dir_park">5th · PRJ-01 The Park is my Home / QR Stations (5% table)</option>
                       <option value="URG-VET-2027" data-i18n="opt_dir_vet">Veterinary Emergency Center for All (URG-VET-2027)</option>
+                      <option value="PUB-DIFUSION">Difusión / Pauta verificada (PUB-DIFUSION)</option>
                     </select>
                   </div>
                   <a class="btn btn-primary btn-sm" id="btn-donate-directed" href="https://wa.me/573126500728" target="_blank" rel="noopener" data-i18n="btn_donate_directed">
@@ -2390,7 +2472,7 @@
               <p data-i18n="legal2_desc">
                 Published indicators and supporting records prioritize traceability and personal data
                 anonymization in accordance with applicable data protection laws.
-              </p>
+</p>
               <div class="policy-law-note" data-i18n="legal2_arco_note">
                 Ley 1581 de 2012 (Colombia): consultas hasta en 10 días hábiles y reclamos/ARCO hasta en 15 días hábiles a través de datalifefoundation@gmail.com o datafaunalife@gmail.com.
               </div>
