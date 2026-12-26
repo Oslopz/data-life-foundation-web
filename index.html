@@ -493,7 +493,7 @@
       margin-bottom: 14px;
     }
 
-        .cascade-bar {
+    .cascade-bar {
       display: flex;
       height: 12px;
       border-radius: 999px;
@@ -997,7 +997,6 @@
       color: var(--muted);
       margin-bottom: 6px;
     }
-    
     .filter-group select {
       width: 100%;
       padding: 9px 12px;
@@ -4206,6 +4205,92 @@
         window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
         dlg.close();
       });
+    })();
+
+    // CAMBIO: Carga de Observatorio (problematica.json) con visor sensible por defecto
+    (async function loadObservatorio() {
+      const grid = document.getElementById("obs-records-grid");
+      if (!grid) return;
+      try {
+        const res = await fetch("./assets/observatorio/problematica.json", { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const items = await res.json();
+        if (!Array.isArray(items) || !items.length) {
+          grid.innerHTML = `<div class="empty-state">Sin registros de problemática cargados aún.</div>`;
+          return;
+        }
+        grid.innerHTML = items.map((item) => {
+          const fotos = Array.isArray(item.fotos) ? item.fotos : [];
+          const isSens = Boolean(item.sensible);
+          const mediaHtml = fotos.length
+            ? (isSens
+                ? `<div class="sensitive-photo-wrap"><img src="${fotos[0]}" alt="${item.titulo || "Evidencia sensible"}" loading="lazy" /><button type="button" class="btn btn-secondary btn-sm sensitive-toggle" onclick="const w=this.parentElement;const r=w.classList.toggle('is-revealed');this.textContent=r?'Ocultar foto':'Ver foto sensible';">Ver foto sensible</button></div>`
+                : `<div class="obs-thumbs">${fotos.map((src) => `<img src="${src}" alt="${item.titulo || "Evidencia de campo"}" loading="lazy" />`).join("")}</div>`)
+            : "";
+          return `
+            <article class="project-card">
+              ${mediaHtml}
+              <div class="project-content">
+                <span class="project-prelation-pill">${item.etiqueta || "Evidencia Antes / En seguimiento"}</span>
+                <h3 class="project-title">${item.titulo || "Registro de campo"}</h3>
+                <ul class="project-meta">
+                  <li><strong>ID:</strong> ${item.id || "OBS"}</li>
+                  <li><strong>Eje:</strong> ${item.eje || "URG-VET-2027"}</li>
+                  <li><strong>Detalle:</strong> ${item.nota || "Sin nota adicional."}</li>
+                </ul>
+              </div>
+            </article>
+          `;
+        }).join("");
+      } catch (_) {
+        grid.innerHTML = `<div class="empty-state">No se pudo cargar ./assets/observatorio/problematica.json en este momento.</div>`;
+      }
+    })();
+
+    // CAMBIO: Validación y autocompletado del reparto multiproyecto (3 casillas <= 100%)
+    (function initMultiProjectSplit() {
+      const box = document.getElementById("aporte-multiproyecto");
+      if (!box) return;
+      const pctInputs = Array.from(box.querySelectorAll(".split-pct-input"));
+      const projSelects = Array.from(box.querySelectorAll(".split-project-select"));
+      const totalLabel = document.getElementById("split-total-label");
+      const errBanner = document.getElementById("split-error-banner");
+      const fillBtn = document.getElementById("btn-split-fill-100");
+      const checkoutBtn = document.getElementById("btn-split-checkout");
+
+      function updateSplitState() {
+        const values = pctInputs.map((inp) => Math.max(0, Math.round(Number(inp.value) || 0)));
+        const sum = values.reduce((a, b) => a + b, 0);
+        if (totalLabel) totalLabel.textContent = `Total: ${sum}%`;
+        const isOver = sum > 100;
+        if (errBanner) errBanner.hidden = !isOver;
+        if (checkoutBtn) {
+          checkoutBtn.style.pointerEvents = isOver ? "none" : "auto";
+          checkoutBtn.style.opacity = isOver ? "0.5" : "1";
+          if (!isOver) {
+            const summary = projSelects
+              .map((sel, i) => (values[i] > 0 ? `${sel.value}: ${values[i]}%` : ""))
+              .filter(Boolean)
+              .join(" | ");
+            const msg = `Hola Fundación Data Life, deseo hacer un aporte multiproyecto (${summary || "TABLA-2026-V1"}).`;
+            checkoutBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+          }
+        }
+      }
+
+      if (fillBtn) {
+        fillBtn.addEventListener("click", () => {
+          const vals = pctInputs.map((inp) => Math.max(0, Math.round(Number(inp.value) || 0)));
+          const sumFirstTwo = vals[0] + vals[1];
+          const rem = Math.max(0, 100 - sumFirstTwo);
+          if (pctInputs[2]) pctInputs[2].value = String(rem);
+          updateSplitState();
+        });
+      }
+
+      pctInputs.forEach((inp) => inp.addEventListener("input", updateSplitState));
+      projSelects.forEach((sel) => sel.addEventListener("change", updateSplitState));
+      updateSplitState();
     })();
   </script>
 </body>
