@@ -1915,7 +1915,7 @@
             <div class="cascade-header">
               <h3 data-i18n="live_title">Verified Real-Time Fundraising (COP)</h3>
               <p data-i18n="live_desc">
-                Cumulative total calculated from approved and reconciled transactions. Each contribution adds to the general total and is allocated to the chosen project (100% net) or according to the active table TABLA-2026-V1 (35% / 25% / 20% / 15% / 5%). Public figures show gross recorded contributions; gateway fees and withholdings are consolidated daily for the single weekly settlement on Sundays at 23:59 COT.
+                Cumulative total calculated from approved and reconciled transactions. General contributions follow the active table TABLA-2026-V1 (35% PRJ-01 / 25% PRJ-02 / 20% ADO-CTRL / 15% PRJ-03 / 5% PRJ-04); directed contributions go 100% net to the chosen project. Public figures show net approved contributions; gateway fees and withholdings are consolidated daily for the single weekly settlement on Sundays at 23:59 COT.
               </p>
               <span class="table-tag" id="ledger-sync-status">Status: Waiting for initial sync ($ 0 COP)</span>
             </div>
@@ -1924,34 +1924,39 @@
               <div class="dash-kpi-card">
                 <div class="dash-kpi-val" id="kpi-total-general">$ 0</div>
                 <div class="dash-kpi-label" data-i18n="live_total_label">Total general verificado</div>
-                <div class="dash-kpi-sub" data-i18n="live_total_sub">Bruto aprobado (COP) · Ajuste dom. 23:59 COT</div>
-              </div>
-              <div class="dash-kpi-card">
-                <div class="dash-kpi-val" id="kpi-prj-02">$ 0</div>
-                <div class="dash-kpi-label" data-i18n="live_p2_label">1.ª · Alivio y Urgencias</div>
-                <div class="dash-kpi-sub" data-i18n="live_p2_sub">100% directo + 35% tabla</div>
-              </div>
-              <div class="dash-kpi-card">
-                <div class="dash-kpi-val" id="kpi-otros-proyectos">$ 0</div>
-                <div class="dash-kpi-label" data-i18n="live_other_label">2.ª · Adopciones y Control</div>
-                <div class="dash-kpi-sub" data-i18n="live_other_sub">100% directo + 25% tabla</div>
-              </div>
-              <div class="dash-kpi-card">
-                <div class="dash-kpi-val" id="kpi-prj-03">$ 0</div>
-                <div class="dash-kpi-label" data-i18n="live_p3_label">3.ª · PRJ-03 Economía Circular</div>
-                <div class="dash-kpi-sub" data-i18n="live_p3_sub">100% directo + 20% tabla</div>
-              </div>
-              <div class="dash-kpi-card">
-                <div class="dash-kpi-val" id="kpi-prj-04">$ 0</div>
-                <div class="dash-kpi-label" data-i18n="live_p4_label">4.ª · PRJ-04 Base Humana y Edu</div>
-                <div class="dash-kpi-sub" data-i18n="live_p4_sub">100% directo + 15% tabla</div>
+                <div class="dash-kpi-sub" data-i18n="live_total_sub">Neto aprobado (COP) · Ajuste dom. 23:59 COT</div>
               </div>
               <div class="dash-kpi-card">
                 <div class="dash-kpi-val" id="kpi-prj-01">$ 0</div>
-                <div class="dash-kpi-label" data-i18n="live_p1_label">5.ª · PRJ-01 Estaciones QR (Permisos)</div>
-                <div class="dash-kpi-sub" data-i18n="live_p1_sub">100% directo + 5% tabla</div>
+                <div class="dash-kpi-label" data-i18n="live_p1_label">1.ª · PRJ-01 Alivio y Urgencias</div>
+                <div class="dash-kpi-sub" data-i18n="live_p1_sub">Cascada TABLA-2026-V1: 35% · Directo 100% si se elige</div>
+              </div>
+              <div class="dash-kpi-card">
+                <div class="dash-kpi-val" id="kpi-prj-02">$ 0</div>
+                <div class="dash-kpi-label" data-i18n="live_p2_label">2.ª · PRJ-02 Adopciones y Control</div>
+                <div class="dash-kpi-sub" data-i18n="live_p2_sub">Cascada TABLA-2026-V1: 25% · Directo 100% si se elige</div>
+              </div>
+              <div class="dash-kpi-card">
+                <div class="dash-kpi-val" id="kpi-otros-proyectos">$ 0</div>
+                <div class="dash-kpi-label" data-i18n="live_other_label">3.ª · ADO-CTRL Operación y Control</div>
+                <div class="dash-kpi-sub" data-i18n="live_other_sub">Cascada TABLA-2026-V1: 20% · Directo 100% si se elige</div>
+              </div>
+              <div class="dash-kpi-card">
+                <div class="dash-kpi-val" id="kpi-prj-03">$ 0</div>
+                <div class="dash-kpi-label" data-i18n="live_p3_label">4.ª · PRJ-03 Economía Circular</div>
+                <div class="dash-kpi-sub" data-i18n="live_p3_sub">Cascada TABLA-2026-V1: 15% · Directo 100% si se elige</div>
+              </div>
+              <div class="dash-kpi-card">
+                <div class="dash-kpi-val" id="kpi-prj-04">$ 0</div>
+                <div class="dash-kpi-label" data-i18n="live_p4_label">5.ª · PRJ-04 Estaciones QR y Base</div>
+                <div class="dash-kpi-sub" data-i18n="live_p4_sub">Cascada TABLA-2026-V1: 5% · Directo 100% si se elige</div>
               </div>
             </div>
+
+            <div class="actions-row">
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-refresh-ledger" data-i18n="btn_refresh_ledger">🔄 Actualizar saldo ahora</button>
+            </div>
+          </div>
 
             <div class="actions-row">
               <button type="button" class="btn btn-secondary btn-sm" id="btn-refresh-ledger" data-i18n="btn_refresh_ledger">🔄 Actualizar saldo ahora</button>
@@ -2616,7 +2621,7 @@
         <div class="container footer-closing-note" role="note" aria-label="Cierre contable, comisiones y RTE">
       <strong data-i18n="close_note_title">Cierre contable y tributario:</strong>
       <span data-i18n="close_note_body">
-        El marcador público muestra el recaudo bruto de respaldo; las comisiones y retenciones de pasarela se concilian para el ajuste semanal de los domingos a las 23:59 COT. Régimen Tributario Especial (RTE) en trámite (no equivale a certificado RTE vigente).
+        El marcador público muestra el recaudo neto aprobado; las comisiones y retenciones de pasarela se concilian para el ajuste semanal de los domingos a las 23:59 COT. Régimen Tributario Especial (RTE) en trámite (no equivale a certificado RTE vigente).
       </span>
       <a href="legal.html#ajustes-tributarios" data-i18n="foot_fees">Recaudo y RTE</a>
     </div>
@@ -2842,19 +2847,20 @@
         legal1_loc_lbl: "Location:",
         legal2_arco_note: "Law 1581 of 2012 (Colombia): inquiries up to 10 business days and ARCO claims up to 15 business days via datalifefoundation@gmail.com or datafaunalife@gmail.com.",
         opt_cat_hr: "Human Resource & Care Team",
-        live_title: "Verified Real-Time Fundraising (COP)",
-                live_desc: "Cumulative total from approved, reconciled transactions. General contributions follow TABLA-2026-V1 (35% / 25% / 20% / 15% / 5%); directed contributions go 100% net to the selected project. Public totals show gross recorded contributions; fees and withholdings settle Sundays at 23:59 COT.",
-            live_total_sub: "Net approved (COP) · Sun 23:59 COT adj.",
-    live_p2_label: "1st · PRJ-01 Relief & Emergencies",
-    live_p2_sub: "TABLA-2026-V1 cascade: 35% · 100% if directed",
-    live_other_label: "2nd · PRJ-02 Adoptions & Control",
-    live_other_sub: "TABLA-2026-V1 cascade: 25% · 100% if directed",
-    live_p3_label: "3rd · ADO-CTRL Operations & Control",
-    live_p3_sub: "TABLA-2026-V1 cascade: 20% · 100% if directed",
-    live_p4_label: "4th · PRJ-03 Circular Economy",
-    live_p4_sub: "TABLA-2026-V1 cascade: 15% · 100% if directed",
-    live_p1_label: "5th · PRJ-04 QR Stations & Base",
-    live_p1_sub: "TABLA-2026-V1 cascade: 5% · 100% if directed",
+                live_title: "Verified Real-Time Fundraising (COP)",
+        live_desc: "Cumulative total from approved, reconciled transactions. General contributions follow TABLA-2026-V1 (35% PRJ-01 / 25% PRJ-02 / 20% ADO-CTRL / 15% PRJ-03 / 5% PRJ-04); directed contributions go 100% net to the selected project. Public totals show net approved contributions; fees and withholdings settle Sundays at 23:59 COT.",
+        live_total_label: "Total verified",
+        live_total_sub: "Net approved (COP) · Sun 23:59 COT adj.",
+        live_p1_label: "1st · PRJ-01 Relief & Emergencies",
+        live_p1_sub: "TABLA-2026-V1 cascade: 35% · 100% if directed",
+        live_p2_label: "2nd · PRJ-02 Adoptions & Control",
+        live_p2_sub: "TABLA-2026-V1 cascade: 25% · 100% if directed",
+        live_other_label: "3rd · ADO-CTRL Operations & Control",
+        live_other_sub: "TABLA-2026-V1 cascade: 20% · 100% if directed",
+        live_p3_label: "4th · PRJ-03 Circular Economy",
+        live_p3_sub: "TABLA-2026-V1 cascade: 15% · 100% if directed",
+        live_p4_label: "5th · PRJ-04 QR Stations & Base",
+        live_p4_sub: "TABLA-2026-V1 cascade: 5% · 100% if directed",
 
         ledger_no_tx_suffix: "No reconciled transactions yet",
         btn_refresh_ledger: "🔄 Refresh balance now",
@@ -3113,20 +3119,20 @@
         legal1_loc_lbl: "Ubicación:",
         legal2_arco_note: "Ley 1581 de 2012 (Colombia): consultas hasta en 10 días hábiles y reclamos/ARCO hasta en 15 días hábiles a través de datalifefoundation@gmail.com o datafaunalife@gmail.com.",
         opt_cat_hr: "Recurso Humano y Cuidadores",
-        live_title: "Recaudo Verificado en Tiempo Real (COP)",
-                live_desc: "Acumulado calculado a partir de transacciones aprobadas y conciliadas. Los aportes generales siguen TABLA-2026-V1 (35% / 25% / 20% / 15% / 5%); los aportes dirigidos van 100% netos al proyecto elegido. El marcador público muestra el neto aprobado registrado; comisiones y retenciones se concilian para el ajuste semanal de los domingos a las 23:59 COT.",
+               live_title: "Recaudo verificado en tiempo real (COP)",
+        live_desc: "Acumulado calculado a partir de transacciones aprobadas y conciliadas. Los aportes generales siguen TABLA-2026-V1 (35% PRJ-01 / 25% PRJ-02 / 20% ADO-CTRL / 15% PRJ-03 / 5% PRJ-04); los aportes dirigidos van 100% netos al proyecto elegido. El marcador público muestra el neto aprobado registrado; comisiones y retenciones se concilian para el ajuste semanal de los domingos a las 23:59 COT.",
         live_total_label: "Total general verificado",
         live_total_sub: "Neto aprobado (COP) · Ajuste dom. 23:59 COT",
-        live_p2_label: "1.º · PRJ-01 Alivio y Urgencias",
-        live_p2_sub: "Cascada TABLA-2026-V1: 35% · Directo 100% si se elige",
-        live_other_label: "2.º · PRJ-02 Adopciones y Control",
-        live_other_sub: "Cascada TABLA-2026-V1: 25% · Directo 100% si se elige",
-        live_p3_label: "3.º · ADO-CTRL Operación y Control",
-        live_p3_sub: "Cascada TABLA-2026-V1: 20% · Directo 100% si se elige",
-        live_p4_label: "4.º · PRJ-03 Economía Circular",
-        live_p4_sub: "Cascada TABLA-2026-V1: 15% · Directo 100% si se elige",
-        live_p1_label: "5.º · PRJ-04 Estaciones QR y Base",
-        live_p1_sub: "Cascada TABLA-2026-V1: 5% · Directo 100% si se elige",
+        live_p1_label: "1.ª · PRJ-01 Alivio y Urgencias",
+        live_p1_sub: "Cascada TABLA-2026-V1: 35% · Directo 100% si se elige",
+        live_p2_label: "2.ª · PRJ-02 Adopciones y Control",
+        live_p2_sub: "Cascada TABLA-2026-V1: 25% · Directo 100% si se elige",
+        live_other_label: "3.ª · ADO-CTRL Operación y Control",
+        live_other_sub: "Cascada TABLA-2026-V1: 20% · Directo 100% si se elige",
+        live_p3_label: "4.ª · PRJ-03 Economía Circular",
+        live_p3_sub: "Cascada TABLA-2026-V1: 15% · Directo 100% si se elige",
+        live_p4_label: "5.ª · PRJ-04 Estaciones QR y Base",
+        live_p4_sub: "Cascada TABLA-2026-V1: 5% · Directo 100% si se elige",
         ledger_no_tx_suffix: "Sin movimientos conciliados",
         btn_refresh_ledger: "🔄 Actualizar saldo ahora",
         ledger_updated_word: "actualizado",
