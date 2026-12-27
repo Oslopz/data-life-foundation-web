@@ -100,6 +100,7 @@
       <form class="form-box" id="cierre-form">
         <label for="correo-cierre">¿Quieres recibir las fotos de cierre de la obra? Deja tu correo aquí abajo (opcional).</label>
         <div class="row">
+          <input type="text" id="nombre-opcional" maxlength="80" placeholder="Nombre o apodo (opcional)" autocomplete="name" style="flex:1 1 220px;padding:11px 13px;border:1px solid var(--border);border-radius:8px;font-size:1rem" />
           <input type="email" id="correo-cierre" name="email" placeholder="tu@correo.com" autocomplete="email" />
           <button type="submit">Enviar correo</button>
         </div>
@@ -132,6 +133,7 @@
         q("#play-cat").textContent = "Hear a meow";
         q('label[for="correo-cierre"]').textContent = "Would you like to receive the project completion photos? Leave your email below (optional).";
         q("#correo-cierre").placeholder = "you@email.com";
+        q("#nombre-opcional").placeholder = "Name or nickname (optional)";
         q('#cierre-form button').textContent = "Send email";
         q('.links a[href="./index.html"]').textContent = "Back to home";
         q('.links a[href="./legal.html"]').textContent = "Policies and transparency";
@@ -191,6 +193,7 @@
               type: "project_closure_photo_notice",
               email,
               lang,
+              name: document.getElementById("nombre-opcional").value.trim(),
               ref_wompi: txId,
               submitted_at: new Date().toISOString()
             })
