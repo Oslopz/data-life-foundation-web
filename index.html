@@ -1793,24 +1793,22 @@
           <!-- CAMBIO: Catálogo ADO-CTRL vacío (sin simular adopciones de calle) -->
           <div class="cascade-panel" id="catalogo-adopciones-ado" style="margin-top: 16px;">
             <div class="cascade-header">
-              <h3>Catálogo de Adopciones (ADO-CTRL)</h3>
-              <p>Sin animales en adopción activa en este momento. Las fichas se habilitarán al enlazar animales de refugios aliados con custodia y convenio verificados.</p>
+              <h3 data-en="Adoption Catalog (ADO-CTRL)">Catálogo de Adopciones (ADO-CTRL)</h3>
+              <p data-en="No animals are currently up for adoption. Profiles will be enabled once animals from partner shelters with verified custody and agreements are linked.">Sin animales en adopción activa en este momento. Las fichas se habilitarán al enlazar animales de refugios aliados con custodia y convenio verificados.</p>
             </div>
             <div id="ado-cases-grid" class="projects-grid">
               <div class="empty-state">
-                <strong>Adopciones en espera de convenio.</strong>
-                Los avistamientos de calle se registran en Problemática / Observatorio para evitar incumplimientos.
-              </div>
+                <strong data-en="Adoptions pending agreements.">Adopciones en espera de convenio.</strong> <span data-en="Street sightings are recorded under Issues / Observatory to avoid unmet commitments.">Los avistamientos de calle se registran en Problemática / Observatorio para evitar incumplimientos.</span></div>
             </div>
           </div>
 
           <!-- CAMBIO: Problemática y evidencia de campo (Observatorio) -->
           <div class="cascade-panel" id="observatorio-problematica" style="margin-top: 16px;">
             <div class="cascade-header">
-              <h3>Problemática y Evidencia de Campo (Observatorio)</h3>
-              <p>Registros de calle con etiqueta <strong>Evidencia Antes / En seguimiento</strong>. No implican custodia ni disponibilidad de adopción; las urgencias clínicas llevan velo sensible por defecto.</p>
+              <h3 data-en="Field Issues and Evidence (Observatory)">Problemática y Evidencia de Campo (Observatorio)</h3>
+              <p data-en="Street records labeled &lt;strong&gt;Before evidence / Under follow-up&lt;/strong&gt;. They do not imply custody or availability for adoption; clinical emergencies are blurred by default.">Registros de calle con etiqueta <strong>Evidencia Antes / En seguimiento</strong>. No implican custodia ni disponibilidad de adopción; las urgencias clínicas llevan velo sensible por defecto.</p>
             </div>
-            <details><summary class="btn btn-secondary btn-sm">Ver registros de campo ▾</summary><div id="obs-records-grid" class="projects-grid" style="align-items:start;margin-top:12px"></div></details>
+            <details><summary data-en="View field records ▾" class="btn btn-secondary btn-sm">Ver registros de campo ▾</summary><div id="obs-records-grid" class="projects-grid" style="align-items:start;margin-top:12px"></div></details>
           </div>
         </div>
       </div>
@@ -1867,48 +1865,45 @@
 
           <!-- CAMBIO: Selector multiproyecto (3 casillas) -->
           <div class="split-box" id="aporte-multiproyecto">
-            <strong>Reparto multiproyecto (hasta 3 destinos · total ≤ 100%)</strong>
+            <strong data-en="Multi-project split (up to 3 destinations · total ≤ 100%)">Reparto multiproyecto (hasta 3 destinos · total ≤ 100%)</strong>
             <div class="split-rows">
               <div class="split-row">
                 <select class="split-project-select" aria-label="Proyecto 1">
-                  <option value="PRJ-01">Refugio y Esterilización (PRJ-01)</option>
-                  <option value="PRJ-02">Comedores Comunitarios (PRJ-02)</option>
-                  <option value="ADO-CTRL">Adopciones y Control Poblacional (ADO-CTRL)</option>
-                  <option value="PRJ-03">Alimento Circular (PRJ-03)</option>
-                  <option value="PRJ-04">Ecosistema Digital (PRJ-04)</option>
-                  <option value="URG-VET-2027">Emergencias Veterinarias (URG-VET-2027)</option>
-
+                  <option value="PRJ-02" selected data-en="Relief &amp; Veterinary Emergencies (PRJ-02)">Alivio y Urgencias Veterinarias (PRJ-02)</option>
+                  <option value="ADO-CTRL" data-en="Adoptions &amp; Population Control (ADO-CTRL)">Adopciones y Control Poblacional (ADO-CTRL)</option>
+                  <option value="PRJ-03" data-en="Circular Pet Food Factory (PRJ-03)">Fábrica de Alimento Circular (PRJ-03)</option>
+                  <option value="PRJ-04" data-en="Human Base, Education &amp; Ecosystem (PRJ-04)">Base Humana, Educación y Ecosistema (PRJ-04)</option>
+                  <option value="PRJ-01" data-en="QR Stations (pending permits) (PRJ-01)">Estaciones QR (en permisos) (PRJ-01)</option>
+                  <option value="URG-VET-2027" data-en="Veterinary Emergency Center (URG-VET-2027)">Emergencias Veterinarias (URG-VET-2027)</option>
                 </select>
                 <input type="number" class="split-pct-input" min="0" max="100" step="1" value="34" aria-label="Porcentaje 1" />
               </div>
               <div class="split-row">
                 <select class="split-project-select" aria-label="Proyecto 2">
-                  <option value="PRJ-01">Refugio y Esterilización (PRJ-01)</option>
-                  <option value="PRJ-02">Comedores Comunitarios (PRJ-02)</option>
-                  <option value="ADO-CTRL">Adopciones y Control Poblacional (ADO-CTRL)</option>
-                  <option value="PRJ-03">Alimento Circular (PRJ-03)</option>
-                  <option value="PRJ-04">Ecosistema Digital (PRJ-04)</option>
-                  <option value="URG-VET-2027">Emergencias Veterinarias (URG-VET-2027)</option>
-
+                  <option value="PRJ-02" data-en="Relief &amp; Veterinary Emergencies (PRJ-02)">Alivio y Urgencias Veterinarias (PRJ-02)</option>
+                  <option value="ADO-CTRL" selected data-en="Adoptions &amp; Population Control (ADO-CTRL)">Adopciones y Control Poblacional (ADO-CTRL)</option>
+                  <option value="PRJ-03" data-en="Circular Pet Food Factory (PRJ-03)">Fábrica de Alimento Circular (PRJ-03)</option>
+                  <option value="PRJ-04" data-en="Human Base, Education &amp; Ecosystem (PRJ-04)">Base Humana, Educación y Ecosistema (PRJ-04)</option>
+                  <option value="PRJ-01" data-en="QR Stations (pending permits) (PRJ-01)">Estaciones QR (en permisos) (PRJ-01)</option>
+                  <option value="URG-VET-2027" data-en="Veterinary Emergency Center (URG-VET-2027)">Emergencias Veterinarias (URG-VET-2027)</option>
                 </select>
                 <input type="number" class="split-pct-input" min="0" max="100" step="1" value="33" aria-label="Porcentaje 2" />
               </div>
               <div class="split-row">
                 <select class="split-project-select" aria-label="Proyecto 3">
-                  <option value="PRJ-01">Refugio y Esterilización (PRJ-01)</option>
-                  <option value="PRJ-02">Comedores Comunitarios (PRJ-02)</option>
-                  <option value="ADO-CTRL">Adopciones y Control Poblacional (ADO-CTRL)</option>
-                  <option value="PRJ-03">Alimento Circular (PRJ-03)</option>
-                  <option value="PRJ-04">Ecosistema Digital (PRJ-04)</option>
-                  <option value="URG-VET-2027">Emergencias Veterinarias (URG-VET-2027)</option>
-
+                  <option value="PRJ-02" data-en="Relief &amp; Veterinary Emergencies (PRJ-02)">Alivio y Urgencias Veterinarias (PRJ-02)</option>
+                  <option value="ADO-CTRL" data-en="Adoptions &amp; Population Control (ADO-CTRL)">Adopciones y Control Poblacional (ADO-CTRL)</option>
+                  <option value="PRJ-03" selected data-en="Circular Pet Food Factory (PRJ-03)">Fábrica de Alimento Circular (PRJ-03)</option>
+                  <option value="PRJ-04" data-en="Human Base, Education &amp; Ecosystem (PRJ-04)">Base Humana, Educación y Ecosistema (PRJ-04)</option>
+                  <option value="PRJ-01" data-en="QR Stations (pending permits) (PRJ-01)">Estaciones QR (en permisos) (PRJ-01)</option>
+                  <option value="URG-VET-2027" data-en="Veterinary Emergency Center (URG-VET-2027)">Emergencias Veterinarias (URG-VET-2027)</option>
                 </select>
                 <input type="number" class="split-pct-input" min="0" max="100" step="1" value="33" aria-label="Porcentaje 3" />
               </div>
             </div>
             <div class="actions-row" style="margin-top: 0;">
               <span id="split-total-label" style="font-weight: 700; font-size: 0.9rem;">Total: 100%</span>
-              <a class="btn btn-primary btn-sm" id="btn-split-checkout" href="#distribucion-fondos" target="_blank" rel="noopener">Donar</a>
+              <a data-en="Donate" class="btn btn-primary btn-sm" id="btn-split-checkout" href="#distribucion-fondos" target="_blank" rel="noopener">Donar</a>
             </div>
             <div class="split-error-banner" id="split-error-banner" hidden>
               La suma supera el 100%. Ajusta los porcentajes para continuar.
@@ -1920,7 +1915,7 @@
             <div class="cascade-header">
               <h3 data-i18n="live_title">Verified Real-Time Fundraising (COP)</h3>
               <p data-i18n="live_desc">
-                Cumulative total calculated from approved and reconciled transactions. General contributions follow the active table TABLA-2026-V1 (35% PRJ-01 / 25% PRJ-02 / 20% ADO-CTRL / 15% PRJ-03 / 5% PRJ-04); directed contributions go 100% net to the chosen project. Public figures show net approved contributions; gateway fees and withholdings are consolidated daily for the single weekly settlement on Sundays at 23:59 COT.
+                Cumulative total calculated from approved and reconciled transactions. General contributions follow the active table TABLA-2026-V1 (35% PRJ-02 / 25% ADO-CTRL / 20% PRJ-03 / 15% PRJ-04 / 5% PRJ-01); directed contributions go 100% net to the chosen project. Public figures show net approved contributions; gateway fees and withholdings are consolidated daily for the single weekly settlement on Sundays at 23:59 COT.
               </p>
               <span class="table-tag" id="ledger-sync-status">Status: Waiting for initial sync ($ 0 COP)</span>
             </div>
@@ -1933,27 +1928,27 @@
               </div>
               <div class="dash-kpi-card">
                 <div class="dash-kpi-val" id="kpi-prj-01">$ 0</div>
-                <div class="dash-kpi-label" data-i18n="live_p1_label">1.ª · PRJ-01 Alivio y Urgencias</div>
+                <div class="dash-kpi-label" data-i18n="live_p1_label">1.ª · PRJ-02 Alivio y Urgencias</div>
                 <div class="dash-kpi-sub" data-i18n="live_p1_sub">Cascada TABLA-2026-V1: 35% · Directo 100% si se elige</div>
               </div>
               <div class="dash-kpi-card">
                 <div class="dash-kpi-val" id="kpi-prj-02">$ 0</div>
-                <div class="dash-kpi-label" data-i18n="live_p2_label">2.ª · PRJ-02 Adopciones y Control</div>
+                <div class="dash-kpi-label" data-i18n="live_p2_label">2.ª · ADO-CTRL Adopciones y Control</div>
                 <div class="dash-kpi-sub" data-i18n="live_p2_sub">Cascada TABLA-2026-V1: 25% · Directo 100% si se elige</div>
               </div>
               <div class="dash-kpi-card">
                 <div class="dash-kpi-val" id="kpi-otros-proyectos">$ 0</div>
-                <div class="dash-kpi-label" data-i18n="live_other_label">3.ª · ADO-CTRL Operación y Control</div>
+                <div class="dash-kpi-label" data-i18n="live_other_label">3.ª · PRJ-03 Economía Circular</div>
                 <div class="dash-kpi-sub" data-i18n="live_other_sub">Cascada TABLA-2026-V1: 20% · Directo 100% si se elige</div>
               </div>
               <div class="dash-kpi-card">
                 <div class="dash-kpi-val" id="kpi-prj-03">$ 0</div>
-                <div class="dash-kpi-label" data-i18n="live_p3_label">4.ª · PRJ-03 Economía Circular</div>
+                <div class="dash-kpi-label" data-i18n="live_p3_label">4.ª · PRJ-04 Base Humana y Ecosistema</div>
                 <div class="dash-kpi-sub" data-i18n="live_p3_sub">Cascada TABLA-2026-V1: 15% · Directo 100% si se elige</div>
               </div>
               <div class="dash-kpi-card">
                 <div class="dash-kpi-val" id="kpi-prj-04">$ 0</div>
-                <div class="dash-kpi-label" data-i18n="live_p4_label">5.ª · PRJ-04 Base Humana y Ecosistema</div>
+                <div class="dash-kpi-label" data-i18n="live_p4_label">5.ª · PRJ-01 Estaciones QR (reserva)</div>
                 <div class="dash-kpi-sub" data-i18n="live_p4_sub">Cascada TABLA-2026-V1: 5% · Directo 100% si se elige</div>
               </div>
             </div>
@@ -1963,7 +1958,7 @@
             </div>
           </div>
 
-          </div>
+          
 
           <!-- ASIGNACIÓN DINÁMICA DE FONDOS Y CASCADA DE PRELACIÓN -->
           <div class="cascade-panel" id="distribucion-fondos">
@@ -2071,13 +2066,13 @@
                   <div class="filter-group">
                     <label for="select-directed-project" data-i18n="lbl_select_directed">Select target project (100% net allocation)</label>
                     <select id="select-directed-project">
-                      <option value="PRJ-01" data-i18n="opt_dir_prj01">1st · PRJ-01 Refugio y Esterilización (35% table)</option>
-                      <option value="PRJ-02" data-i18n="opt_dir_prj02">2nd · PRJ-02 Comedores Comunitarios (25% table)</option>
-                      <option value="ADO-CTRL" data-i18n="opt_dir_ado">3rd · ADO-CTRL Adopciones y Control Poblacional (20% table)</option>
-                      <option value="PRJ-03" data-i18n="opt_dir_prj03">4th · PRJ-03 Alimento Circular (15% table)</option>
-                      <option value="PRJ-04" data-i18n="opt_dir_prj04">5th · PRJ-04 Ecosistema Digital (5% table)</option>
-                      <option value="URG-VET-2027" data-i18n="opt_dir_vet">Veterinary Emergency Center for All (URG-VET-2027)</option>
-                      <option value="PUB-DIFUSION" data-i18n="opt_dir_pub">Difusión / Pauta verificada (PUB-DIFUSION)</option>
+                      <option value="PRJ-02" data-i18n="opt_dir_prj_02">Alivio y Urgencias Veterinarias (PRJ-02)</option>
+                      <option value="ADO-CTRL" data-i18n="opt_dir_ado_ctrl">Adopciones y Control Poblacional (ADO-CTRL)</option>
+                      <option value="PRJ-03" data-i18n="opt_dir_prj_03">Fábrica de Alimento Circular (PRJ-03)</option>
+                      <option value="PRJ-04" data-i18n="opt_dir_prj_04">Base Humana, Educación y Ecosistema (PRJ-04)</option>
+                      <option value="PRJ-01" data-i18n="opt_dir_prj_01">Estaciones QR (en permisos) (PRJ-01)</option>
+                      <option value="URG-VET-2027" data-i18n="opt_dir_urg_vet_2027">Emergencias Veterinarias (URG-VET-2027)</option>
+                      <option value="PUB-DIFUSION" data-i18n="opt_dir_pub_difusion">Difusión / Pauta verificada (PUB-DIFUSION)</option>
 
                     </select>
                   </div>
@@ -2649,7 +2644,7 @@
       DEFAULT_TABLE: "https://checkout.wompi.co/l/VPOS_9M48Jb",
       "PRJ-01": "https://checkout.wompi.co/l/QBwfyI",
       "PRJ-02": "https://checkout.wompi.co/l/IU9pfy",
-      "ADO-CTRL": "https://checkout.wompi.co/l/IU9pfy",
+      // "ADO-CTRL": pega aquí su link propio de Wompi (sin link, se coordina por WhatsApp)
       "PRJ-03": "https://checkout.wompi.co/l/wQk5VL",
       "PRJ-04": "https://checkout.wompi.co/l/8b40yf",
       "URG-VET-2027": "https://checkout.wompi.co/l/eRXnpm"
@@ -2684,7 +2679,7 @@
     }
 
     function getNormalizedTelemetryContext() {
-      const isDefault = activeQrKey === "DEFAULT_TABLE" || !WOMPI_LINKS[activeQrKey];
+      const isDefault = activeQrKey === "DEFAULT_TABLE";
       return {
         allocation_mode: isDefault ? "default_table" : "directed_100",
         project_code: isDefault ? "ALL_TABLE" : activeQrKey
@@ -2759,11 +2754,11 @@
       const elStatus = document.getElementById("ledger-sync-status");
 
       if (elTotal) elTotal.textContent = formatCop(finalTotal);
-      if (elP1) elP1.textContent = formatCop(prj01);
-      if (elP2) elP2.textContent = formatCop(prj02);
-      if (elP3) elP3.textContent = formatCop(prj03);
-      if (elP4) elP4.textContent = formatCop(prj04);
-      if (elOtros) elOtros.textContent = formatCop(otrosSum);
+      if (elP1) elP1.textContent = formatCop(prj02);
+      if (elP2) elP2.textContent = formatCop(adoCtrl);
+      if (elP3) elP3.textContent = formatCop(prj04);
+      if (elP4) elP4.textContent = formatCop(prj01);
+      if (elOtros) elOtros.textContent = formatCop(prj03);
 
       // Pintar KPIs de conteo en #transparencia si vienen en data.counts (conservando 0 si no vienen)
       const counts = data.counts && typeof data.counts === "object" ? data.counts : {};
@@ -2852,18 +2847,18 @@
         legal2_arco_note: "Law 1581 of 2012 (Colombia): inquiries up to 10 business days and ARCO claims up to 15 business days via datalifefoundation@gmail.com or datafaunalife@gmail.com.",
         opt_cat_hr: "Human Resource & Care Team",
                 live_title: "Verified Real-Time Fundraising (COP)",
-        live_desc: "Cumulative total from approved, reconciled transactions. General contributions follow TABLA-2026-V1 (35% PRJ-01 / 25% PRJ-02 / 20% ADO-CTRL / 15% PRJ-03 / 5% PRJ-04); directed contributions go 100% net to the selected project. Public totals show net approved contributions; fees and withholdings settle Sundays at 23:59 COT.",
+        live_desc: "Cumulative total from approved, reconciled transactions. General contributions follow TABLA-2026-V1 (35% PRJ-02 / 25% ADO-CTRL / 20% PRJ-03 / 15% PRJ-04 / 5% PRJ-01); directed contributions go 100% net to the selected project. Public totals show net approved contributions; fees and withholdings settle Sundays at 23:59 COT.",
         live_total_label: "Total verified",
         live_total_sub: "Net approved (COP) · Sun 23:59 COT adj.",
-        live_p1_label: "1st · PRJ-01 Relief & Emergencies",
+        live_p1_label: "1st · PRJ-02 Relief & Emergencies",
         live_p1_sub: "TABLA-2026-V1 cascade: 35% · 100% if directed",
-        live_p2_label: "2nd · PRJ-02 Adoptions & Control",
+        live_p2_label: "2nd · ADO-CTRL Adoptions & Control",
         live_p2_sub: "TABLA-2026-V1 cascade: 25% · 100% if directed",
-        live_other_label: "3rd · ADO-CTRL Operations & Control",
+        live_other_label: "3rd · PRJ-03 Circular Economy",
         live_other_sub: "TABLA-2026-V1 cascade: 20% · 100% if directed",
-        live_p3_label: "4th · PRJ-03 Circular Economy",
+        live_p3_label: "4th · PRJ-04 Human Base & Ecosystem",
         live_p3_sub: "TABLA-2026-V1 cascade: 15% · 100% if directed",
-        live_p4_label: "5th · PRJ-04 Human Base & Ecosystem",
+        live_p4_label: "5th · PRJ-01 QR Stations (reserve)",
         live_p4_sub: "TABLA-2026-V1 cascade: 5% · 100% if directed",
 
         ledger_no_tx_suffix: "No reconciled transactions yet",
@@ -2900,6 +2895,13 @@
         directed_prompt: "Prefer to allocate 100% net of your contribution to a single project?",
         btn_toggle_directed: "Choose a specific project ▾",
         lbl_select_directed: "Select target project (100% net allocation)",
+        opt_dir_prj_02: "Relief & Veterinary Emergencies (PRJ-02)",
+        opt_dir_ado_ctrl: "Adoptions & Population Control (ADO-CTRL)",
+        opt_dir_prj_03: "Circular Pet Food Factory (PRJ-03)",
+        opt_dir_prj_04: "Human Base, Education & Ecosystem (PRJ-04)",
+        opt_dir_prj_01: "QR Stations (pending permits) (PRJ-01)",
+        opt_dir_urg_vet_2027: "Veterinary Emergency Center (URG-VET-2027)",
+        opt_dir_pub_difusion: "Verified Outreach (PUB-DIFUSION)",
         opt_dir_relief: "1st · Immediate Relief & Vet Emergencies (35% table)",
         opt_dir_ado: "2nd · Centralized Adoption & Population Control (25% table)",
         opt_dir_circ: "3rd · PRJ-03 Circular Economy & Scale — Pet Food Line (20% table)",
@@ -3124,18 +3126,18 @@
         legal2_arco_note: "Ley 1581 de 2012 (Colombia): consultas hasta en 10 días hábiles y reclamos/ARCO hasta en 15 días hábiles a través de datalifefoundation@gmail.com o datafaunalife@gmail.com.",
         opt_cat_hr: "Recurso Humano y Cuidadores",
                live_title: "Recaudo verificado en tiempo real (COP)",
-        live_desc: "Acumulado calculado a partir de transacciones aprobadas y conciliadas. Los aportes generales siguen TABLA-2026-V1 (35% PRJ-01 / 25% PRJ-02 / 20% ADO-CTRL / 15% PRJ-03 / 5% PRJ-04); los aportes dirigidos van 100% netos al proyecto elegido. El marcador público muestra el neto aprobado registrado; comisiones y retenciones se concilian para el ajuste semanal de los domingos a las 23:59 COT.",
+        live_desc: "Acumulado calculado a partir de transacciones aprobadas y conciliadas. Los aportes generales siguen TABLA-2026-V1 (35% PRJ-02 / 25% ADO-CTRL / 20% PRJ-03 / 15% PRJ-04 / 5% PRJ-01); los aportes dirigidos van 100% netos al proyecto elegido. El marcador público muestra el neto aprobado registrado; comisiones y retenciones se concilian para el ajuste semanal de los domingos a las 23:59 COT.",
         live_total_label: "Total general verificado",
         live_total_sub: "Neto aprobado (COP) · Ajuste dom. 23:59 COT",
-        live_p1_label: "1.ª · PRJ-01 Alivio y Urgencias",
+        live_p1_label: "1.ª · PRJ-02 Alivio y Urgencias",
         live_p1_sub: "Cascada TABLA-2026-V1: 35% · Directo 100% si se elige",
-        live_p2_label: "2.ª · PRJ-02 Adopciones y Control",
+        live_p2_label: "2.ª · ADO-CTRL Adopciones y Control",
         live_p2_sub: "Cascada TABLA-2026-V1: 25% · Directo 100% si se elige",
-        live_other_label: "3.ª · ADO-CTRL Operación y Control",
+        live_other_label: "3.ª · PRJ-03 Economía Circular",
         live_other_sub: "Cascada TABLA-2026-V1: 20% · Directo 100% si se elige",
-        live_p3_label: "4.ª · PRJ-03 Economía Circular",
+        live_p3_label: "4.ª · PRJ-04 Base Humana y Ecosistema",
         live_p3_sub: "Cascada TABLA-2026-V1: 15% · Directo 100% si se elige",
-        live_p4_label: "5.ª · PRJ-04 Base Humana y Ecosistema",
+        live_p4_label: "5.ª · PRJ-01 Estaciones QR (reserva)",
         live_p4_sub: "Cascada TABLA-2026-V1: 5% · Directo 100% si se elige",
         ledger_no_tx_suffix: "Sin movimientos conciliados",
         btn_refresh_ledger: "🔄 Actualizar saldo ahora",
@@ -3171,6 +3173,13 @@
         directed_prompt: "¿Prefieres destinar el 100% neto de tu aporte a un solo proyecto?",
         btn_toggle_directed: "Elegir un proyecto específico ▾",
         lbl_select_directed: "Selecciona el proyecto destino (asignación 100% neta)",
+        opt_dir_prj_02: "Alivio y Urgencias Veterinarias (PRJ-02)",
+        opt_dir_ado_ctrl: "Adopciones y Control Poblacional (ADO-CTRL)",
+        opt_dir_prj_03: "Fábrica de Alimento Circular (PRJ-03)",
+        opt_dir_prj_04: "Base Humana, Educación y Ecosistema (PRJ-04)",
+        opt_dir_prj_01: "Estaciones QR (en permisos) (PRJ-01)",
+        opt_dir_urg_vet_2027: "Emergencias Veterinarias (URG-VET-2027)",
+        opt_dir_pub_difusion: "Difusión / Pauta verificada (PUB-DIFUSION)",
         opt_dir_relief: "1.ª · Alivio Inmediato y Urgencias Veterinarias (35% tabla)",
         opt_dir_ado: "2.ª · Sistema Centralizado de Adopciones y Control Poblacional (25% tabla)",
         opt_dir_circ: "3.ª · PRJ-03 Economía Circular y Escala — Alimento Animal (20% tabla)",
@@ -3784,7 +3793,7 @@
     });
 
     async function sendPostThankYouTelemetry({ nameVal, emailVal }) {
-      if (!CLOSURE_NOTIFY_ENDPOINT) return;
+      if (!CLOSURE_NOTIFY_ENDPOINT) return false;
       const ctx = getNormalizedTelemetryContext();
       const payload = {
         type: "project_closure_photo_notice",
@@ -3799,13 +3808,16 @@
         submitted_at: new Date().toISOString()
       };
       try {
-        await fetch(CLOSURE_NOTIFY_ENDPOINT, {
+        const res = await fetch(CLOSURE_NOTIFY_ENDPOINT, {
           method: "POST",
-          mode: "no-cors",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(payload)
         });
-      } catch (_) {}
+        const out = await res.json();
+        return out.ok === true;
+      } catch (_) {
+        return false;
+      }
     }
 
     if (btnOpenThankYou) btnOpenThankYou.addEventListener("click", () => openThankYouModal(true, btnOpenThankYou));
@@ -3858,7 +3870,20 @@
         if (btnConfirmThankYou) btnConfirmThankYou.disabled = true;
         refreshThankYouGreeting();
         playAnimalSound("alternate");
-        await sendPostThankYouTelemetry({ nameVal, emailVal });
+        const sent = await sendPostThankYouTelemetry({ nameVal, emailVal });
+        if (!sent && emailVal) {
+          isSubmittingThankYou = false;
+          if (btnConfirmThankYou) btnConfirmThankYou.disabled = false;
+          if (tyFeedbackEl) {
+            tyFeedbackEl.hidden = false;
+            tyFeedbackEl.classList.add("error-msg");
+            tyFeedbackEl.textContent = currentLang === "es"
+              ? "No pudimos confirmar el envío de tu correo. Intenta de nuevo."
+              : "We could not confirm your email was sent. Please try again.";
+          }
+          return;
+        }
+        if (tyFeedbackEl) tyFeedbackEl.classList.remove("error-msg");
         if (tyDonorNameInput) tyDonorNameInput.value = "";
         if (tyDonorEmailInput) tyDonorEmailInput.value = "";
         currentThankYouEventId = generateEventUuid();
@@ -3891,6 +3916,19 @@
     }
 
     function updateWompiQr(projectKey) {
+      // Proyecto sin link propio: no mostrar el QR general, coordinar por WhatsApp.
+      const noLink = projectKey && projectKey !== "DEFAULT_TABLE" && !WOMPI_LINKS[projectKey];
+      if (qrImgEl) qrImgEl.style.display = noLink ? "none" : "";
+      if (noLink) {
+        activeQrKey = projectKey;
+        const msg = `Hola Fundación Data Life, deseo destinar mi aporte a ${projectKey}.`;
+        if (qrDirectLinkEl) qrDirectLinkEl.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+        if (qrBadgeEl) qrBadgeEl.textContent = `${projectKey} · WhatsApp`;
+        if (qrDescEl) qrDescEl.textContent = currentLang === "es"
+          ? "Este proyecto aún no tiene link de pago. Coordina tu aporte por WhatsApp."
+          : "This project has no payment link yet. Arrange your contribution on WhatsApp.";
+        return;
+      }
       const key = WOMPI_LINKS[projectKey] ? projectKey : "DEFAULT_TABLE";
       activeQrKey = key;
       const targetUrl = WOMPI_LINKS[key];
@@ -4117,6 +4155,12 @@
       localStorage.setItem("fdl_lang", lang);
       document.documentElement.lang = lang;
 
+      document.querySelectorAll("[data-en]").forEach((el) => {
+        if (el.dataset.es === undefined) el.dataset.es = el.innerHTML;
+        el.innerHTML = lang === "en" ? el.dataset.en : el.dataset.es;
+      });
+      if (window.renderObservatorio) window.renderObservatorio();
+
       document.querySelectorAll("[data-i18n]").forEach((el) => {
         const key = el.getAttribute("data-i18n");
         if (I18N[lang] && I18N[lang][key]) el.textContent = I18N[lang][key];
@@ -4240,15 +4284,17 @@
           grid.innerHTML = `<div class="empty-state">Sin registros de problemática cargados aún.</div>`;
           return;
         }
+        window.renderObservatorio = () => {
+        const en = currentLang === "en";
         grid.innerHTML = items.map((item) => {
           const fotos = Array.isArray(item.photos) ? item.photos : (Array.isArray(item.fotos) ? item.fotos : []);
           const isSens = Boolean(item.sensitive ?? item.sensible);
-          const etiqueta = item.evidence_label_es || item.etiqueta || "Evidencia Antes / En seguimiento";
-          const zona = item.zone_label_es || item.titulo || "Barranquilla · Sector reservado";
-          const nota = item.notes_es || item.nota || "Sin nota adicional.";
+          const etiqueta = (en && item.evidence_label_en) || item.evidence_label_es || item.etiqueta || "Evidencia Antes / En seguimiento";
+          const zona = (en && item.zone_label_en) || item.zone_label_es || item.titulo || "Barranquilla · Sector reservado";
+          const nota = (en && item.notes_en) || item.notes_es || item.nota || "Sin nota adicional.";
                     const mediaHtml = fotos.length
             ? (isSens
-                ? `<div class="sensitive-photo-wrap"><img src="${fotos[0]}" alt="${zona}" loading="lazy" /><button type="button" class="btn btn-secondary btn-sm sensitive-toggle" onclick="const w=this.parentElement;const r=w.classList.toggle('is-revealed');this.textContent=r?'Ocultar foto':'Ver foto sensible';">Ver foto sensible</button></div>`
+                ? `<div class="sensitive-photo-wrap"><img src="${fotos[0]}" alt="${zona}" loading="lazy" /><button type="button" class="btn btn-secondary btn-sm sensitive-toggle" onclick="const w=this.parentElement;const r=w.classList.toggle('is-revealed');this.textContent=r?'${en ? "Hide photo" : "Ocultar foto"}':'${en ? "View sensitive photo" : "Ver foto sensible"}';">${en ? "View sensitive photo" : "Ver foto sensible"}</button></div>`
                 : `<div class="obs-thumbs">${fotos.map((src) => `<img src="${src}" alt="${zona}" loading="lazy" />`).join("")}</div>`)
             : "";
           return `
@@ -4259,13 +4305,15 @@
                 <h3 class="project-title">${zona}</h3>
                 <ul class="project-meta">
                   <li><strong>ID:</strong> ${item.id || "OBS"}</li>
-                  <li><strong>Categoría:</strong> ${item.category || "URG-VET-2027"}</li>
-                  <li><strong>Detalle:</strong> ${nota}</li>
+                  <li><strong>${en ? "Category" : "Categoría"}:</strong> ${item.category || "URG-VET-2027"}</li>
+                  <li><strong>${en ? "Details" : "Detalle"}:</strong> ${nota}</li>
                 </ul>
               </div>
             </article>
           `;
         }).join("");
+        };
+        window.renderObservatorio();
       } catch (_) {
         grid.innerHTML = `<div class="empty-state">No se pudo cargar ./assets/observatorio/problematica.json en este momento.</div>`;
       }
