@@ -1871,31 +1871,37 @@
             <div class="split-rows">
               <div class="split-row">
                 <select class="split-project-select" aria-label="Proyecto 1">
-                  <option value="URG-VET-2027">Alivio y Urgencias (URG-VET-2027)</option>
-                  <option value="ADO-CTRL">Adopciones y Control (ADO-CTRL)</option>
-                  <option value="PRJ-03">Economía Circular (PRJ-03)</option>
-                  <option value="PRJ-04">Base Humana y Educación (PRJ-04)</option>
-                  <option value="PRJ-01">Estaciones QR / Permisos (PRJ-01)</option>
+                  <option value="PRJ-01">Refugio y Esterilización (PRJ-01)</option>
+                  <option value="PRJ-02">Comedores Comunitarios (PRJ-02)</option>
+                  <option value="ADO-CTRL">Adopciones y Control Poblacional (ADO-CTRL)</option>
+                  <option value="PRJ-03">Alimento Circular (PRJ-03)</option>
+                  <option value="PRJ-04">Ecosistema Digital y QR (PRJ-04)</option>
+                  <option value="URG-VET-2027">Emergencias Veterinarias (URG-VET-2027)</option>
+
                 </select>
                 <input type="number" class="split-pct-input" min="0" max="100" step="1" value="60" aria-label="Porcentaje 1" />
               </div>
               <div class="split-row">
                 <select class="split-project-select" aria-label="Proyecto 2">
-                  <option value="ADO-CTRL">Adopciones y Control (ADO-CTRL)</option>
-                  <option value="URG-VET-2027">Alivio y Urgencias (URG-VET-2027)</option>
-                  <option value="PRJ-03">Economía Circular (PRJ-03)</option>
-                  <option value="PRJ-04">Base Humana y Educación (PRJ-04)</option>
-                  <option value="PRJ-01">Estaciones QR / Permisos (PRJ-01)</option>
+                  <option value="PRJ-01">Refugio y Esterilización (PRJ-01)</option>
+                  <option value="PRJ-02">Comedores Comunitarios (PRJ-02)</option>
+                  <option value="ADO-CTRL">Adopciones y Control Poblacional (ADO-CTRL)</option>
+                  <option value="PRJ-03">Alimento Circular (PRJ-03)</option>
+                  <option value="PRJ-04">Ecosistema Digital y QR (PRJ-04)</option>
+                  <option value="URG-VET-2027">Emergencias Veterinarias (URG-VET-2027)</option>
+
                 </select>
                 <input type="number" class="split-pct-input" min="0" max="100" step="1" value="30" aria-label="Porcentaje 2" />
               </div>
               <div class="split-row">
                 <select class="split-project-select" aria-label="Proyecto 3">
-                  <option value="PRJ-03">Economía Circular (PRJ-03)</option>
-                  <option value="URG-VET-2027">Alivio y Urgencias (URG-VET-2027)</option>
-                  <option value="ADO-CTRL">Adopciones y Control (ADO-CTRL)</option>
-                  <option value="PRJ-04">Base Humana y Educación (PRJ-04)</option>
-                  <option value="PRJ-01">Estaciones QR / Permisos (PRJ-01)</option>
+                  <option value="PRJ-01">Refugio y Esterilización (PRJ-01)</option>
+                  <option value="PRJ-02">Comedores Comunitarios (PRJ-02)</option>
+                  <option value="ADO-CTRL">Adopciones y Control Poblacional (ADO-CTRL)</option>
+                  <option value="PRJ-03">Alimento Circular (PRJ-03)</option>
+                  <option value="PRJ-04">Ecosistema Digital y QR (PRJ-04)</option>
+                  <option value="URG-VET-2027">Emergencias Veterinarias (URG-VET-2027)</option>
+
                 </select>
                 <input type="number" class="split-pct-input" min="0" max="100" step="1" value="10" aria-label="Porcentaje 3" />
               </div>
@@ -1903,7 +1909,7 @@
             <div class="actions-row" style="margin-top: 0;">
               <button type="button" class="btn btn-secondary btn-sm" id="btn-split-fill-100">Completar resto a 100%</button>
               <span id="split-total-label" style="font-weight: 700; font-size: 0.9rem;">Total: 100%</span>
-              <a class="btn btn-primary btn-sm" id="btn-split-checkout" href="#distribucion-fondos">Continuar con reparto</a>
+              <a class="btn btn-primary btn-sm" id="btn-split-checkout" href="#distribucion-fondos" target="_blank" rel="noopener">Solicitar guía por WhatsApp</a>
             </div>
             <div class="split-error-banner" id="split-error-banner" hidden>
               La suma supera el 100%. Ajusta los porcentajes para continuar.
@@ -1958,9 +1964,6 @@
             </div>
           </div>
 
-            <div class="actions-row">
-              <button type="button" class="btn btn-secondary btn-sm" id="btn-refresh-ledger" data-i18n="btn_refresh_ledger">🔄 Actualizar saldo ahora</button>
-            </div>
           </div>
 
           <!-- ASIGNACIÓN DINÁMICA DE FONDOS Y CASCADA DE PRELACIÓN -->
@@ -2068,13 +2071,14 @@
                   <div class="filter-group">
                     <label for="select-directed-project" data-i18n="lbl_select_directed">Select target project (100% net allocation)</label>
                     <select id="select-directed-project">
-                      <option value="PRJ-02" data-i18n="opt_dir_relief">1st · Immediate Relief &amp; Vet Emergencies (35% table)</option>
-                      <option value="ADO-CTRL" data-i18n="opt_dir_ado">2nd · Centralized Adoption &amp; Population Control (25% table)</option>
-                      <option value="PRJ-03" data-i18n="opt_dir_circ">3rd · PRJ-03 Circular Economy &amp; Scale — Pet Food Line (20% table)</option>
-                      <option value="PRJ-04" data-i18n="opt_dir_edu">4th · PRJ-04 Human Base, Education &amp; Ecosystem (15% table)</option>
-                      <option value="PRJ-01" data-i18n="opt_dir_park">5th · PRJ-01 The Park is my Home / QR Stations (5% table)</option>
+                      <option value="PRJ-01" data-i18n="opt_dir_prj01">1st · PRJ-01 Refugio y Esterilización (35% table)</option>
+                      <option value="PRJ-02" data-i18n="opt_dir_prj02">2nd · PRJ-02 Comedores Comunitarios (25% table)</option>
+                      <option value="ADO-CTRL" data-i18n="opt_dir_ado">3rd · ADO-CTRL Adopciones y Control Poblacional (20% table)</option>
+                      <option value="PRJ-03" data-i18n="opt_dir_prj03">4th · PRJ-03 Alimento Circular (15% table)</option>
+                      <option value="PRJ-04" data-i18n="opt_dir_prj04">5th · PRJ-04 Ecosistema Digital y QR (5% table)</option>
                       <option value="URG-VET-2027" data-i18n="opt_dir_vet">Veterinary Emergency Center for All (URG-VET-2027)</option>
-                      <option value="PUB-DIFUSION">Difusión / Pauta verificada (PUB-DIFUSION)</option>
+                      <option value="PUB-DIFUSION" data-i18n="opt_dir_pub">Difusión / Pauta verificada (PUB-DIFUSION)</option>
+
                     </select>
                   </div>
                   <a class="btn btn-primary btn-sm" id="btn-donate-directed" href="https://wa.me/573126500728" target="_blank" rel="noopener" data-i18n="btn_donate_directed">
@@ -4227,7 +4231,7 @@
       const grid = document.getElementById("obs-records-grid");
       if (!grid) return;
       try {
-        const res = await fetch("./assets/observatorio/problematica_4.json", { cache: "no-store" });
+        const res = await fetch("./assets/observatorio/problematica.json", { cache: "no-store" });
         if (!res.ok) throw new Error("HTTP " + res.status);
         const data = await res.json();
         const items = Array.isArray(data) ? data : (Array.isArray(data.records) ? data.records : []);
@@ -4262,7 +4266,7 @@
           `;
         }).join("");
       } catch (_) {
-        grid.innerHTML = `<div class="empty-state">No se pudo cargar ./assets/observatorio/problematica_4.json en este momento.</div>`;
+        grid.innerHTML = `<div class="empty-state">No se pudo cargar ./assets/observatorio/problematica.json en este momento.</div>`;
       }
 
     })();
@@ -4292,7 +4296,7 @@
               .map((sel, i) => (values[i] > 0 ? `${sel.value}: ${values[i]}%` : ""))
               .filter(Boolean)
               .join(" | ");
-            const msg = `Hola Fundación Data Life, deseo hacer un aporte multiproyecto (${summary || "TABLA-2026-V1"}).`;
+            const msg = `Hola Fundación Data Life, solicito cotización/guía para aporte multiproyecto (${summary || "TABLA-2026-V1"}). Sin cobro automático en web`;
             checkoutBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
           }
         }
