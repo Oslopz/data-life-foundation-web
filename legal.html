@@ -1,225 +1,66 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gracias por tu aporte | Fundación Data Life</title>
-  <style>
-    :root {
-      --bg: #f5f7f5;
-      --card: #ffffff;
-      --ink: #16221c;
-      --muted: #4b5d53;
-      --accent: #1b6b4a;
-      --border: #dce5df;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.55;
-      padding: 24px 16px;
-    }
-    .wrap { max-width: 680px; margin: 0 auto; }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 28px;
-      box-shadow: 0 8px 24px rgba(22, 34, 28, 0.06);
-    }
-    h1 { margin: 0 0 12px; font-size: 1.65rem; color: var(--accent); }
-    .summary {
-      background: #eef6f1;
-      border-left: 4px solid var(--accent);
-      padding: 14px 16px;
-      border-radius: 8px;
-      margin: 18px 0;
-    }
-    .notice {
-      font-size: 0.93rem;
-      color: var(--muted);
-      background: #fafbfa;
-      border: 1px solid var(--border);
-      padding: 14px 16px;
-      border-radius: 10px;
-      margin: 18px 0;
-    }
-    .form-box { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--border); }
-    label { display: block; font-weight: 600; margin-bottom: 8px; }
-    .row { display: flex; gap: 10px; flex-wrap: wrap; }
-    input[type="email"],
-    input[type="text"] {
-      flex: 1 1 220px;
-      padding: 11px 13px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 1rem;
-    }
-    button {
-      background: var(--accent);
-      color: #fff;
-      border: 0;
-      padding: 11px 18px;
-      border-radius: 8px;
-      font-size: 1rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .status { margin-top: 10px; font-size: 0.92rem; color: var(--accent); min-height: 1.3em; }
-    .audio-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
-    .audio-row button { background: #2c3e35; font-size: 0.9rem; padding: 8px 14px; }
-    .links { margin-top: 22px; display: flex; gap: 16px; flex-wrap: wrap; font-size: 0.95rem; }
-    a { color: var(--accent); }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Políticas y transparencia | Fundación Data Life</title>
+<style>
+body{margin:0;font-family:system-ui,sans-serif;background:#f5f7f5;color:#16221c;line-height:1.6;padding:24px 16px}
+main{max-width:760px;margin:0 auto;background:#fff;border:1px solid #dce5df;border-radius:14px;padding:28px}
+h1,h2,a{color:#1b6b4a}h2{font-size:1.15rem;margin-top:28px}
+</style>
 </head>
 <body>
-  <main class="wrap">
-    <section class="card">
-      <h1>¡Gracias por apoyar a Fundación Data Life!</h1>
-
-      <p class="summary" id="aporte-resumen">
-        Recibimos tu aporte voluntario de <strong id="valor-cop">valor registrado en pasarela</strong>
-        (Ref. <strong id="ref-wompi">pendiente de confirmación</strong>) con destino a nuestros programas
-        según la política pública de asignación <strong>POL-FIN-001</strong>.
-      </p>
-
-      <div class="notice">
-        <strong>Constancia simple de recepción:</strong> Este comprobante confirma el ingreso de tu aporte
-        a Fundación Data Life (NIT 902127537-1) y no constituye certificado de donación del Régimen
-        Tributario Especial (RTE) ni acredita descuento tributario mientras la calificación ante la DIAN
-        se encuentre en trámite.
-      </div>
-
-      <div class="audio-row">
-        <button type="button" id="play-dog">Escuchar ladrido</button>
-        <button type="button" id="play-cat">Escuchar maullido</button>
-      </div>
-
-      <form class="form-box" id="cierre-form">
-        <label for="correo-cierre">¿Quieres recibir las fotos de cierre de la obra? Deja tu correo aquí abajo (opcional).</label>
-        <div class="row" style="margin-bottom: 10px;">
-          <input type="text" id="nombre-opcional" name="nombre_opcional" maxlength="80" placeholder="Nombre o apodo (opcional)" autocomplete="name" />
-          <input type="email" id="correo-cierre" name="email" placeholder="tu@correo.com" autocomplete="email" />
-        </div>
-        <div class="row">
-          <button type="submit">Enviar correo</button>
-        </div>
-        <div class="status" id="estado-form" role="status" aria-live="polite"></div>
-      </form>
-
-      <div class="links">
-        <a href="./index.html">Volver al inicio</a>
-        <a href="./legal.html">Ver políticas y transparencia</a>
-      </div>
-    </section>
-  </main>
-
-  <script>
-    (function () {
-      const LEDGER_URL = "https://script.google.com/macros/s/AKfycby3N-4hBYiK8a0hFVpOuO1zdLl0FC7TGdtNg2HoIR8HvkDbyOQ8quecIKL8OEbrL2879Q/exec";
-      const params = new URLSearchParams(window.location.search);
-      const txId = params.get("id") || params.get("ref") || "";
-      const amountParam = params.get("amount") || params.get("valor") || "";
-      const modalidadParam = params.get("modalidad") || "default_table";
-      const proyectoParam = params.get("proyecto") || "ALL_TABLE";
-      const idiomaParam = (params.get("lang") || document.documentElement.lang || "es").toLowerCase();
-
-      const refEl = document.getElementById("ref-wompi");
-      const valEl = document.getElementById("valor-cop");
-
-      if (txId) refEl.textContent = txId;
-      if (amountParam) {
-        const numericAmount = Number(String(amountParam).replace(/[^\d.-]/g, ""));
-        valEl.textContent = Number.isFinite(numericAmount) && numericAmount > 0
-          ? new Intl.NumberFormat("es-CO", {
-              style: "currency",
-              currency: "COP",
-              maximumFractionDigits: 0
-            }).format(numericAmount)
-          : amountParam;
-      }
-
-      if (txId && LEDGER_URL) {
-        fetch(`${LEDGER_URL}?action=receipt&id=${encodeURIComponent(txId)}`)
-          .then((r) => (r.ok ? r.json() : null))
-          .then((data) => {
-            if (!data) return;
-            if (data.ref) refEl.textContent = data.ref;
-            if (data.amount_cop) {
-              valEl.textContent = new Intl.NumberFormat("es-CO", {
-                style: "currency",
-                currency: "COP",
-                maximumFractionDigits: 0
-              }).format(Number(data.amount_cop));
-            }
-          })
-          .catch(() => {});
-      }
-
-      const playAudio = (file) => {
-        const audio = new Audio(file);
-        audio.play().catch(() => {});
-      };
-      document.getElementById("play-dog").addEventListener("click", () => playAudio("./ladrido.mp3"));
-      document.getElementById("play-cat").addEventListener("click", () => playAudio("./meow.mp3"));
-
-      const createEventId = () => {
-        if (window.crypto && typeof window.crypto.randomUUID === "function") {
-          return window.crypto.randomUUID();
-        }
-        return "evt-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
-      };
-
-      const form = document.getElementById("cierre-form");
-      const statusEl = document.getElementById("estado-form");
-      form.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const email = document.getElementById("correo-cierre").value.trim().toLowerCase();
-        const nombreOpcional = document.getElementById("nombre-opcional").value.trim();
-        if (!email) return;
-
-        if (!LEDGER_URL) {
-          statusEl.textContent = "Registro listo en interfaz; conecta tu Apps Script para guardar en AVISOS_CIERRE_PRIVADO.";
-          return;
-        }
-
-        const fechaIso = new Date().toISOString();
-        const eventId = createEventId();
-        const payload = {
-          target: "AVISOS_CIERRE_PRIVADO",
-          type: "project_closure_photo_notice",
-          event_id: eventId,
-          fecha_iso: fechaIso,
-          modalidad: modalidadParam,
-          proyecto: proyectoParam,
-          nombre_opcional: nombreOpcional || "",
-          correo: email,
-          email,
-          idioma: idiomaParam,
-          enlace_fotos_cierre: "",
-          estado_aviso: "pendiente",
-          ref_wompi: txId,
-          submitted_at: fechaIso
-        };
-
-        statusEl.textContent = "Guardando...";
-        try {
-          await fetch(LEDGER_URL, {
-            method: "POST",
-            mode: "no-cors",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify(payload)
-          });
-          form.reset();
-          statusEl.textContent = "Listo, guardamos tu correo para avisarte cuando esté el cierre.";
-        } catch {
-          statusEl.textContent = "No se pudo enviar en este momento; intenta de nuevo.";
-        }
-      });
-    })();
-  </script>
+<main>
+<h1 data-en="Policies and transparency">Políticas y transparencia</h1>
+<p><a href="./index.html" data-en="Back to home">Volver al inicio</a></p>
+<section id="privacidad">
+  <h2 data-en="Privacy, Response Timelines &amp;amp; Personal Data Rights (Colombian Law 1581 of 2012)">Privacidad, Tiempos de Respuesta y Derechos del Titular (Ley 1581 de 2012)</h2>
+  <p data-en="Personal data shared through our channels is processed strictly for inquiries, volunteering, partnerships, and report follow-up, applying data minimization and anonymization prior to any public release.">Tratamos los datos recibidos en nuestros canales únicamente para gestión de contacto, voluntariado, alianzas y seguimiento de reportes, aplicando minimización y anonimización antes de cualquier publicación abierta.</p>
+  <p data-en="Under Colombian Law 1581 of 2012, access inquiries are addressed within up to 10 business days (extendable by up to 5 business days with prior notice) and update, rectification, or deletion claims within up to 15 business days (extendable by up to 8 business days with notice).">Conforme a la Ley 1581 de 2012, las consultas se atienden en un máximo de 10 días hábiles (ampliables hasta por 5 días hábiles más con aviso previo) y los reclamos de actualización, rectificación o supresión en un máximo de 15 días hábiles (ampliables hasta por 8 días hábiles más con aviso).</p>
+  <p data-en="As a data subject, you can exercise your rights to Access (Know), Update, Rectify (correct), or Delete (Suppress) your records at any time by writing to the email address below.">Como titular de tus datos personales, puedes ejercer en cualquier momento tus derechos de Conocer, Actualizar, Rectificar (corregir) o Suprimir (eliminar) tu información escribiendo al correo que aparece a continuación.</p>
+  <p data-en="Email to exercise your rights: &lt;a href=&quot;mailto:datalifefoundation@gmail.com&quot;&gt;datalifefoundation@gmail.com&lt;/a&gt;">Correo para ejercer tus derechos: <a href="mailto:datalifefoundation@gmail.com">datalifefoundation@gmail.com</a></p>
+</section>
+<section id="terminos">
+  <h2 data-en="Terms of Use &amp;amp; Prototypes (Demos)">Términos de Uso y Prototipos (Demos)</h2>
+  <p data-en="This portal is provided for informational, educational, and public transparency purposes. Prototypes (Demos) are evolving models and do not constitute binding commercial offers or clinical records.">Este portal es informativo, educativo y de consulta pública. Los prototipos (Demos) son modelos funcionales en evolución y no constituyen ofertas comerciales vinculantes ni historias clínicas.</p>
+  <p data-en="Unauthorized scraping, content tampering, or misuse of Data Life Foundation&#x27;s name or identity without express authorization is prohibited.">Queda prohibido el scraping no autorizado, la alteración de contenidos o el uso del nombre o identidad de Fundación Data Life sin autorización expresa.</p>
+</section>
+<section id="reembolsos">
+  <h2 data-en="Refunds and POL-FIN-001">Reembolsos y POL-FIN-001</h2>
+  <p data-en="General contributions are allocated under TABLA-2026-V1: 35% PRJ-01, 25% PRJ-02, 20% ADO-CTRL, 15% PRJ-03 and 5% PRJ-04.">Los aportes generales se asignan según TABLA-2026-V1: 35% PRJ-01, 25% PRJ-02, 20% ADO-CTRL, 15% PRJ-03 y 5% PRJ-04.</p>
+  <p data-en="The refund policy is being prepared. For questions about a contribution, write to &lt;a href=&quot;mailto:datalifefoundation@gmail.com&quot;&gt;datalifefoundation@gmail.com&lt;/a&gt;.">La política de reembolsos está en preparación. Para consultas sobre un aporte, escribe a <a href="mailto:datalifefoundation@gmail.com">datalifefoundation@gmail.com</a>.</p>
+</section>
+<section id="ajustes-tributarios">
+  <h2 data-en="Fundraising and Special Tax Regime (RTE)">Recaudo y RTE</h2>
+  <p data-en="A contribution receipt is an acknowledgment of receipt from Fundación Data Life (NIT 902127537-1). It is not a donation certificate under Colombia’s Special Tax Regime (RTE) and does not grant a tax deduction while the DIAN qualification is pending.">El comprobante de un aporte es una constancia de recepción de Fundación Data Life (NIT 902127537-1). No constituye certificado de donación del Régimen Tributario Especial (RTE) ni acredita descuento tributario mientras la calificación ante la DIAN se encuentre en trámite.</p>
+</section>
+<section id="transparencia">
+  <h2 data-en="Transparency, Public Books &amp;amp; Traceability">Transparencia, Cuentas Públicas y Trazabilidad</h2>
+  <p data-en="Our books are public. Every indicator is backed by document traceability and verifiable records—without inflated numbers or unsubstantiated promises.">Nuestras cuentas son públicas. Cada indicador se respalda con trazabilidad documental y registros verificables, sin cifras infladas ni promesas sin sustento.</p>
+  <p data-en="Dashboards reflect only validated records as of the last update (showing zero or pending values prior to operational closure) and maintain strict accounting separation between mission funds and circular-economy self-sustaining lines.">Los tableros muestran únicamente datos validados a la fecha de actualización (pudiendo reflejar valores en cero o en preparación antes del cierre operativo) y separan contablemente los recursos misionales de las líneas de autosostenibilidad y economía circular.</p>
+</section>
+<section id="reportes">
+  <h2 data-en="Citizen Reports &amp;amp; Evidence Validation">Reportes Ciudadanos y Validación de Evidencias</h2>
+  <p data-en="Citizen reports feed our territorial diagnosis and analytics once validated with location, date, and verifiable evidence.">Los reportes enviados al Observatorio alimentan nuestro diagnóstico territorial y analítica cuando cuentan con ubicación, fecha y respaldo verificable.</p>
+  <p data-en="Submitting a digital report does not trigger automatic immediate dispatch or replace competent authorities or emergency veterinary services during acute crises.">Un reporte digital no activa atención inmediata automática ni sustituye a las autoridades competentes o clínicas veterinarias de urgencia en emergencias críticas.</p>
+</section>
+<section id="cookies">
+  <h2 data-en="Cookies, Local Storage &amp;amp; Web Analytics">Cookies, Almacenamiento Local y Analítica Web</h2>
+  <p data-en="This site uses browser local storage (localStorage) strictly to remember your preferred language (EN / ES) across visits.">Este sitio utiliza almacenamiento local del navegador (localStorage) únicamente para recordar tu preferencia de idioma (ES / EN) entre visitas.</p>
+  <p data-en="We may use aggregated web analytics and outreach pixels (such as GA4, Meta, or TikTok) solely to measure public reach and optimize awareness campaigns—never to sell, rent, or transfer personal records to third parties.">Podemos emplear herramientas de analítica web agregada y píxeles de difusión (como GA4, Meta o TikTok) exclusivamente para medir el alcance público y optimizar campañas de sensibilización, sin vender, alquilar ni ceder bases de datos a terceros.</p>
+</section>
+</main>
+<script>
+(function () {
+  var saved = "";
+  try { saved = localStorage.getItem("fdl_lang") || ""; } catch (_) {}
+  if ((new URLSearchParams(location.search).get("lang") || saved) !== "en") return;
+  document.documentElement.lang = "en";
+  document.title = "Policies and transparency | Data Life Foundation";
+  document.querySelectorAll("[data-en]").forEach(function (el) { el.innerHTML = el.getAttribute("data-en"); });
+  if (location.hash) { var t = document.querySelector(location.hash); if (t) t.scrollIntoView(); }
+})();
+</script>
 </body>
 </html>
