@@ -184,20 +184,23 @@
 
         statusEl.textContent = tr("Guardando...", "Saving...");
         try {
-          await fetch(LEDGER_URL, {
+          const res = await fetch(LEDGER_URL, {
             method: "POST",
-            mode: "no-cors",
             headers: { "Content-Type": "text/plain;charset=utf-8" },
             body: JSON.stringify({
               target: "AVISOS_CIERRE_PRIVADO",
               type: "project_closure_photo_notice",
               email,
               lang,
+              proyecto: params.get("proyecto") || "ALL_TABLE",
+              allocation_mode: params.get("modalidad") || "default_table",
               name: document.getElementById("nombre-opcional").value.trim(),
               ref_wompi: txId,
               submitted_at: new Date().toISOString()
             })
           });
+          const out = await res.json();
+          if (!out.ok) throw new Error("ledger");
           form.reset();
           statusEl.textContent = tr("Listo, guardamos tu correo para avisarte cuando esté el cierre.", "Done. We sent your email so we can notify you when the project is completed.");
         } catch {
