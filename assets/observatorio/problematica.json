@@ -7,36 +7,44 @@
       "id": "DL-OBS-001",
       "category": "urgencia_clinica",
       "evidence_label_es": "Evidencia Antes / En seguimiento",
+      "evidence_label_en": "Before evidence / Under follow-up",
       "sensitive": true,
       "adoption_eligible": false,
       "zone_label_es": "Barranquilla · Sector reservado",
+      "zone_label_en": "Barranquilla · Restricted area",
       "photos": [
         "./assets/observatorio/animal_en_calle_1.2.jpg",
         "./assets/observatorio/animal_en_calle_1.jpg"
       ],
-      "notes_es": "Registro de calle en seguimiento clínico; no disponible para adopción."
+      "notes_es": "Registro de calle en seguimiento clínico; no disponible para adopción.",
+      "notes_en": "Street record under clinical follow-up; not available for adoption."
     },
     {
       "id": "DL-OBS-002",
       "category": "colonia_calle",
       "evidence_label_es": "Evidencia Antes / En seguimiento",
+      "evidence_label_en": "Before evidence / Under follow-up",
       "sensitive": false,
       "adoption_eligible": false,
       "zone_label_es": "Barranquilla · Sector reservado",
+      "zone_label_en": "Barranquilla · Restricted area",
       "photos": [
         "./assets/observatorio/animal_en_calle_2.jpg",
         "./assets/observatorio/animal_en_calle_2.2.jpg",
         "./assets/observatorio/seguimiento_animal_en_calle.jpg"
       ],
-      "notes_es": "Avistamiento en vía pública; se mantiene en problemática hasta convenio con refugio."
+      "notes_es": "Avistamiento en vía pública; se mantiene en problemática hasta convenio con refugio.",
+      "notes_en": "Sighting on a public road; remains listed as an open issue until a shelter agreement exists."
     },
     {
       "id": "DL-OBS-003",
       "category": "puntos_y_colonias",
       "evidence_label_es": "Evidencia Antes / En seguimiento",
+      "evidence_label_en": "Before evidence / Under follow-up",
       "sensitive": false,
       "adoption_eligible": false,
       "zone_label_es": "Barranquilla · Sector reservado",
+      "zone_label_en": "Barranquilla · Restricted area",
       "photos": [
         "./assets/observatorio/animal_en_calle_3.jpg",
         "./assets/observatorio/animal_en_calle_4.jpg",
@@ -50,7 +58,8 @@
         "./assets/observatorio/animal_en_calle_8.2.jpg",
         "./assets/observatorio/animal_en_calle_9.jpg"
       ],
-      "notes_es": "Mapeo de calle y puntos de alimentación sin custodia garantizada."
+      "notes_es": "Mapeo de calle y puntos de alimentación sin custodia garantizada.",
+      "notes_en": "Street mapping and feeding points without guaranteed custody."
     }
   ]
 }
