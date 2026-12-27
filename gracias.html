@@ -80,7 +80,7 @@
       <h1>¡Gracias por apoyar a Fundación Data Life!</h1>
 
       <p class="summary" id="aporte-resumen">
-        Recibimos tu aporte voluntario de <strong id="valor-cop">valor registrado en pasarela</strong>
+        <span id="intro-aporte">Tu aporte está en confirmación:</span> <strong id="valor-cop">valor registrado en pasarela</strong>
         (Ref. <strong id="ref-wompi">pendiente de confirmación</strong>) con destino a nuestros programas
         según la política pública de asignación <strong>POL-FIN-001</strong>.
       </p>
@@ -115,30 +115,48 @@
 
   <script>
     (function () {
+      // Mismo idioma que el inicio (o ?lang=en / ?lang=es).
+      let saved = "";
+      try { saved = localStorage.getItem("fdl_lang") || ""; } catch (_) {}
+      const lang = new URLSearchParams(window.location.search).get("lang") || saved || "es";
+      const en = lang === "en";
+      const tr = (es, eng) => (en ? eng : es);
+      if (en) {
+        const q = (sel) => document.querySelector(sel);
+        document.documentElement.lang = "en";
+        document.title = "Thank you for your contribution | Data Life Foundation";
+        q("h1").textContent = "Thank you for supporting Data Life Foundation!";
+        q("#aporte-resumen").innerHTML = '<span id="intro-aporte">Your contribution is being confirmed:</span> <strong id="valor-cop">amount recorded by the payment gateway</strong> (Ref. <strong id="ref-wompi">pending confirmation</strong>) for our programs under public allocation policy <strong>POL-FIN-001</strong>.';
+        q(".notice").innerHTML = "<strong>Simple acknowledgment of receipt:</strong> This receipt confirms that your contribution was received by Fundación Data Life (NIT 902127537-1). It is not a donation certificate under Colombia’s Special Tax Regime (RTE) and does not grant a tax deduction while the DIAN qualification is pending.";
+        q("#play-dog").textContent = "Hear a bark";
+        q("#play-cat").textContent = "Hear a meow";
+        q('label[for="correo-cierre"]').textContent = "Would you like to receive the project completion photos? Leave your email below (optional).";
+        q("#correo-cierre").placeholder = "you@email.com";
+        q('#cierre-form button').textContent = "Send email";
+        q('.links a[href="./index.html"]').textContent = "Back to home";
+        q('.links a[href="./legal.html"]').textContent = "Policies and transparency";
+      }
       const LEDGER_URL = "https://script.google.com/macros/s/AKfycby3N-4hBYiK8a0hFVpOuO1zdLl0FC7TGdtNg2HoIR8HvkDbyOQ8quecIKL8OEbrL2879Q/exec";
       const params = new URLSearchParams(window.location.search);
       const txId = params.get("id") || params.get("ref") || "";
-      const amountParam = params.get("amount") || params.get("valor") || "";
-
       const refEl = document.getElementById("ref-wompi");
       const valEl = document.getElementById("valor-cop");
 
       if (txId) refEl.textContent = txId;
-      if (amountParam) valEl.textContent = amountParam;
 
       if (txId && LEDGER_URL) {
         fetch(`${LEDGER_URL}?action=receipt&id=${encodeURIComponent(txId)}`)
           .then((r) => (r.ok ? r.json() : null))
           .then((data) => {
-            if (!data) return;
-            if (data.ref) refEl.textContent = data.ref;
-            if (data.amount_cop) {
-              valEl.textContent = new Intl.NumberFormat("es-CO", {
-                style: "currency",
-                currency: "COP",
-                maximumFractionDigits: 0
-              }).format(Number(data.amount_cop));
-            }
+            const rc = data && data.receipt;
+            if (!rc || rc.monto_cop === undefined) return;
+            refEl.textContent = rc.tx_id;
+            const estado = String(rc.estado || "").toLowerCase();
+            const aprobado = ["aprobado", "approved", "conciliado", ""].includes(estado);
+            valEl.textContent = aprobado
+              ? new Intl.NumberFormat("es-CO", { style: "currency", currency: "COP", maximumFractionDigits: 0 }).format(Number(rc.monto_cop))
+              : tr("(pago no aprobado: ", "(payment not approved: ") + estado + ")";
+            if (aprobado) document.getElementById("intro-aporte").textContent = tr("Recibimos tu aporte voluntario de", "We received your voluntary contribution of");
           })
           .catch(() => {});
       }
@@ -158,11 +176,11 @@
         if (!email) return;
 
         if (!LEDGER_URL) {
-          statusEl.textContent = "Registro listo en interfaz; conecta tu Apps Script para guardar en AVISOS_CIERRE_PRIVADO.";
+          statusEl.textContent = tr("Registro listo en interfaz; conecta tu Apps Script para guardar en AVISOS_CIERRE_PRIVADO.", "The form is not connected yet.");
           return;
         }
 
-        statusEl.textContent = "Guardando...";
+        statusEl.textContent = tr("Guardando...", "Saving...");
         try {
           await fetch(LEDGER_URL, {
             method: "POST",
@@ -172,14 +190,15 @@
               target: "AVISOS_CIERRE_PRIVADO",
               type: "project_closure_photo_notice",
               email,
+              lang,
               ref_wompi: txId,
               submitted_at: new Date().toISOString()
             })
           });
           form.reset();
-          statusEl.textContent = "Listo, guardamos tu correo para avisarte cuando esté el cierre.";
+          statusEl.textContent = tr("Listo, guardamos tu correo para avisarte cuando esté el cierre.", "Done. We sent your email so we can notify you when the project is completed.");
         } catch {
-          statusEl.textContent = "No se pudo enviar en este momento; intenta de nuevo.";
+          statusEl.textContent = tr("No se pudo enviar en este momento; intenta de nuevo.", "It could not be sent right now; please try again.");
         }
       });
     })();
