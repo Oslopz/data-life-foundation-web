@@ -1569,7 +1569,7 @@
     <section class="hero" id="quienes-somos">
       <div class="container">
         <div class="card-panel">
-          <div class="station-qr-banner" role="region" aria-label="QR Stations & Alerts">
+          <div style="display:none" class="station-qr-banner" role="region" aria-label="QR Stations & Alerts">
             <div class="station-qr-label" data-i18n="qr_banner_label">
               QR Estaciones y Alertas: respeto por la vida, paz, balance y vigilancia (rondas 1–2x/semana). Si vas a dejar un animal, regístralo en el QR para buscarle hogar con refugios aliados.
             </div>
@@ -1810,7 +1810,7 @@
               <h3>Problemática y Evidencia de Campo (Observatorio)</h3>
               <p>Registros de calle con etiqueta <strong>Evidencia Antes / En seguimiento</strong>. No implican custodia ni disponibilidad de adopción; las urgencias clínicas llevan velo sensible por defecto.</p>
             </div>
-            <div id="obs-records-grid" class="projects-grid"></div>
+            <details><summary class="btn btn-secondary btn-sm">Ver registros de campo ▾</summary><div id="obs-records-grid" class="projects-grid" style="align-items:start;margin-top:12px"></div></details>
           </div>
         </div>
       </div>
@@ -1875,11 +1875,11 @@
                   <option value="PRJ-02">Comedores Comunitarios (PRJ-02)</option>
                   <option value="ADO-CTRL">Adopciones y Control Poblacional (ADO-CTRL)</option>
                   <option value="PRJ-03">Alimento Circular (PRJ-03)</option>
-                  <option value="PRJ-04">Ecosistema Digital y QR (PRJ-04)</option>
+                  <option value="PRJ-04">Ecosistema Digital (PRJ-04)</option>
                   <option value="URG-VET-2027">Emergencias Veterinarias (URG-VET-2027)</option>
 
                 </select>
-                <input type="number" class="split-pct-input" min="0" max="100" step="1" value="60" aria-label="Porcentaje 1" />
+                <input type="number" class="split-pct-input" min="0" max="100" step="1" value="34" aria-label="Porcentaje 1" />
               </div>
               <div class="split-row">
                 <select class="split-project-select" aria-label="Proyecto 2">
@@ -1887,11 +1887,11 @@
                   <option value="PRJ-02">Comedores Comunitarios (PRJ-02)</option>
                   <option value="ADO-CTRL">Adopciones y Control Poblacional (ADO-CTRL)</option>
                   <option value="PRJ-03">Alimento Circular (PRJ-03)</option>
-                  <option value="PRJ-04">Ecosistema Digital y QR (PRJ-04)</option>
+                  <option value="PRJ-04">Ecosistema Digital (PRJ-04)</option>
                   <option value="URG-VET-2027">Emergencias Veterinarias (URG-VET-2027)</option>
 
                 </select>
-                <input type="number" class="split-pct-input" min="0" max="100" step="1" value="30" aria-label="Porcentaje 2" />
+                <input type="number" class="split-pct-input" min="0" max="100" step="1" value="33" aria-label="Porcentaje 2" />
               </div>
               <div class="split-row">
                 <select class="split-project-select" aria-label="Proyecto 3">
@@ -1899,17 +1899,16 @@
                   <option value="PRJ-02">Comedores Comunitarios (PRJ-02)</option>
                   <option value="ADO-CTRL">Adopciones y Control Poblacional (ADO-CTRL)</option>
                   <option value="PRJ-03">Alimento Circular (PRJ-03)</option>
-                  <option value="PRJ-04">Ecosistema Digital y QR (PRJ-04)</option>
+                  <option value="PRJ-04">Ecosistema Digital (PRJ-04)</option>
                   <option value="URG-VET-2027">Emergencias Veterinarias (URG-VET-2027)</option>
 
                 </select>
-                <input type="number" class="split-pct-input" min="0" max="100" step="1" value="10" aria-label="Porcentaje 3" />
+                <input type="number" class="split-pct-input" min="0" max="100" step="1" value="33" aria-label="Porcentaje 3" />
               </div>
             </div>
             <div class="actions-row" style="margin-top: 0;">
-              <button type="button" class="btn btn-secondary btn-sm" id="btn-split-fill-100">Completar resto a 100%</button>
               <span id="split-total-label" style="font-weight: 700; font-size: 0.9rem;">Total: 100%</span>
-              <a class="btn btn-primary btn-sm" id="btn-split-checkout" href="#distribucion-fondos" target="_blank" rel="noopener">Solicitar guía por WhatsApp</a>
+              <a class="btn btn-primary btn-sm" id="btn-split-checkout" href="#distribucion-fondos" target="_blank" rel="noopener">Donar</a>
             </div>
             <div class="split-error-banner" id="split-error-banner" hidden>
               La suma supera el 100%. Ajusta los porcentajes para continuar.
@@ -1954,7 +1953,7 @@
               </div>
               <div class="dash-kpi-card">
                 <div class="dash-kpi-val" id="kpi-prj-04">$ 0</div>
-                <div class="dash-kpi-label" data-i18n="live_p4_label">5.ª · PRJ-04 Estaciones QR y Base</div>
+                <div class="dash-kpi-label" data-i18n="live_p4_label">5.ª · PRJ-04 Base Humana y Ecosistema</div>
                 <div class="dash-kpi-sub" data-i18n="live_p4_sub">Cascada TABLA-2026-V1: 5% · Directo 100% si se elige</div>
               </div>
             </div>
@@ -2019,7 +2018,6 @@
                 <h4 data-i18n="alloc_4_title">PRJ-04 · Human Base, Education &amp; Ecosystem</h4>
                 <p data-i18n="alloc_4_desc">Veterinary specialists, caregivers and operational team, educational plans in vulnerable communities, and digital traceability.</p>
               </article>
-
               <article class="allocation-card">
                 <div class="allocation-top">
                   <div class="allocation-pct">5%</div>
@@ -2028,6 +2026,8 @@
                 <h4 data-i18n="alloc_5_title">PRJ-01 · The Park is my Home / QR Stations</h4>
                 <p data-i18n="alloc_5_desc">Subject to district permits, agreements with CAI/shelters, and QR culture; outside open operation.</p>
               </article>
+
+              
             </div>
 
             <div class="donation-box">
@@ -2075,7 +2075,7 @@
                       <option value="PRJ-02" data-i18n="opt_dir_prj02">2nd · PRJ-02 Comedores Comunitarios (25% table)</option>
                       <option value="ADO-CTRL" data-i18n="opt_dir_ado">3rd · ADO-CTRL Adopciones y Control Poblacional (20% table)</option>
                       <option value="PRJ-03" data-i18n="opt_dir_prj03">4th · PRJ-03 Alimento Circular (15% table)</option>
-                      <option value="PRJ-04" data-i18n="opt_dir_prj04">5th · PRJ-04 Ecosistema Digital y QR (5% table)</option>
+                      <option value="PRJ-04" data-i18n="opt_dir_prj04">5th · PRJ-04 Ecosistema Digital (5% table)</option>
                       <option value="URG-VET-2027" data-i18n="opt_dir_vet">Veterinary Emergency Center for All (URG-VET-2027)</option>
                       <option value="PUB-DIFUSION" data-i18n="opt_dir_pub">Difusión / Pauta verificada (PUB-DIFUSION)</option>
 
@@ -2721,7 +2721,7 @@
     }
 
     function applyLedgerData(data) {
-  if (!data || typeof data !== "object") return;
+  if (!data || typeof data !== "object" || data.ok === false) throw new Error("ledger");
 
   const byProj =
     data.by_project_cop ||
@@ -2863,7 +2863,7 @@
         live_other_sub: "TABLA-2026-V1 cascade: 20% · 100% if directed",
         live_p3_label: "4th · PRJ-03 Circular Economy",
         live_p3_sub: "TABLA-2026-V1 cascade: 15% · 100% if directed",
-        live_p4_label: "5th · PRJ-04 QR Stations & Base",
+        live_p4_label: "5th · PRJ-04 Human Base & Ecosystem",
         live_p4_sub: "TABLA-2026-V1 cascade: 5% · 100% if directed",
 
         ledger_no_tx_suffix: "No reconciled transactions yet",
@@ -3135,7 +3135,7 @@
         live_other_sub: "Cascada TABLA-2026-V1: 20% · Directo 100% si se elige",
         live_p3_label: "4.ª · PRJ-03 Economía Circular",
         live_p3_sub: "Cascada TABLA-2026-V1: 15% · Directo 100% si se elige",
-        live_p4_label: "5.ª · PRJ-04 Estaciones QR y Base",
+        live_p4_label: "5.ª · PRJ-04 Base Humana y Ecosistema",
         live_p4_sub: "Cascada TABLA-2026-V1: 5% · Directo 100% si se elige",
         ledger_no_tx_suffix: "Sin movimientos conciliados",
         btn_refresh_ledger: "🔄 Actualizar saldo ahora",
@@ -4023,6 +4023,7 @@
         const okAnio = anio === "Todos" || p.anio === anio;
         return okCat && okEst && okUbi && okAnio;
       });
+      filtrados.sort((a, b) => (a.id === 1) - (b.id === 1));
 
       if (!filtrados.length) {
         listaEl.innerHTML = `<div class="empty-state">${t("empty_projects")}</div>`;
@@ -4037,7 +4038,7 @@
           const category = pickField(p, "categoria");
           const date = pickField(p, "fecha");
           return `
-          <article class="project-card">
+          <article class="project-card" style="${p.id === 1 ? "opacity:0.7;filter:grayscale(0.6)" : ""}">
             <img src="${p.foto}" alt="${title}" />
             <div class="project-content">
               ${prelacion ? `<span class="project-prelation-pill">${prelacion}</span>` : ""}
@@ -4165,7 +4166,7 @@
       const estado = params.get("estado");
       const donacion = params.get("donacion");
       const txRef = params.get("id") || params.get("ref") || "";
-      const txAmount = params.get("amount") || params.get("valor") || "";
+      const txAmount = ""; // el monto de la URL no es verificable
       if (estado === "gracias" || donacion === "paypal" || txRef) {
         openThankYouModal(true, btnOpenThankYou || null);
         if (tyContextEl && (txRef || txAmount)) {
@@ -4279,7 +4280,7 @@
       const projSelects = Array.from(box.querySelectorAll(".split-project-select"));
       const totalLabel = document.getElementById("split-total-label");
       const errBanner = document.getElementById("split-error-banner");
-      const fillBtn = document.getElementById("btn-split-fill-100");
+
       const checkoutBtn = document.getElementById("btn-split-checkout");
 
       function updateSplitState() {
@@ -4302,17 +4303,18 @@
         }
       }
 
-      if (fillBtn) {
-        fillBtn.addEventListener("click", () => {
-          const vals = pctInputs.map((inp) => Math.max(0, Math.round(Number(inp.value) || 0)));
-          const sumFirstTwo = vals[0] + vals[1];
-          const rem = Math.max(0, 100 - sumFirstTwo);
-          if (pctInputs[2]) pctInputs[2].value = String(rem);
-          updateSplitState();
+      // Las casillas que no se han editado se reparten lo que falta para 100%.
+      let edited = [];
+      pctInputs.forEach((inp, i) => inp.addEventListener("input", () => {
+        edited = edited.filter((j) => j !== i).concat(i).slice(-(pctInputs.length - 1));
+        const used = edited.reduce((t, j) => t + Math.max(0, Math.round(Number(pctInputs[j].value) || 0)), 0);
+        const free = pctInputs.map((_, j) => j).filter((j) => !edited.includes(j));
+        const rest = Math.max(0, 100 - used);
+        free.forEach((j, k) => {
+          pctInputs[j].value = String(Math.floor(rest / free.length) + (k < rest % free.length ? 1 : 0));
         });
-      }
-
-      pctInputs.forEach((inp) => inp.addEventListener("input", updateSplitState));
+        updateSplitState();
+      }));
       projSelects.forEach((sel) => sel.addEventListener("change", updateSplitState));
       updateSplitState();
     })();
