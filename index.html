@@ -1624,6 +1624,7 @@
           </div>
 
           <div class="actions-row">
+            <a class="btn btn-primary" href="https://checkout.wompi.co/l/VPOS_9M48Jb" target="_blank" rel="noopener" data-i18n="btn_donate_default">💚 Aportar</a>
             <a class="btn btn-primary" href="#proyectos" data-i18n="btn_projects">View Projects</a>
             <a class="btn btn-secondary" href="#transparencia" data-i18n="btn_transp">View Transparency</a>
             <a class="btn btn-secondary" href="#inteligencia-animal" data-i18n="btn_cia">Animal Intelligence Center</a>
@@ -2499,10 +2500,6 @@
         </p>
       </div>
       <button type="button" class="close-icon-btn" id="btn-close-adoption-dialog" aria-label="Cerrar">✕</button>
-    </div>
-
-    <div class="privacy-micro-note" data-i18n="ado_dlg_note">
-      Protocolo: (1) Visita 1 sin saco para acordar términos y digitalización; (2) Visita 2 con apoyo de alimento ligado a acta/egreso; (3) Derivaciones sujetas a cupo y triaje previo.
     </div>
 
     <form id="fdl-adoption-form" class="dialog-grid">
@@ -4326,7 +4323,7 @@
 
     })();
 
-    // CAMBIO: Validación y autocompletado del reparto multiproyecto (3 casillas <= 100%)
+        // CAMBIO: Reparto multiproyecto envía selección al Sheet y dirige directo a Wompi (no WhatsApp)
     (function initMultiProjectSplit() {
       const box = document.getElementById("aporte-multiproyecto");
       if (!box) return;
@@ -4334,27 +4331,58 @@
       const projSelects = Array.from(box.querySelectorAll(".split-project-select"));
       const totalLabel = document.getElementById("split-total-label");
       const errBanner = document.getElementById("split-error-banner");
-
       const checkoutBtn = document.getElementById("btn-split-checkout");
 
-      function updateSplitState() {
+      function getCurrentSplit() {
         const values = pctInputs.map((inp) => Math.max(0, Math.round(Number(inp.value) || 0)));
         const sum = values.reduce((a, b) => a + b, 0);
+        const allocations = projSelects
+          .map((sel, i) => ({ project_code: sel.value, pct: values[i] }))
+          .filter((row) => row.pct > 0);
+        return { values, sum, allocations };
+      }
+
+      function updateSplitState() {
+        const { sum } = getCurrentSplit();
         if (totalLabel) totalLabel.textContent = `Total: ${sum}%`;
         const isOver = sum > 100;
         if (errBanner) errBanner.hidden = !isOver;
         if (checkoutBtn) {
           checkoutBtn.style.pointerEvents = isOver ? "none" : "auto";
           checkoutBtn.style.opacity = isOver ? "0.5" : "1";
-          if (!isOver) {
-            const summary = projSelects
-              .map((sel, i) => (values[i] > 0 ? `${sel.value}: ${values[i]}%` : ""))
-              .filter(Boolean)
-              .join(" | ");
-            const msg = `Hola Fundación Data Life, solicito cotización/guía para aporte multiproyecto (${summary || "TABLA-2026-V1"}). Sin cobro automático en web`;
-            checkoutBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
-          }
+          checkoutBtn.href = WOMPI_LINKS.DEFAULT_TABLE;
         }
+      }
+
+      if (checkoutBtn) {
+        checkoutBtn.addEventListener("click", () => {
+          const { sum, allocations } = getCurrentSplit();
+          if (sum > 100) return;
+
+          if (CLOSURE_NOTIFY_ENDPOINT) {
+            const payload = {
+              type: "multiproject_split_selection",
+              event_id: generateEventUuid(),
+              allocation_mode: "custom_split",
+              total_pct: sum,
+              allocations: allocations,
+              summary: allocations.map((a) => `${a.project_code}: ${a.pct}%`).join(" | "),
+              lang: currentLang,
+              submitted_at: new Date().toISOString()
+            };
+            try {
+              fetch(CLOSURE_NOTIFY_ENDPOINT, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify(payload),
+                keepalive: true
+              }).catch(() => {});
+            } catch (_) {}
+          }
+
+          if (postDonateBar) postDonateBar.hidden = false;
+        });
       }
 
       // Las casillas que no se han editado se reparten lo que falta para 100%.
