@@ -1556,6 +1556,9 @@
     .cookie-bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;max-width:720px;margin:auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 16px;box-shadow:0 8px 24px rgba(15,23,42,.18);font-size:.88rem}
     .cookie-bar[hidden]{display:none}
     @media (max-width:560px){.bank-box{grid-template-columns:1fr}}
+      .bank-code{display:flex;flex-direction:column;gap:6px;border-top:1px dashed var(--primary);padding-top:10px}
+    .bank-code select,.bank-code input{width:100%;padding:9px;border:1px solid var(--border);border-radius:8px;font:inherit;background:var(--surface);color:var(--text)}
+    #codigo-mensaje:empty{display:none}
   </style>
 </head>
 <body>
@@ -2076,7 +2079,22 @@
                 <span class="bank-label" data-en="Key">Llave</span>
                 <strong class="bank-number" id="llave-breb">0094123119</strong>
                 <button type="button" class="btn btn-primary btn-sm" id="copiar-llave" data-en="Copy key">Copiar llave</button>
-                <p class="bank-note" data-en="Before confirming, check that the recipient is &lt;strong&gt;Fundación Data Life&lt;/strong&gt;. Email your receipt to datalifefoundation@gmail.com so it can be recorded, and name the project or split if you chose one.">Antes de confirmar, verifica que el titular sea <strong>Fundación Data Life</strong>. Envía tu comprobante a datalifefoundation@gmail.com para registrarlo, e indica el proyecto o reparto si elegiste uno.</p>
+                <div class="bank-code">
+                  <strong data-en="Optional: choose where your money goes">Opcional: elige a dónde va tu dinero</strong>
+                  <select id="codigo-proyecto" aria-label="Proyecto">
+                    <option value="" data-en="General fund (no code)">Fondo general (sin código)</option>
+                    <option value="PRJ-02" data-digit="2" data-en="Relief &amp; Veterinary Emergencies">Alivio y Urgencias Veterinarias</option>
+                    <option value="ADO-CTRL" data-digit="5" data-en="Adoptions &amp; Population Control">Adopciones y Control Poblacional</option>
+                    <option value="PRJ-03" data-digit="3" data-en="Pet Food Factory">Fábrica de Alimento</option>
+                    <option value="PRJ-04" data-digit="4" data-en="Human Base, Education &amp; Ecosystem">Base Humana, Educación y Ecosistema</option>
+                    <option value="PRJ-01" data-digit="1" data-en="QR Stations (pending permits)">Estaciones QR (en permisos)</option>
+                    <option value="URG-VET-2027" data-digit="7" data-en="Veterinary Emergency Center">Emergencias Veterinarias</option>
+                    <option value="PUB-DIFUSION" data-digit="8" data-en="Outreach">Difusión</option>
+                  </select>
+                  <input id="codigo-monto" type="number" inputmode="numeric" min="1000" step="1000" placeholder="Valor en pesos, ej. 20000" aria-label="Valor en pesos" />
+                  <p id="codigo-mensaje" role="status" aria-live="polite"></p>
+                </div>
+                <p class="bank-note" data-en="Before confirming, check that the recipient is &lt;strong&gt;Fundación Data Life&lt;/strong&gt;. If you like, email your receipt to datalifefoundation@gmail.com (not required). Without a code, your contribution goes to the general allocation.">Antes de confirmar, verifica que el titular sea <strong>Fundación Data Life</strong>. Si quieres, envía tu comprobante a datalifefoundation@gmail.com (no es obligatorio). Sin código, tu aporte va a la distribución general.</p>
               </div>
             </div>
 
@@ -4483,34 +4501,56 @@
       if (navigator.clipboard) navigator.clipboard.writeText("0094123119").then(done, select); else select();
     });
 
-    // Con Wompi oculto: recordar la elección del donante y ponerla en el correo del comprobante.
+    // Con Wompi oculto: el último dígito del valor identifica el proyecto, sin pedir datos.
+    const codeSelect = document.getElementById("codigo-proyecto");
+    const codeAmount = document.getElementById("codigo-monto");
+    const codeMessage = document.getElementById("codigo-mensaje");
+    const showCode = () => {
+      const en = lang() === "en";
+      codeAmount.placeholder = en ? "Amount in COP, e.g. 20000" : "Valor en pesos, ej. 20000";
+      const option = codeSelect.options[codeSelect.selectedIndex];
+      const value = Math.floor(Number(codeAmount.value) || 0);
+      if (!option.value) { codeMessage.textContent = ""; return; }
+      if (value < 1000) {
+        codeMessage.textContent = en ? "Type the amount to get your code." : "Escribe el valor para ver tu código.";
+        return;
+      }
+      const exact = Math.floor(value / 10) * 10 + Number(option.dataset.digit);
+      const money = "$" + exact.toLocaleString("es-CO");
+      codeMessage.innerHTML = "";
+      const strong = document.createElement("strong");
+      strong.textContent = (en ? "Transfer exactly " : "Transfiere exactamente ") + money;
+      codeMessage.append(strong, (en ? " so we can identify that all your money goes to " : " para identificar que todo tu dinero va a ") + option.textContent + ".");
+    };
+    codeSelect.addEventListener("change", () => {
+      showCode();
+      if (codeSelect.value) count("preferencia_proyecto", { proyecto: codeSelect.value }, codeSelect.value);
+    });
+    codeAmount.addEventListener("input", showCode);
+    document.getElementById("btn-lang") && document.getElementById("btn-lang").addEventListener("click", () => setTimeout(showCode, 0));
+    new MutationObserver(showCode).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    showCode();
+
+    // El botón "Dirigir 100%" deja el proyecto ya elegido. El reparto no admite código.
     document.addEventListener("click", (e) => {
       const el = e.target.closest("#btn-donate-directed, #btn-split-checkout");
       if (!el || el.getAttribute("href") !== "#transferencia-directa") return;
-      let choice = "";
       if (el.id === "btn-donate-directed") {
-        const select = document.getElementById("select-directed-project");
-        choice = select.options[select.selectedIndex].text + " · 100%";
-        count("preferencia_proyecto", { proyecto: select.value }, select.value);
-      } else {
-        const pcts = [...document.querySelectorAll(".split-pct-input")];
-        choice = [...document.querySelectorAll(".split-project-select")]
-          .map((sel, i) => (Number(pcts[i].value) > 0 ? sel.value + ": " + Number(pcts[i].value) + "%" : ""))
-          .filter(Boolean).join(" | ");
+        codeSelect.value = document.getElementById("select-directed-project").value;
+        codeSelect.dispatchEvent(new Event("change"));
+        return;
       }
       const en = lang() === "en";
-      let line = document.getElementById("eleccion-donante");
-      if (!line) {
-        line = document.createElement("p");
-        line.id = "eleccion-donante";
-        line.setAttribute("role", "status");
-        document.querySelector(".bank-key").appendChild(line);
-      }
+      const pcts = [...document.querySelectorAll(".split-pct-input")];
+      const choice = [...document.querySelectorAll(".split-project-select")]
+        .map((sel, i) => (Number(pcts[i].value) > 0 ? sel.value + ": " + Number(pcts[i].value) + "%" : ""))
+        .filter(Boolean).join(" | ");
+      codeSelect.value = "";
+      codeMessage.textContent = (en ? "Your split: " : "Tu reparto: ") + choice + ". ";
       const link = document.createElement("a");
-      link.href = "mailto:datalifefoundation@gmail.com?subject=" + encodeURIComponent((en ? "Contribution receipt - " : "Comprobante de aporte - ") + choice);
-      link.textContent = en ? "Email my receipt with this choice" : "Enviar mi comprobante con esta elección";
-      line.textContent = (en ? "Your choice: " : "Tu elección: ") + choice + ". ";
-      line.appendChild(link);
+      link.href = "mailto:datalifefoundation@gmail.com?subject=" + encodeURIComponent((en ? "Split contribution - " : "Reparto de aporte - ") + choice);
+      link.textContent = en ? "To apply it, email your receipt (optional)" : "Para aplicarlo, envía tu comprobante (opcional)";
+      codeMessage.appendChild(link);
     });
 
     // El aviso de cookies se carga después del cambio de idioma inicial: se traduce aquí.
