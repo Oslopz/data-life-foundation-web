@@ -4462,11 +4462,11 @@
     const lang = () => document.documentElement.lang || "es";
 
     // Conteo anónimo en tu hoja (ANALITICA_ANONIMA): sin cookies ni identificadores.
-    const count = (name, meta) => {
+    const count = (name, meta, project) => {
       if (location.protocol !== "https:") return;
       fetch(LEDGER, { method: "POST", mode: "no-cors", keepalive: true,
         headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ type: "analytics", event_name: name, lang: lang(), origin: "web", meta: meta || {} }) }).catch(() => {});
+        body: JSON.stringify({ type: "analytics", event_name: name, proyecto: project || "", lang: lang(), origin: "web", meta: meta || {} }) }).catch(() => {});
     };
     count("visita");
     document.addEventListener("click", (e) => {
@@ -4481,6 +4481,36 @@
       const done = () => { copy.textContent = lang() === "en" ? "Key copied ✓" : "Llave copiada ✓"; };
       const select = () => getSelection().selectAllChildren(document.getElementById("llave-breb"));
       if (navigator.clipboard) navigator.clipboard.writeText("0094123119").then(done, select); else select();
+    });
+
+    // Con Wompi oculto: recordar la elección del donante y ponerla en el correo del comprobante.
+    document.addEventListener("click", (e) => {
+      const el = e.target.closest("#btn-donate-directed, #btn-split-checkout");
+      if (!el || el.getAttribute("href") !== "#transferencia-directa") return;
+      let choice = "";
+      if (el.id === "btn-donate-directed") {
+        const select = document.getElementById("select-directed-project");
+        choice = select.options[select.selectedIndex].text + " · 100%";
+        count("preferencia_proyecto", { proyecto: select.value }, select.value);
+      } else {
+        const pcts = [...document.querySelectorAll(".split-pct-input")];
+        choice = [...document.querySelectorAll(".split-project-select")]
+          .map((sel, i) => (Number(pcts[i].value) > 0 ? sel.value + ": " + Number(pcts[i].value) + "%" : ""))
+          .filter(Boolean).join(" | ");
+      }
+      const en = lang() === "en";
+      let line = document.getElementById("eleccion-donante");
+      if (!line) {
+        line = document.createElement("p");
+        line.id = "eleccion-donante";
+        line.setAttribute("role", "status");
+        document.querySelector(".bank-key").appendChild(line);
+      }
+      const link = document.createElement("a");
+      link.href = "mailto:datalifefoundation@gmail.com?subject=" + encodeURIComponent((en ? "Contribution receipt - " : "Comprobante de aporte - ") + choice);
+      link.textContent = en ? "Email my receipt with this choice" : "Enviar mi comprobante con esta elección";
+      line.textContent = (en ? "Your choice: " : "Tu elección: ") + choice + ". ";
+      line.appendChild(link);
     });
 
     // El aviso de cookies se carga después del cambio de idioma inicial: se traduce aquí.
