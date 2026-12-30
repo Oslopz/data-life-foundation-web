@@ -1636,7 +1636,7 @@
           </div>
 
           <div class="actions-row">
-            <a class="btn btn-primary" href="https://checkout.wompi.co/l/VPOS_9M48Jb" target="_blank" rel="noopener" data-i18n="btn_donate_default">💚 Aportar</a>
+            <a class="btn btn-primary" href="#transferencia-directa" data-i18n="btn_donate_default">💚 Aportar</a>
             <a class="btn btn-primary" href="#proyectos" data-i18n="btn_projects">View Projects</a>
             <a class="btn btn-secondary" href="#transparencia" data-i18n="btn_transp">View Transparency</a>
             <a class="btn btn-secondary" href="#inteligencia-animal" data-i18n="btn_cia">Animal Intelligence Center</a>
@@ -2053,7 +2053,7 @@
                   </p>
                 </div>
                 <div class="actions-row">
-                  <a class="btn btn-primary" id="btn-donate-default" href="https://checkout.wompi.co/l/VPOS_9M48Jb" target="_blank" rel="noopener" data-i18n="btn_donate_default">
+                  <a class="btn btn-primary" id="btn-donate-default" href="#transferencia-directa" data-i18n="btn_donate_default">
                     💚 Aportar
                   </a>
                   <a class="btn btn-secondary" id="btn-donate-paypal" href="https://www.paypal.com/ncp/payment/E346KPP6QNJJQ" target="_blank" rel="noopener">
@@ -2076,7 +2076,7 @@
                 <span class="bank-label" data-en="Key">Llave</span>
                 <strong class="bank-number" id="llave-breb">0094123119</strong>
                 <button type="button" class="btn btn-primary btn-sm" id="copiar-llave" data-en="Copy key">Copiar llave</button>
-                <p class="bank-note" data-en="Before confirming, check that the recipient is &lt;strong&gt;Fundación Data Life&lt;/strong&gt;. Email your receipt to datalifefoundation@gmail.com so it can be recorded.">Antes de confirmar, verifica que el titular sea <strong>Fundación Data Life</strong>. Envía tu comprobante a datalifefoundation@gmail.com para registrarlo.</p>
+                <p class="bank-note" data-en="Before confirming, check that the recipient is &lt;strong&gt;Fundación Data Life&lt;/strong&gt;. Email your receipt to datalifefoundation@gmail.com so it can be recorded, and name the project or split if you chose one.">Antes de confirmar, verifica que el titular sea <strong>Fundación Data Life</strong>. Envía tu comprobante a datalifefoundation@gmail.com para registrarlo, e indica el proyecto o reparto si elegiste uno.</p>
               </div>
             </div>
 
@@ -2119,7 +2119,7 @@
                     Scan from your phone or use the button above. Switching projects updates this QR automatically.
                   </p>
                   <div class="actions-row">
-                    <a class="btn btn-secondary btn-sm" id="fdl-qr-direct-link" href="https://checkout.wompi.co/l/VPOS_9M48Jb" target="_blank" rel="noopener" data-i18n="qr_open_link">
+                    <a class="btn btn-secondary btn-sm" id="fdl-qr-direct-link" href="#transferencia-directa" data-i18n="qr_open_link">
                       Open Wompi link ↗
                     </a>
                   </div>
@@ -2127,7 +2127,7 @@
                 <div class="qr-compact-visual">
                   <img
                     id="fdl-qr-img"
-                    src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=6&data=https%3A%2F%2Fcheckout.wompi.co%2Fl%2FVPOS_9M48Jb"
+                    src="data:,"
                     alt="Official Wompi QR Code - Data Life Foundation"
                   />
                   <span class="qr-compact-badge" id="fdl-qr-code-badge">DEFAULT_TABLE</span>
@@ -2672,7 +2672,9 @@
     const CLOSURE_NOTIFY_ENDPOINT = "https://script.google.com/macros/s/AKfycby3N-4hBYiK8a0hFVpOuO1zdLl0FC7TGdtNg2HoIR8HvkDbyOQ8quecIKL8OEbrL2879Q/exec";
     const LIVE_LEDGER_URL = "https://script.google.com/macros/s/AKfycby3N-4hBYiK8a0hFVpOuO1zdLl0FC7TGdtNg2HoIR8HvkDbyOQ8quecIKL8OEbrL2879Q/exec";
 
-    const WOMPI_LINKS = {
+    // false = Wompi oculto. Cambia a true cuando aprueben la cuenta.
+    const WOMPI_ACTIVO = false;
+    const WOMPI_LINKS = !WOMPI_ACTIVO ? {} : {
       DEFAULT_TABLE: "https://checkout.wompi.co/l/VPOS_9M48Jb",
       "PRJ-01": "https://checkout.wompi.co/l/QBwfyI",
       "PRJ-02": "https://checkout.wompi.co/l/IU9pfy",
@@ -3948,6 +3950,13 @@
     }
 
     function updateWompiQr(projectKey) {
+      if (!WOMPI_ACTIVO) {
+        const panel = document.getElementById("fdl-qr-panel");
+        const qrButton = document.getElementById("btn-show-default-qr");
+        if (panel) panel.style.display = "none";
+        if (qrButton) qrButton.style.display = "none";
+        return;
+      }
       // Proyecto sin link propio: no mostrar el QR general, coordinar por WhatsApp.
       const noLink = projectKey && projectKey !== "DEFAULT_TABLE" && !WOMPI_LINKS[projectKey];
       if (qrImgEl) qrImgEl.style.display = noLink ? "none" : "";
@@ -4003,6 +4012,16 @@
           btnDonateDirected.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msgDirected)}`;
         }
       }
+      // Botones de aporte general: Wompi si está activo; si no, transferencia Bancolombia.
+      document.querySelectorAll('a[data-i18n="btn_donate_default"], #btn-donate-directed').forEach((a) => {
+        if (!WOMPI_ACTIVO) {
+          a.href = "#transferencia-directa";
+          a.removeAttribute("target");
+        } else if (a.id !== "btn-donate-directed") {
+          a.href = WOMPI_LINKS.DEFAULT_TABLE;
+          a.target = "_blank";
+        }
+      });
       updateWompiQr(activeQrKey);
     }
 
@@ -4379,7 +4398,8 @@
         if (checkoutBtn) {
           checkoutBtn.style.pointerEvents = isOver ? "none" : "auto";
           checkoutBtn.style.opacity = isOver ? "0.5" : "1";
-          checkoutBtn.href = WOMPI_LINKS.DEFAULT_TABLE;
+          checkoutBtn.href = WOMPI_ACTIVO ? WOMPI_LINKS.DEFAULT_TABLE : "#transferencia-directa";
+          if (!WOMPI_ACTIVO) checkoutBtn.removeAttribute("target");
         }
       }
 
