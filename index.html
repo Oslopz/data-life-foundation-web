@@ -1544,6 +1544,18 @@
       .nav-wrap { padding: 8px 0; gap: 6px; }
       header nav { flex-wrap: nowrap; overflow-x: auto; width: 100%; padding-bottom: 4px; }
     }
+      .bank-box{display:grid;grid-template-columns:minmax(200px,1fr) minmax(220px,1fr);gap:16px;align-items:stretch;margin:16px 0;padding:16px;border:2px solid var(--primary);border-radius:14px;background:var(--surface)}
+    .bank-qr{display:flex;align-items:center;justify-content:center;background:#fff;border-radius:10px;padding:8px}
+    .bank-qr img{width:100%;max-width:280px;image-rendering:pixelated}
+    .bank-key{display:flex;flex-direction:column;justify-content:center;gap:8px;background:#f0fdfa;border:2px solid var(--primary);border-radius:12px;padding:18px;text-align:center}
+    .bank-label{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+    .bank-number{font-size:clamp(1.6rem,6vw,2.3rem);color:var(--primary-dark);letter-spacing:.04em;user-select:all}
+    .bank-note{font-size:.85rem;color:var(--muted)}
+    .marcos-box{margin-top:18px;padding:12px 16px;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+    .marcos-box summary{cursor:pointer;font-weight:600}
+    .cookie-bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;max-width:720px;margin:auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 16px;box-shadow:0 8px 24px rgba(15,23,42,.18);font-size:.88rem}
+    .cookie-bar[hidden]{display:none}
+    @media (max-width:560px){.bank-box{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
@@ -2056,6 +2068,18 @@
               </div>
             </div>
 
+            <div class="bank-box" id="transferencia-directa">
+              <div class="bank-qr"><img src="data:image/png;base64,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" alt="QR Bre-B Bancolombia · Fundación Data Life" /></div>
+              <div class="bank-key">
+                <h4 data-en="Direct transfer to the official account">Transferencia directa a la cuenta oficial</h4>
+                <p data-en="Bre-B · Bancolombia, from your banking app in Colombia.">Bre-B · Bancolombia, desde la app de tu banco en Colombia.</p>
+                <span class="bank-label" data-en="Key">Llave</span>
+                <strong class="bank-number" id="llave-breb">0094123119</strong>
+                <button type="button" class="btn btn-primary btn-sm" id="copiar-llave" data-en="Copy key">Copiar llave</button>
+                <p class="bank-note" data-en="Before confirming, check that the recipient is &lt;strong&gt;Fundación Data Life&lt;/strong&gt;. Email your receipt to datalifefoundation@gmail.com so it can be recorded.">Antes de confirmar, verifica que el titular sea <strong>Fundación Data Life</strong>. Envía tu comprobante a datalifefoundation@gmail.com para registrarlo.</p>
+              </div>
+            </div>
+
             <div class="directed-toggle-box">
               <div class="directed-toggle-header">
                 <p style="font-size: 0.92rem; color: var(--muted);" data-i18n="directed_prompt">
@@ -2390,10 +2414,7 @@
             <article class="policy-card">
               <div>
                 <h3 data-i18n="pol4_title">3. Cookies, Local Storage &amp; Web Analytics</h3>
-                <p data-i18n="pol4_p1">
-                  This site uses browser local storage (localStorage) strictly to remember your
-                  preferred language (EN / ES) across visits.
-                </p>
+                <p data-i18n="pol4_p1">Este sitio usa almacenamiento local del navegador para recordar tu idioma y tu elección de cookies. Las estadísticas de Google solo se activan si las aceptas.</p>
                 <p data-i18n="pol4_p2">
                   We may use aggregated web analytics and outreach pixels (such as GA4, Meta, or
                   TikTok) solely to measure public reach and optimize awareness campaigns—never to
@@ -2446,7 +2467,12 @@
             </article>
           </div>
         </div>
-      </div>
+      <details class="marcos-box">
+          <summary data-en="🌎 Wildlife and environmental reference frameworks">🌎 Marcos de referencia sobre fauna y ambiente</summary>
+          <p data-en="We use as documentary guidance: &lt;strong&gt;Escazú Agreement · 2030 Agenda · IUCN Red List · CITES · Bonn Convention (CMS)&lt;/strong&gt;. Mentioning them does not imply official endorsement or certification.">Usamos como guía documental: <strong>Acuerdo de Escazú · Agenda 2030 · Lista Roja de la UICN · CITES · Convención de Bonn (CMS)</strong>. Su mención no implica aval oficial ni certificación.</p>
+          <p><a href="legal.html#marcos" data-en="Read the scope of each framework">Ver el alcance de cada marco</a></p>
+        </details>
+        </div>
     </section>
 
     <!-- CONTACT & INSTITUTIONAL BACKING -->
@@ -2625,7 +2651,10 @@
       <span data-i18n="close_note_body">
         El marcador público muestra el recaudo neto aprobado; las comisiones y retenciones de pasarela se concilian para el ajuste semanal de los domingos a las 23:59 COT. Régimen Tributario Especial (RTE) en trámite (no equivale a certificado RTE vigente).
       </span>
-      <a href="legal.html#ajustes-tributarios" data-i18n="foot_fees">Recaudo y RTE</a>
+      <a href="legal.html#donaciones" data-en="Donation policy">Política de donaciones</a>
+        <a href="legal.html#cookies" data-en="Cookie policy">Política de cookies</a>
+        <a href="#" id="abrir-cookies" data-en="Cookie preferences" hidden>Preferencias de cookies</a>
+        <a href="legal.html#ajustes-tributarios" data-i18n="foot_fees">Recaudo y RTE</a>
     </div>
 
   </footer>
@@ -3077,7 +3106,7 @@
         pol3_p1: "Citizen reports feed our territorial diagnosis and analytics once validated with location, date, and verifiable evidence.",
         pol3_p2: "Submitting a digital report does not trigger automatic immediate dispatch or replace competent authorities or emergency veterinary services during acute crises.",
         pol4_title: "3. Cookies, Local Storage & Web Analytics",
-        pol4_p1: "This site uses browser local storage (localStorage) strictly to remember your preferred language (EN / ES) across visits.",
+        pol4_p1: "This site uses browser local storage to remember your language and cookie choice. Google statistics are only enabled if you accept them.",
         pol4_p2: "We may use aggregated web analytics and outreach pixels (such as GA4, Meta, or TikTok) solely to measure public reach and optimize awareness campaigns—never to sell, rent, or transfer personal records to third parties.",
         pol5_title: "4. Terms of Use & Prototypes (Demos)",
         pol5_p1: "This portal is provided for informational, educational, and public transparency purposes. Prototypes (Demos) are evolving models and do not constitute binding commercial offers or clinical records.",
@@ -3355,7 +3384,7 @@
         pol3_p1: "Los reportes enviados al Observatorio alimentan nuestro diagnóstico territorial y analítica cuando cuentan con ubicación, fecha y respaldo verificable.",
         pol3_p2: "Un reporte digital no activa atención inmediata automática ni sustituye a las autoridades competentes o clínicas veterinarias de urgencia en emergencias críticas.",
         pol4_title: "3. Cookies, Almacenamiento Local y Analítica Web",
-        pol4_p1: "Este sitio utiliza almacenamiento local del navegador (localStorage) únicamente para recordar tu preferencia de idioma (ES / EN) entre visitas.",
+        pol4_p1: "Este sitio usa almacenamiento local del navegador para recordar tu idioma y tu elección de cookies. Las estadísticas de Google solo se activan si las aceptas.",
         pol4_p2: "Podemos emplear herramientas de analítica web agregada y píxeles de difusión (como GA4, Meta o TikTok) exclusivamente para medir el alcance público y optimizar campañas de sensibilización, sin vender, alquilar ni ceder bases de datos a terceros.",
         pol5_title: "4. Términos de Uso y Prototipos (Demos)",
         pol5_p1: "Este portal es informativo, educativo y de consulta pública. Los prototipos (Demos) son modelos funcionales en evolución y no constituyen ofertas comerciales vinculantes ni historias clínicas.",
@@ -4400,6 +4429,71 @@
       projSelects.forEach((sel) => sel.addEventListener("change", updateSplitState));
       updateSplitState();
     })();
+  </script>
+  <div class="cookie-bar" id="cookie-bar" role="region" aria-label="Cookies" hidden>
+    <span><span data-en="We use Google statistics only if you accept.">Usamos estadísticas de Google solo si las aceptas.</span> <a href="legal.html#cookies" data-en="Cookie policy">Política de cookies</a></span>
+    <span><button type="button" class="btn btn-secondary btn-sm" data-consent="no" data-en="Reject">Rechazar</button> <button type="button" class="btn btn-primary btn-sm" data-consent="si" data-en="Accept">Aceptar</button></span>
+  </div>
+  <script>
+  (function () {
+    // Pega aquí tu ID de Google Analytics 4 (G-XXXXXXXXXX). Vacío = sin cookies y sin banner.
+    const GA4_ID = "";
+    const LEDGER = "https://script.google.com/macros/s/AKfycby3N-4hBYiK8a0hFVpOuO1zdLl0FC7TGdtNg2HoIR8HvkDbyOQ8quecIKL8OEbrL2879Q/exec";
+    const lang = () => document.documentElement.lang || "es";
+
+    // Conteo anónimo en tu hoja (ANALITICA_ANONIMA): sin cookies ni identificadores.
+    const count = (name, meta) => {
+      if (location.protocol !== "https:") return;
+      fetch(LEDGER, { method: "POST", mode: "no-cors", keepalive: true,
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ type: "analytics", event_name: name, lang: lang(), origin: "web", meta: meta || {} }) }).catch(() => {});
+    };
+    count("visita");
+    document.addEventListener("click", (e) => {
+      const el = e.target.closest("#copiar-llave, a[href*='checkout.wompi.co'], a[href*='paypal.com'], #btn-split-checkout");
+      if (!el) return;
+      const metodo = el.id === "copiar-llave" ? "llave_breb" : el.id === "btn-split-checkout" ? "reparto" : el.href.includes("paypal") ? "paypal" : "wompi";
+      count("clic_aporte", { metodo });
+    }, true);
+
+    const copy = document.getElementById("copiar-llave");
+    copy.addEventListener("click", () => {
+      const done = () => { copy.textContent = lang() === "en" ? "Key copied ✓" : "Llave copiada ✓"; };
+      const select = () => getSelection().selectAllChildren(document.getElementById("llave-breb"));
+      if (navigator.clipboard) navigator.clipboard.writeText("0094123119").then(done, select); else select();
+    });
+
+    // El aviso de cookies se carga después del cambio de idioma inicial: se traduce aquí.
+    if (lang() === "en") document.querySelectorAll("#cookie-bar [data-en]").forEach((el) => {
+      el.dataset.es = el.innerHTML;
+      el.innerHTML = el.dataset.en;
+    });
+
+    if (!GA4_ID) return;
+    const bar = document.getElementById("cookie-bar");
+    const link = document.getElementById("abrir-cookies");
+    const load = () => {
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag("js", new Date());
+      window.gtag("config", GA4_ID);
+      const tag = document.createElement("script");
+      tag.async = true;
+      tag.src = "https://www.googletagmanager.com/gtag/js?id=" + GA4_ID;
+      document.head.appendChild(tag);
+    };
+    let choice = "";
+    try { choice = localStorage.getItem("fdl_consent") || ""; } catch (_) {}
+    if (choice === "si") load(); else if (!choice) bar.hidden = false;
+    link.hidden = false;
+    link.addEventListener("click", (e) => { e.preventDefault(); bar.hidden = false; });
+    bar.querySelectorAll("[data-consent]").forEach((b) => b.addEventListener("click", () => {
+      const value = b.dataset.consent;
+      try { localStorage.setItem("fdl_consent", value); } catch (_) {}
+      bar.hidden = true;
+      if (value === "si") load(); else if (window.gtag) location.reload();
+    }));
+  })();
   </script>
 </body>
 </html>
